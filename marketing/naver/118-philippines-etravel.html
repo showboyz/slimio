@@ -1,0 +1,228 @@
+<!--
+네이버 블로그 글 #118 — 필리핀 이트래블(eTravel) 작성방법: 공식 주소·무료·가짜 사이트, 72시간, 계정 만들기, 사진 칸(JPG·PNG 5MB·가족도 한 명씩), 헷갈리는 칸(영주 국가 주소 영어), 가족·동반자, QR 보여 주기·초록/빨강·수정, 출국 때 (blog.naver.com/todayz777)
+제목: 필리핀 이트래블 작성방법·사진 등록: JPG·PNG 5MB, 가족도 한 명씩, 72시간·QR·출국 때는? (2026)
+태그: 필리핀이트래블, 필리핀이트래블작성방법, 필리핀이트래블사진, 필리핀이트래블가족, 필리핀이트래블사이트, 필리핀이트래블어플, 필리핀etravel, 세부이트래블, 필리핀입국신고서, etravel작성
+근거: (모두 2026-11-28 확인, curl로 원문을 받아 저장 — scratchpad r1128/blog2/118/src/)
+  ① eTravel 공식 사이트 FAQ(etravel.gov.ph/frequently-asked-questions, 영어·/kr 한국어) — "The https://etravel.gov.ph is the only official website of eTravel.", 대상 "Arriving Filipino and foreign crewmembers; Arriving Filipino and foreign passengers; and Departing Filipino passengers."(외교관·9(e) 비자·외교·관용여권 제외), "No. eTravel regisration/update is absolutely free of charge, hence, it does not collect or require any form of online payment. Beware of fake, fraudulent, or scam websites…", 신고처 CICC(cicc.gov.ph/report), 앱 "No. eTravel is a web-based online platform that is mobile-responsive.", 한국어 FAQ에만 "**한국 국적자는 애플리케이션은 다운로드하지 마시고 웹사이트 링크로 등록해주세요.", "You may register within 72 hours (3 days) prior to your arrival into or departure from the Philippines. Travelers are enjoined to present their proof of eTravel registration prior to boarding their flight.", "Take a screenshot or download your QR code before closing…", "show said QR code to an airline representative prior to boarding", 초록 QR→바로 입국심사 / 빨강 QR→BOQ 추가 검사, 빨강은 "incomplete/incorrect, and/or if for the past 30 days, you are sick or have a history of exposure…", "You may print your eTravel QR code as well.", 분실 시 "https://etravel.gov.ph/search … reference number and date of birth"(→ 11/28 이 주소는 404 'page you requested could not be found'), 수정 "As long as you have not been processed and verified by border control authorities (BOQ and Bureau of Immigration)…", 여러 번 등록 "you should only choose one to present". 사진 이야기 없음
+  ② eTravel 공식 사이트 화면 문구·설정(첫 화면·/kr이 함께 내려받는 문구 데이터 __NEXT_DATA__ 영어·한국어, 빌드 5fdad0f6…, 그리고 화면 코드 _next/static/chunks — 로그인 없이 공개로 내려오는 파일만 읽음, 계정은 만들지 않음) — 첫 화면 "eTravel is FREE"/"eTravel은 무료입니다", 공지 "You may only register within 72 hours prior to your arrival or departure in the Philippines. Travelers are enjoined to present their eTravel QR code to flight boarding."(한국어판 "필리핀 도착 또는 출발 기준 72시간 전부터 등록할 수 있습니다."), 언어 English·Chinese·Korean·Japanese, 가입 "Create an account"(계정 만들기)→"Enter One-Time-Password"(6자리, "Kindly wait for at least 3 minutes")→"Create your password"→온보딩 'Personal Information'·'Permanent Country of Residence'(영주 국가)·'Summary'. 사진: 개인 정보 화면 맨 위 업로드 칸 "Take a photo or upload a file."·메뉴 "Camera"/"File", 검증 photo_url required(온보딩·가족 추가·프로필 수정 같은 화면 모듈 92425), 문구 "Photo is Required!"/"사진은 필수입니다!", 파일 선택 accept "image/jpeg, image/png, image/jpg", 최대 5242880바이트(오류 "File size is too large, allowed total size is 5.00MB", 줄이기 실패 "Could not reduce this image below 5.00MB. Please upload a smaller image."), 올리기 전 자동 압축(compressImages 기본 true, quality .82·긴 변 최대 2560), 카메라는 front, 등록증(QR) 그림에 photo_url을 150×150으로 함께 그림. 필수 칸: 사진·이름(First Name)·성별·생년월일·출생 국가·여권번호(5자 이상)·여권 발급 국가·여권 발급일·직업 (중간 이름·접미사·휴대폰은 필수 아님). 주소 검증 "At least 10 characters"/"최소 10자 이상", 허용 문자 라틴 문자·숫자·, . - # / ' ( ) & (한글은 "Contains invalid characters"/"유효하지 않은 문자가 있습니다"), 10자리 넘는 숫자 "Remove the phone number". 항공편 공지 "please disregard the auto-fill detail of the airport terminal…". 가족: "Add Family Member"(가족 구성원 추가), 관계 목록 16개(MOTHER·FATHER·DAUGHTER·SON·SISTER·BROTHER·HUSBAND·WIFE·COUSIN·UNCLE·AUNT·NEPHEW·NIECE·GRANDFATHER·GRANDMOTHER·GRANDCHILD — 친구 없음), "Travel declarations will also be generated for the selected family members."/"선택한 가족 구성원에 대해서도 여행 신고가 생성됩니다.", 미완성 가족 '(Incomplete)'. 도착 신고 단계: 여행 정보→건강 신고→세관(세관 신고가 붙는 공항이면 일반·통화 신고·서명 패드)→가족 선택. 세관 "Philippine Currency … in excess of PhP 50,000.00", "Foreign Currency … in excess of USD 10,000.00". QR "Download QRCode"/"QRCode 다운로드", "Have you save the QR Image?"/"QR 이미지를 저장하셨습니까?", 수정 "Edit Declaration"/"신고 내용 변경"
+  ③ 필리핀 관광부 한국사무소 공식 블로그(blog.naver.com/phltourism_kr/224383294182, '최종 업데이트: 2026년 8월 12일', 관광부 사이트 philippinetourism.co.kr가 공식 블로그로 안내) — "필리핀 입국을 위해서는 나이, 성별, 국적 등과 무관하게 누구나 이트래블 QR코드를 준비해 주셔야 합니다.", "외국인의 경우 필리핀 입국 시에만 작성합니다. 필리핀을 출국할 때는 이트래블을 작성하지 않으셔도 됩니다.", "필리핀 도착 예정 시각을 기준으로 72시간(3일) 이내에 등록", "핸드폰 본인 인증 불필요 … 이메일 인증만", "별도의 앱 설치는 필요하지 않습니다.", 2024.5.10부터 입국·세관 QR 통합, "이름 및 여권번호를 반드시 여권과 동일하게", 가족 "대표자 한 분만 계정을 만들면 다른 가족은 이메일 인증을 받지 않고 계정 등록이 가능", QR은 대시보드에서 확인, 프로필 수정은 "이후 새로 작성하는 eTravel 신고서부터 반영", 여행 신고 수정은 'Edit Registration(등록 수정)'. 사진 언급 없음. (philippinetourism.co.kr/travel/eTravel은 curl에 빈 응답이라 우회하지 않고 블로그 글로 확인)
+  ④ 주한 필리핀대사관(philembassy-seoul.com — 외교부 해외안전여행이 '주한공관 홈페이지'로 안내) 2026-09-30 공지 'PUBLIC ADVISORY: PHILIPPINE E-TRAVEL REGISTRATION IS FREE OF CHARGE' — "Philippine eTravel registration is FREE of charge.", "use ONLY official Philippine government websites ending in .gov.ph", "Philippine eTravel System (Arrival Declaration) https://etravel.gov.ph/ (Mandatory for all inbound passengers. FREE of charge.)" / 2022 공지 종이 입국카드·건강신고서 폐지
+  ⑤ 필리핀 이민국(BI) 시민헌장 2026 1st Edition(immigration.gov.ph/citizens-charter/ PDF, Ghostscript로 텍스트 추출) — NAIA Terminal 3(02Sep2026): 외국인 입국 "Proof of E-Travel Registration (Reference Number)"·Statute "Advisory - Mandatory Registration/Update to eTravel dated 28 Nov 2024", 외국인 출국 표준 요건 "Valid passport/travel document"·"Boarding pass"뿐 / Mactan-Cebu(02Sep2026): 외국인 입국 심사 "requirement(s) including e-travel registration", 외국인 출국 여권·탑승권뿐 / Cagayan-North(04Sep2026): 외국인 출국에도 "3. Proof of E-Travel Registration (Reference Number) (1) Electronic Copy"
+  ⑥ 외교부 해외안전여행 필리핀(0404.go.kr/ntnSafetyInfo/252/detail) — 일반여권 무비자 30일, "필리핀 입국일을 기준으로 6개월 이상 유효기간이 남은 여권 필요", "입국 72시간 전까지 eTravel 등록(https://etravel.gov.ph)", 출국시 "출국 72시간 전까지 eTravel 등록", 5만 페소·미화 1만 달러 초과 신고, 주한공관 www.philembassy-seoul.com
+  ⑦ 도구 화면 문구: 실제 https://pdfslimio.com/ko/heic-to-jpg.html?notrack (curl 본문이 저장소 public/ko/heic-to-jpg.html과 글자 같음) — h1 'HEIC를 JPG로, 설치 없이 무료로.', "파일은 내 기기 밖으로 나가지 않아요. 브라우저 안에서 JPG로 바꿔요.", '용량 제한' 제한 없음·2MB 이하…, 'JPG로 변환하기'
+  확인 못 한 것: 사진의 픽셀·배경·얼굴 크기 규격(공식 안내·화면 어디에도 없음 → '공식 안내 없음'), 로그인 뒤 실제 화면 모양(계정을 만들지 않아 화면 문구·설정 파일로만 확인), 가족 수 상한(코드·안내에 없음), 직업 목록의 실제 항목(서버에서 불러옴), 72시간의 기준 시간대(공식 문구는 '도착 시각 기준'뿐), 세관 서명 단계가 어느 공항에서 나오는지(설정상 '세관 신고가 붙는 공항'만), 외국인 출국 신고 필요 여부(공식 안내끼리 다름 → 표로 나란히 보여 줌)
+수요: 네이버 자동완성(ac.py, 2026-11-28) '필리핀 이트래블' → 작성방법·작성·사진·가족·가입·한국어·사이트·사진 등록·어플, '필리핀 etravel' → 작성·사이트·사진·어플·가족·출국·하는법·영주국가·qr, '이트래블' → 세부·보홀·보라카이 이트래블, '필리핀 이트래블 사진' → 사진 등록·사진규격, '필리핀 이트래블 작성' → 작성 사이트·작성방법 한국어·작성 시기·모바일·작성비용·작성 시간·기간, '필리핀 이트래블 가족' → 가족 등록·가족 작성방법·가족 qr 확인방법, '필리핀 이트래블 어플' → 어플 작성·어플 오류, '세부 이트래블' → 작성법·사진·출력·가입·세관신고·전화번호·가족, '필리핀 입국신고서' → 작성법·사이트·직업·사진·종이·언제. top.py(11/28, 네 번째 검색어 뒤 403으로 멈춤 — 우회 안 함) '필리핀 이트래블 작성방법': ssidang_1031·findlap·airportbusguide·syp15·se01123·rlozl413 / '필리핀 이트래블 사진': hongsi_ala·rlozl413·silent_1596·i1214·baby_um·mjmh9597 / '필리핀 이트래블 가족': ssidang_1031·xotjr902·rlozl413·i1214·airportbusguide·travelditto / '세부 이트래블': ssidang_1031·sesehhh·aalove0902·silent_1596·alzlalzl7·happytour__. 읽은 글(hongsi_ala·rlozl413·silent_1596·baby_um·mjmh9597·travelditto): 사진은 "증명사진 또는 정면 셀카", "아무거나 셀카"처럼 후기만 있고 파일 형식(JPG·PNG)·5MB·'사진은 필수입니다!'·가족도 한 명씩 사진·등록증에 사진이 들어감·HEIC·영주 국가 주소 영어 10자 규칙·FAQ의 /search 404·출국 안내가 기관마다 다르다는 표는 없음 → 이 글의 차별점
+겹침 점검: 우리 네이버 글·사이트 가이드에 필리핀·eTravel 글 없음(grep '필리핀|etravel|philippin' → 0건). 같은 갈래의 입국 서류 글(#51 호주 ETA, #54 영국 ETA, #71 뉴질랜드 ETA, #72 캄보디아 e비자·e-Arrival)과는 나라·제도가 달라 문장·그림을 새로 씀. 이번 묶음의 #112 태국 TDAC·#119 비지트재팬웹과 주제 겹치지 않음(그 글들 언급 안 함). 블로그 링크는 관련 글 #71·#72가 아직 미발행(11/29 예약)이라 넣지 않음
+겹침 수치: overlap.py(2026-11-28, 원래 저장소·워크트리 양쪽에서 실행 — 둘 다 원래 저장소 naver·tistory·content/guides 비교) 12단어 0%(공통 0개, grams 1267) / 8단어 0%(grams 1271). 같은 워크트리의 #111~#123 초안과 public/ko·en/guides까지 넣은 변형(scratchpad r1128/blog2/118/overlap_wt.py)도 12·8·6단어 0%, 5단어 최대 0.1%('제가 만든 무료 도구 SlimIO' 도구 소개 말투, #119의 '2026년 11월 28일 확인'). 처음 판에서 #112와 겹친 '사진은 브라우저 안에서만 바뀌고 서버로 가지 않아요'와 #72와 겹친 'only official website라고 적혀 있어요'는 고쳐 씀
+실험: (2026-11-28 20:41 KST, 실제 https://pdfslimio.com/ko/heic-to-jpg.html?notrack, playwright-core(~/orca/projects/slimio/node_modules) + Chrome headless, 화면 400×860, scratchpad r1128/blog2/118/exp/mk.mjs·run.mjs·results.json, 페이지 오류 0, /api/compress 호출 없음(브라우저 안 변환, /api/check·/api/consume만), '오늘 남은 횟수' 20/20 → 19/20) 얼굴 없는 가상 인물 그림(빈 얼굴·'가상 인물 · 실험용 그림' 글씨)을 3024×4032 JPG로 그린 뒤 macOS sips로 HEIC 변환(person.heic 3,394,213B, 도구 표시 3.24MB) → 기본 설정(제한 없음): "person.jpg 3.24 MB → 3.41 MB · 3024×4032"(3,572,840B, JPEG) / '2MB 이하': "3.24 MB → 1.80 MB · 3024×4032"(1,882,698B). 둘 다 eTravel 한도 5MB(5,242,880B) 아래
+이미지: etravel-hero.jpg(새, 1200×630 86.6KB — 짙은 바다색 #0f5e6e·모래색 #fdf3e1·노랑 #ffcf6e, '공식 사이트·이민국 안내 기준 (2026)'·'필리핀 eTravel 작성방법'·'사진 · 가족 · QR · 출국', 오른쪽 휴대폰 그림 속 가짜 QR 무늬 + '그림 예시 · 실제 QR 아님'), etravel-steps-ko.jpg(새, 1200×978 133.0KB — 'eTravel, 이 순서로 해요' 6줄: 계정 만들기·개인 정보(사진 필수)·영주 국가(주소는 영어로)·새 여행 신고·도착(72시간 전부터)·건강·세관·가족 체크·QR 저장(탑승 전 제시)), etravel-photo-ko.jpg(새, 1200×756 88.8KB — 'eTravel 사진 칸 규칙' JPG·PNG / 5MB까지 / Camera·File / 가족도 한 명씩 / 픽셀·배경 규격 '공식 안내 없음'), etravel-family-ko.jpg(새, 1200×661 92.0KB — 대표 계정 → 가족 추가(관계+사진) → 신고 때 체크 → QR 각자, '✕ 친구·연인은 목록에 없어요 → 각자 계정'). 중요 글자 44px 이상(설명·출처 줄만 22~30px), 얼굴·공식 화면 캡처·정부 로고 없음. 그림 HTML: scratchpad r1128/blog2/118/cards
+예약: 제안 2026-12-08(화) 13:00 — 미예약
+붙이는 법: IMG 표시 자리에서 끊어 붙이고 편집기 '사진'으로 올림. IMG 바로 앞에는 소제목(h2)을 두지 않음. 그림 버튼·CTA 상자 없이 본문 글자 링크 1개: SlimIO HEIC→JPG 변환(https://pdfslimio.com/ko/heic-to-jpg.html)
+-->
+
+<!--IMG:etravel-hero.jpg-->
+
+<p>세부·보홀·보라카이 여행을 앞두면 꼭 듣는 말이 있어요. "이트래블 했어?" 📱</p>
+
+<p>eTravel은 필리핀 입국신고서와 건강·세관 신고를 한 번에 내는 전자 신고예요. 다 내면 QR코드가 나오고, 공항에서 이 QR을 보여 줘요.</p>
+
+<p>그런데 막상 해 보면 막히는 곳이 있어요. 사진을 올리라는데 규격이 안 보이고, 가족은 어떻게 넣는지, 돌아올 때 또 해야 하는지 헷갈리죠. 🤔</p>
+
+<p>그래서 공식 안내만 모아 2026년 11월 28일에 직접 확인했어요. 📝</p>
+
+<p>eTravel 공식 사이트의 FAQ와 실제 화면 문구, 필리핀 이민국·관광부 한국사무소, 주한 필리핀대사관 안내예요.</p>
+
+<p><b>⏱ 3줄 요약</b><br>
+1️⃣ 공식 주소는 <b>etravel.gov.ph</b> 하나, 비용은 0원이에요. 필리핀 도착 72시간 전부터 등록돼요<br>
+2️⃣ 사진 칸이 실제로 있어요. <b>JPG·PNG, 5MB까지</b>이고 가족도 한 명씩 사진이 필요해요<br>
+3️⃣ 제출 뒤 나온 QR을 저장해 두고 <b>탑승 전 항공사</b>와 입국심사에서 보여 줘요</p>
+
+<h2>🔗 공식 사이트는 하나, 비용은 0원</h2>
+
+<p>eTravel FAQ는 etravel.gov.ph가 유일한 공식 웹사이트라고 분명히 적어 두었어요. 등록과 수정은 <b>완전 무료</b>예요.</p>
+
+<p>FAQ는 온라인 결제를 아예 받지 않는다고 밝혀요. 돈을 받는 가짜·사기 사이트를 조심하라는 경고도 함께 있어요.</p>
+
+<p>주한 필리핀대사관도 2026년 9월 30일에 다시 공지했어요. ".gov.ph"로 끝나는 필리핀 정부 사이트만 쓰라는 내용이에요.</p>
+
+<ul>
+  <li>🔍 주소창에서 첫 '/' 바로 앞이 <b>etravel.gov.ph</b>인지 봐요.</li>
+  <li>💳 카드 번호나 수수료를 묻는다면 공식 사이트가 아니에요.</li>
+  <li>📮 돈을 요구하는 곳은 필리핀 사이버범죄수사조정센터(CICC)에 신고하라고 FAQ가 안내해요.</li>
+</ul>
+
+<p>🇰🇷 <b>한국어:</b> 첫 화면 언어 메뉴에서 Korean을 고르면 메뉴와 안내가 한국어로 바뀌어요. 다만 사진 칸처럼 영어로만 나오는 곳도 있어요.</p>
+
+<p>📲 <b>어플:</b> 첫 화면에 eGovPH 앱 버튼도 보여요. 하지만 한국어 FAQ에는 이런 줄이 따로 있어요.</p>
+
+<p>"한국 국적자는 애플리케이션은 다운로드하지 마시고 웹사이트 링크로 등록해주세요." 휴대폰 브라우저로 사이트에 들어가면 돼요.</p>
+
+<h2>⏰ 누가, 언제 하나요</h2>
+
+<p>필리핀 관광부 한국사무소는 "나이, 성별, 국적 등과 무관하게 누구나" QR을 준비하라고 안내해요. 아기와 어린이도 빠지지 않아요.</p>
+
+<p>등록은 <b>필리핀 도착 시각 기준 72시간(3일) 전부터</b> 열려요. 화면 공지에도 72시간 안에만 등록할 수 있다고 적혀 있어요.</p>
+
+<p>예를 들어 12월 20일 밤 10시에 필리핀에 내린다면, 12월 17일 밤 10시부터 할 수 있어요. 출발 1~2일 전에 하면 여유 있어요.</p>
+
+<p>📌 외교부 해외안전여행에는 "입국 72시간 전까지 등록"이라고 적혀 있어요. 하지만 eTravel 공식 FAQ는 '72시간 이내'예요. 3일보다 일찍은 등록이 열리지 않아요.</p>
+
+<p>FAQ는 비행기를 타기 전에 등록 증명을 보여 줘야 한다고 해요. 공항에 가기 전에 끝내 두세요.</p>
+
+<!--IMG:etravel-steps-ko.jpg-->
+
+<h2>📝 계정 만들기(가입) 순서</h2>
+
+<p>eTravel은 계정을 먼저 만들고, 그 안에서 여행 신고를 내는 구조예요. 휴대폰 본인 인증은 없고 <b>이메일 인증</b>만 받아요.</p>
+
+<table>
+  <tr><th>화면</th><th>할 일</th></tr>
+  <tr><td>계정 만들기</td><td>이메일 주소 입력</td></tr>
+  <tr><td>일회용 비밀번호 입력</td><td>메일로 온 6자리 코드</td></tr>
+  <tr><td>새 비밀번호 만들기</td><td>비밀번호 두 번 입력</td></tr>
+  <tr><td>개인 정보</td><td>사진·이름·여권 정보</td></tr>
+  <tr><td>영주 국가</td><td>한국 주소(영어)</td></tr>
+  <tr><td>요약</td><td>확인 후 제출</td></tr>
+</table>
+
+<p>📧 코드가 늦게 와도 당황하지 마세요. 화면에 "최소 3분 동안 기다려 주세요"라는 안내가 나와요.</p>
+
+<p>가입이 끝나면 대시보드에서 <b>'새 여행 신고'</b>를 눌러요. 본인 → 항공 → 도착 순서로 고르고 이번 여행을 적으면 돼요.</p>
+
+<h2>📸 사진 칸, 정말 있어요 (사진 등록)</h2>
+
+<p>eTravel FAQ와 관광부 안내에는 사진 이야기가 없어요. 그런데 공식 사이트 화면에는 <b>개인 정보 맨 위에 사진 칸</b>이 있어요.</p>
+
+<p>칸에는 "Take a photo or upload a file."이라고 적혀 있어요. 비워 두면 "사진은 필수입니다!"가 떠서 다음으로 넘어가지 못해요.</p>
+
+<table>
+  <tr><th>항목</th><th>공식 사이트 설정</th></tr>
+  <tr><td>올리는 법</td><td>Camera(바로 찍기) 또는 File</td></tr>
+  <tr><td>파일 형식</td><td>JPG·PNG</td></tr>
+  <tr><td>용량</td><td>5MB까지</td></tr>
+  <tr><td>픽셀·배경 규격</td><td>공식 안내 없음</td></tr>
+</table>
+
+<p>휴대폰으로 찍은 큰 사진은 사이트가 올리기 전에 알아서 줄이도록 되어 있어요. 그래서 대부분은 그대로 올려도 돼요.</p>
+
+<p>그래도 안 되면 '5.00MB'가 들어간 영어 오류 문구가 떠요. 이때는 더 작은 사진으로 다시 올려요.</p>
+
+<p>🧑 <b>어떤 사진을 넣나요?</b> 크기·배경 규격은 공식 안내에 없어요. 사이트 설정상 이 사진은 QR 등록증 그림에도 작게 들어가요.</p>
+
+<p>그러니 본인 얼굴이 또렷한 정면 사진이 무난해요. 여권 사진 파일이 있으면 그걸 쓰고, 없으면 Camera로 그 자리에서 찍어도 돼요.</p>
+
+<!--IMG:etravel-photo-ko.jpg-->
+
+<p>🍎 <b>아이폰 사진(HEIC):</b> 사진 칸의 파일 고르기 창은 JPG·PNG만 받게 되어 있어요. 컴퓨터로 옮긴 아이폰 사진(.HEIC)은 목록에 안 보일 수 있어요.</p>
+
+<p>그럴 땐 JPG로 바꿔서 올려요. 제가 만든 무료 도구 <a href="https://pdfslimio.com/ko/heic-to-jpg.html">SlimIO HEIC→JPG 변환(pdfslimio.com)</a>에 얼굴 없는 실험용 그림을 넣어 봤어요.</p>
+
+<p>HEIC 3.24MB(3024×4032)가 기본 설정에서 <b>3.41MB JPG</b>로 바뀌었어요. 5MB 안쪽이에요. 변환은 내 휴대폰·컴퓨터 브라우저에서 끝나서 사진 파일이 어디로 올라가지 않아요.</p>
+
+<h2>✍️ 헷갈리는 칸 정리</h2>
+
+<p>이름과 여권번호는 <b>여권과 똑같이</b> 적어요. 관광부 한국사무소는 eTravel QR이 입국신고서와 세관신고서로 쓰이기 때문이라고 설명해요.</p>
+
+<table>
+  <tr><th>칸(한국어 화면)</th><th>이렇게 적어요</th></tr>
+  <tr><td>성 / 이름</td><td>여권의 영문 그대로</td></tr>
+  <tr><td>중간 이름·이름 접미사</td><td>없으면 비워요</td></tr>
+  <tr><td>시민권</td><td>한국</td></tr>
+  <tr><td>여권 발급 기관</td><td>나라를 고르는 칸, 한국</td></tr>
+  <tr><td>여권 발급일</td><td>여권의 발급일</td></tr>
+  <tr><td>직업</td><td>목록에서 가장 가까운 것</td></tr>
+  <tr><td>필리핀 도착 시 목적지</td><td>호텔·리조트 이름 검색</td></tr>
+</table>
+
+<p>🏠 <b>영주 국가:</b> 한국을 고르고 집 주소를 적는 칸이에요. 주소는 <b>영어·숫자로 10자 이상</b> 써야 해요.</p>
+
+<p>한글로 쓰면 "유효하지 않은 문자가 있습니다"가 떠요. 주소 칸에 전화번호를 넣어도 막혀요. 도로명 주소를 영어로 적으면 돼요(예시: 45 Yesi-ro, Jung-gu, Seoul).</p>
+
+<p>✈️ <b>항공편:</b> 항공사와 편명을 넣으면 터미널이 자동으로 채워져요. 화면 공지는 마닐라 공항(NAIA) 터미널 자동 입력은 무시하라고 해요. 편명만 정확히 적어요.</p>
+
+<p>🩺 <b>건강 신고:</b> 최근 30일 여행 이력, 아팠는지, 감염병 환자와 접촉했는지를 물어요. 화면에 허위 신고는 처벌될 수 있다는 경고가 있으니 사실대로 답해요.</p>
+
+<p>🧳 <b>세관 신고:</b> 신고할 수하물이나 돈이 있는지 물어요. 5만 페소, 또는 미화 1만 달러가 넘는 돈은 신고 대상이에요.</p>
+
+<p>세관 신고가 붙는 공항이면 마지막에 서명 칸이 나와요. 손가락이나 마우스로 그리면 돼요.</p>
+
+<h2>👨‍👩‍👧 가족·동반자 넣는 법</h2>
+
+<p>가족은 대표 한 명 계정에 넣어요. 관광부 한국사무소 안내대로 대표만 이메일 인증을 받고, 나머지 가족은 <b>이메일 인증 없이</b> 추가돼요.</p>
+
+<ul>
+  <li>1️⃣ 대시보드에서 '가족 구성원 추가'를 눌러요.</li>
+  <li>2️⃣ 가족의 개인 정보와 영주 국가를 넣어요. 여기도 <b>사진 칸이 필수</b>예요. 아이 사진도 한 장씩 준비해요.</li>
+  <li>3️⃣ 대표와의 관계를 골라요.</li>
+  <li>4️⃣ '새 여행 신고'를 낼 때 같이 가는 가족을 체크해요.</li>
+</ul>
+
+<p>화면에는 "선택한 가족 구성원에 대해서도 여행 신고가 생성됩니다"라고 나와요. 신고는 함께 내도 <b>QR은 사람마다</b> 따로 챙겨요.</p>
+
+<p>🙅 <b>친구·연인은?</b> 관계 목록에는 부모·자녀·형제자매·배우자·사촌·삼촌·이모/고모·조카·조부모·손자녀만 있어요.</p>
+
+<p>친구나 연인은 고를 칸이 없어요. 그래서 <b>각자 계정</b>으로 따로 해야 해요.</p>
+
+<p>가족 프로필이 덜 채워져 있으면 신고 때 가족 목록의 이름 앞에 '(Incomplete)'가 붙어요. 사진이 빠지지 않았는지 먼저 봐요.</p>
+
+<!--IMG:etravel-family-ko.jpg-->
+
+<h2>📱 제출 뒤 QR 보여 주는 법</h2>
+
+<p>제출하면 QR 화면에 'QRCode 다운로드' 버튼이 있어요. "QR 이미지를 저장하셨습니까?"라고 한 번 더 묻기도 해요.</p>
+
+<p>FAQ도 사이트를 닫기 전에 <b>캡처하거나 내려받으라</b>고 해요. 인쇄해서 들고 가도 된다고 적혀 있어요.</p>
+
+<table>
+  <tr><th>언제</th><th>누구에게</th></tr>
+  <tr><td>한국 공항 탑승 전</td><td>항공사 직원</td></tr>
+  <tr><td>필리핀 입국심사</td><td>이민국 직원(등록 확인)</td></tr>
+</table>
+
+<p>🟢 <b>초록 QR</b>이면 바로 입국심사로 가요. 🔴 <b>빨간 QR</b>은 정보가 빠졌거나 틀렸을 때 나와요.</p>
+
+<p>최근 30일 안에 아팠거나 환자와 접촉했다고 답해도 빨간 QR이 나와요. 이때는 입국심사 전에 검역소(BOQ) 확인을 먼저 받아요.</p>
+
+<p>여러 번 등록했다면 QR은 <b>하나만</b> 보여 줘요. FAQ는 서로 다른 QR을 내면 늦어질 수 있다고 해요.</p>
+
+<p>🔁 <b>QR을 잃어버렸다면</b> 다시 로그인해서 대시보드에서 찾으면 돼요(관광부 한국사무소 안내).</p>
+
+<p>FAQ에는 etravel.gov.ph/search 주소가 적혀 있어요. 하지만 11월 28일에 열어 보니 없는 페이지였어요.</p>
+
+<p>✏️ <b>잘못 적었다면</b> 검역소·이민국이 처리하기 전까지 '신고 내용 변경'에서 일부를 고칠 수 있어요.</p>
+
+<p>이름 옆 Edit(프로필)에서 고친 내용은 그다음 새 신고부터 반영돼요. 이미 낸 신고는 따로 고쳐야 해요.</p>
+
+<h2>🛫 필리핀에서 나올 때도 해야 하나요?</h2>
+
+<p>'필리핀 etravel 출국'도 많이 찾는데, 여기는 공식 안내끼리 조금 달라요. 확인한 내용을 그대로 모았어요.</p>
+
+<table>
+  <tr><th>안내</th><th>외국인이 나갈 때</th></tr>
+  <tr><td>eTravel 공식 FAQ</td><td>대상은 출국하는 필리핀 국민만</td></tr>
+  <tr><td>필리핀 관광부 한국사무소</td><td>입국 때만, 출국은 안 해도 됨</td></tr>
+  <tr><td>이민국 안내(마닐라 3터미널·막탄세부)</td><td>여권·탑승권 (eTravel 없음)</td></tr>
+  <tr><td>이민국 안내(카가얀 노스 공항)</td><td>eTravel 참조번호 적혀 있음</td></tr>
+  <tr><td>외교부 해외안전여행</td><td>출국 72시간 전까지 등록</td></tr>
+</table>
+
+<p>정리하면 한국인 관광객은 <b>출국 신고가 필요 없다는 안내가 더 많아요</b>. 관광부 한국사무소는 분명하게 "작성하지 않으셔도 됩니다"라고 적었어요.</p>
+
+<p>다만 외교부와 일부 공항 안내가 다르니 마음에 걸릴 수 있어요. 그렇다면 무료이니 출국 72시간 안에 '출발'로 하나 더 내 둬도 괜찮아요.</p>
+
+<h2>✅ 필리핀 eTravel 체크리스트</h2>
+
+<ul>
+  <li>☑️ 주소: etravel.gov.ph (결제를 요구하면 가짜)</li>
+  <li>☑️ 시점: 필리핀 도착 72시간 전부터</li>
+  <li>☑️ 사진: 본인 얼굴, JPG·PNG, 5MB까지 (HEIC는 JPG로)</li>
+  <li>☑️ 가족: 한 명씩 사진·관계 입력, 신고 때 체크</li>
+  <li>☑️ 이름·여권번호: 여권과 똑같이</li>
+  <li>☑️ 영주 국가 주소: 영어로 10자 이상</li>
+  <li>☑️ QR: 사람마다 캡처나 다운로드, 하나만 제시</li>
+  <li>☑️ 여권: 필리핀 입국일 기준 6개월 넘게 남았는지</li>
+</ul>
+
+<p>미리 계정과 가족 사진만 준비해 두면, 72시간이 열리는 날에는 몇 분이면 끝나요. 즐거운 필리핀 여행 되세요! 🏝️</p>
+
+<p>출처: eTravel 공식 사이트(etravel.gov.ph) FAQ와 화면 안내 문구(영어·한국어), 필리핀 관광부 한국사무소 eTravel 안내(2026년 8월 업데이트), 주한 필리핀대사관 공지(2026년 9월), 필리핀 이민국 시민헌장 2026(NAIA 3터미널·막탄세부·카가얀 노스 공항), 외교부 해외안전여행 '필리핀'(2026년 11월 28일 확인). 사진 칸의 형식·용량은 공식 사이트 화면 설정에서 확인했고, 로그인 뒤 화면은 바뀔 수 있어요. 등록 전에 공식 사이트를 한 번 더 확인하세요.</p>
