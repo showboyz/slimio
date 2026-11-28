@@ -1,0 +1,321 @@
+<!--
+네이버 블로그 글 #112 — 태국 입국신고서 TDAC 작성법: 공식 사이트·제출 시기(도착일 포함 3일)·가짜 사이트·헷갈리는 칸(직업·교통수단·숙소·최근 방문 국가)·가족 10명·제출 뒤 수정·확인 메일 QR·여권 사진 5MB (blog.naver.com/todayz777)
+제목: 태국 입국신고서 TDAC 작성법: 공식 사이트·도착일 포함 3일·직업·교통수단 칸, 가족 10명·수정 (2026)
+태그: 태국입국신고서, 태국입국신고서tdac, 태국입국신고서작성법, 태국입국신고서사이트, 태국입국신고서직업, 태국입국신고서수정, 태국입국신고서교통수단, 태국tdac, tdac작성방법, 태국입국신고서가족추가방법
+근거: (모두 2026-11-28 확인. 원문 텍스트·파일: scratchpad r1128/blog2/112/src/*, dl/*)
+  ① 태국 이민국 TDAC 공식 사이트(https://tdac.immigration.go.th → /arrival-card/, 앱 버전 "Version 2026.11.00-0552") — 페이지 제목 "Official Thailand Digital Arrival Card (TDAC) – No Fees Required". 화면 문구는 사이트가 불러오는 문구 파일에서 영어·한국어를 함께 읽음(assets/bundle/common/en.json·kr.json, assets/bundle/tac/arrival-card/en.json·kr.json): 첫 화면 공지 "4. Foreigners are required to submit their arrival card information 3 days in advance of their arrival date in Thailand." / 한국어 화면 "4. 외국인은 태국 도착일 3일 전까지 입국 카드 정보를 제출해야 합니다." / 버튼 'Arrival Card'(입국 카드)·'Update Arrival Card'(입국 카드 업데이트)·Continue(계속)·Preview(미리 보기)·Submit(제출)·'Add Other Travelers'(다른 여행자 추가하기)·'Same as previous Traveler'(이전 여행자와 동일)·'Delete This Traveler'(이 여행자 삭제)·'Retrieve with Passport'(여권으로 정보 조회)·'Scan Passport'(여권 스캔)·'Upload from Device'(장치에서 업로드) / 칸 이름 Family Name(성)·First Name(이름)·Middle Name(미들네임/중간이름)·Occupation(직업)·City/State of Residence(도시/거주)·Country/Territory of Residence(거주 국가/지역)·Visa No.(비자 번호)·Date of Arrival(도착 날짜)·Country/Territory where you Boarded(탑승한 국가/지역)·Purpose of Travel(여행 목적)·Mode of Travel(여행 방법)·Mode of Transport(교통수단)·Flight No./Vehicle No.(항공편 번호/차량 번호.)·Departure Information(출발 정보)·Type of Accommodation in Thailand(태국의 숙박 유형)·Province(도,주)·District, Area(지구, 특별구)·Sub-District, Sub-Area(세부 지역)·Post Code(우편번호)·Address(주소)·"I am a transit passenger, I don't stay in Thailand."(저는 환승 승객이며 태국에 머무르지 않습니다.)·"Is this trip is only DAY TRIP"(이 여행은 원데이트립 인가요?)·"Please list the name of the countries/territories where you stayed within two weeks before arrival"(입국 전 2주 동안 체류한 국가/지역의 이름을 작성해 주세요)·"Do you have Yellow Fever Vaccination Certificate?"·증명서 "JPG, JPEG, PNG, and PDF files, maximum size 5MB"·"Please proceed to the Department of Disease Control counter before entering the immigration checkpoint." / 여권 업로드 "JPG, JPEG, PNG, or BMP, with a maximum size of 5MB." / 성 칸 안내 "Only letters A-Z are allowed. Enter '–' if none." / 제출 화면 "Your Thailand Digital Arrival Card submission is successful!"(태국 디지털 입국 카드 제출이 완료되었습니다!)·"This acknowledgement message will also be sent to the email address you have provided."·"Please note that the Thailand Digital Arrival Card is not visa."·'Download'·'Open in New Tab'·"Please specify an email to send Thailand Digital Arrival Card" / 수정 화면 "Please note that you will not be able to update the following information:"·TH Digital Arrival Card No.(태국 디지털 입국 카드 번호) / 아래쪽 TPB 안내 "Tourist Police Bureau … please download the TPB application". 사이트 코드에서 본 입력 규칙(공식 사이트 자체 코드): Occupation 필수·영문자·띄어쓰기·기호만(숫자·한글 불가), Visa No.·Middle Name은 필수 표시 없음, 출발 정보 날짜는 도착 날짜 이후여야 함(=태국을 떠나는 날)
+  ② TDAC 사용자 가이드(tdac.immigration.go.th/manual/en/index.html·/manual/kr/index.html, "User Guide Version 1.20 for Application Version 2026.11.00") — "All non-Thai nationals entering the Kingdom of Thailand are required to complete the Thailand Digital Arrival Card online prior to entry.", "regardless of their mode of transportation via land, air, or sea", "You can update the submitted information anytime before your travel."(한국어판 "도착일 전까지 언제든지"), 제출 순서(Arrival Card → 개인·여권 정보 Continue → 여행·숙박 Continue → 건강 Preview → Edit 확인 → 이메일 → 약관 Submit → 다운로드), 그룹 "Repeat steps 2–4 … 'Same as Previous Traveler' … 'Preview'", 수정 검색 "TH Digital Arrival Card No. / Date of Birth / Nationality/Citizenship", Remark "All details must be entered in English.", "type three characters of the desired information", "Please recheck your information every time you retrieve data from the MRZ.", "Group submission can include up to 10 entries per submission.", "you will not be able to update the following information: Full Name (In Passport) / Nationality / Citizenship / Date of Birth"
+  ③ TDAC FAQ·버전 기록(tdac.immigration.go.th/manual/en/faq.html·/manual/kr/faq.html) — "within 3 days in advance of arriving in Thailand (including the date of arrival)"(한국어 "도착일을 포함하여 태국 도착 3일 전부터 제출할 수 있습니다."), "Do children need TDAC? Yes, all travelers, including infants and children", 환승 "If you're not passing through immigration, a TDAC is not required. If you leave the airport, a TDAC is required.", 승무원 "No", 키오스크 5곳(Suvarnabhumi·Don Mueang·Phuket·Chiang Mai·Hat Yai), "TDAC does not send reminders.", "about 3-5 minutes per person", 필요 정보(Passport details / Flight number and arrival date / Address in Thailand / Travel purpose / Health Declaration Information / Email for Receiving the TDAC), "only valid for one time use", "Can I save my progress and finish later? Unfortunately, no", "Can I submit TDAC for someone else? Yes, … family members, children", "The system will consider only the most recent submission valid.", "You can update any incorrect information using the 'Update Arrival Card' function except for your Full Name, Passport Number, Nationality, and Date of Birth.", "What if my flight or hotel changes? … you can update or submit a new form before your entry.", "Passengers may be denied entry based on immigration discretion.", "Do I need to print anything? No … show it on your phone … a good idea to print a copy just in case.", QR 못 받으면 "Please contact the Immigration Officer at the entry checkpoint.", 키오스크 제출은 "take a photo of the QR Code", 대행 "Yes, if authorized by the clients", 이메일 없으면 "create an email address". 버전 기록: 2026.11.00(2026-11-19), 2025.03.01 "optional field for Departure Information"·"Post Code field to automatically display a default value"·"removing the requirement to input the Email Address"(개인정보 단계), 2025.04.03 'Flight No./Vehicle No.' "up to 20 characters", 2025.04.04 District·Sub District 필수 표시가 숙박 유형에 따라 달라짐, 2025.05.00 "enabled editing of Passport No.", 2025.07.00 주소 "up to 215 characters"
+  ④ 주태국 대한민국 대사관 '태국 입국절차 재안내(디지털 입국 카드, TDAC)'(mofa.go.kr/th-ko/brd/m_25795/view.do?seq=1347408, 2026-08-31) — "작성 시점 : 태국에 입국하는 날을 포함하여 입국 전 3일 이내", "예시) 5월 4일 태국 입국 시 : 5월 2일 ~ 5월 4일 사이에 작성하여 제출", "TDAC를 제출한 이후에 여행 일정이 연기된 경우 도착 일정에 맞춰 다시 작성하여야 합니다.", "태국 입국심사관에게 여권과 함께 접수 확인 메일을 제시", "접수 확인 메일을 별도로 소지(출력 또는 캡쳐 등)", "필요 시 우측 상단 언어 변경을 통해 한국어로 전환", "사칭 또는 유료 사이트", "TDAC 신청 수수료로 많게는 수 천 바트", "공식 홈페이지를 통한 TDAC 신청은 수수료가 무료이고, 별도 결제 시스템이 없습니다." / 같은 대사관 '디지털 입국 카드 신청 관련 주의사항 안내'(seq=1347255, 2025-06-11) "태국 정부기관 웹사이트를 의미하는 “go.th”가 포함되어 있는지 확인" / '태국 입국절차 변경(디지털 입국 카드) 안내'(seq=1347228) 첨부 태국 이민국 브로셔 "Submit it within 3 days before arrival in Thailand", "Present your acknowledgment email and travel documents"
+  ⑤ 주태국 대한민국 대사관 '태국 비자면제 제도 개편 관련 공지'(seq=1347415, 2026-09-09) — "태국 내무부는 2026.09.15.부터 개편된 비자면제 제도를 시행", "한국은 1981년 체결된 한-태 비자면제협정에 따라 ④협정에 따른 비자면제에 해당되어 1회 입국 시 90일간 체류가 가능" / 태국 외교부 요약표 'Summary: The revision of Thailand's visa exemption and VoA schemes, 2026'(image.mfa.go.th …/2026-05-22/…_ver._eng.pdf) "Bilateral Agreements 90 days … Korea (ROK)"
+  ⑥ 주한 태국대사관 'Thailand Digital Arrival Card (TDAC) 태국 입국 규정'(seoul.thaiembassy.org/kr/publicservice/thailand-digital-arrival-card-tdac-korean-ver) — "입국 예정일로부터 3일 이내에 온라인으로 작성", "TM6 Form을 대체" / 주아르헨티나 태국대사관 TDAC 안내(buenos-aires.thaiembassy.org, 2026-02-26 갱신) "Parents or guardians accompanying the child must complete the form on their behalf.", "travelers should be wary of any website charging administrative fees" / 주두바이 태국총영사관 "Submission is free -of-charge"
+  ⑦ 도구 화면 문구: 실제 https://pdfslimio.com/ko/compress-image.html?notrack (2026-11-28) — 제목 '사진 용량 줄이기', '목표 용량'(제한 없음 — 알맞게 최적화·…·1MB 이하·2MB 이하), '크기 조절'(원래 크기 유지·긴 변 1920px 기본 선택), 버튼 '사진 용량 줄이기', "사진은 내 기기 밖으로 나가지 않아요. 위치정보(EXIF)도 지워져요."
+  확인 못 한 것: 목록에서 고르는 칸(Purpose of Travel·Mode of Transport·Type of Accommodation)의 항목 이름 — 공식 매뉴얼·FAQ에 없고, 입력 화면은 'Arrival Card' 버튼 앞 Cloudflare 자동 접속 확인(Turnstile)을 거쳐야 열려서 우회하지 않고 열지 않음 → 글에 "공식 안내에서 확인하지 못했어요"로 씀. 여권번호 수정 가능 여부(FAQ는 불가, 2025.05 버전 기록은 수정 가능 → 글에 엇갈린다고 쓰고 새로 내기를 권함). 숙소가 여러 곳일 때 어느 곳을 쓰는지(공식 안내 없음). 경유편일 때 '탑승한 국가' 기준(칸 이름 뜻만 씀). 공식 TDAC 앱 존재 여부(매뉴얼·FAQ는 웹 주소만 안내 → "찾지 못했어요"). 그룹 제출 때 확인 메일이 몇 통 오는지
+수요: 네이버 자동완성(ac.py, 2026-11-28) '태국 입국신고서' → tdac·작성법·사이트·작성·직업·tdac 사이트·수정·어플·교통수단 / 'tdac' → 태국 tdac 사이트·작성·작성 방법·방콕 tdac·입국심사·뜻 / '태국 tdac' → 사이트·작성·작성 방법·앱·직업·작성 사이트·작성 시기·주소·가족 / '태국 입국신고서 작성' → 작성법·작성 시기·예시·사이트·기간·모바일·직업 / '태국 입국신고서 가족' → 가족 추가 방법 / 'tdac 수정' → TDAC 수정방법 / 'tdac 직업' → 직업 작성·직업 은퇴. rank.py(11/28) '태국 입국신고서' 우리 글 블로그 탭·통합검색 모두 없음. top.py(11/28) '태국 입국신고서': hamster0_·airportbusguide·travelreadykr·cleanmong·chsua1267·viadelapaz / '태국 입국신고서 직업': ochh6616·hamster0_·erinhottie·yomo__·globping·zzoo_bbi / '…교통수단': labravvaa·qlzbflals·ahnys0·seopnuna·km277·hongbo1021 / '태국 tdac 수정': airportbusguide·abalorio·joytrip8·tr_ar·mano0822·letchugotrip (첫 시도는 403, 잠시 뒤 다시 성공). 상위 6개 본문(scratchpad 112/comp) — 3일·무료·가족 10명은 대부분 다룸. 한국어 화면 공지 번역('3일 전까지')과 원문 차이, 칸의 한국어 화면 이름(도시/거주 등), 수정 불가 항목이 공식 안내끼리 엇갈리는 점, 2026-09-15 태국 비자면제 개편 뒤 한국 90일, 알림 없음·중간 저장 불가·키오스크 5곳, TPB 앱은 TDAC 앱이 아님, 여권 사진 5MB 제한은 6개 모두 없음 → 이 글의 차별점
+겹침 점검: 태국 TDAC 전용 글은 없음(naver·tistory·사이트 가이드에서 '태국' 언급은 #47 국제운전면허 사용국, #73 아포스티유 가입국, #72·T26 캄보디아 육로 국경뿐 — 모두 한 줄, 주제 다름). 같은 갈래 #51 호주 ETA(링크), #54 영국 ETA·#71 뉴질랜드 ETA·#72 캄보디아 e비자(링크 없음, 구성·문장 새로 씀). 겹침 수치는 아래
+겹침 수치: overlap.py(2026-11-28, 원래 저장소·워크트리에서 각각 실행 — 도구는 원래 저장소의 naver·tistory·content/guides를 비교) 12단어 0%(공통 0개, grams 1632) / 8단어 0%(공통 0개, grams 1636). 워크트리 blog1128b의 naver·tistory·content/guides·public/ko/guides 239개 파일(같은 날 쓰는 #111~#123 초안 포함)과 따로 견줘도 12·8단어 모두 0%
+실험: (2026-11-28 20:37 KST, 실제 https://pdfslimio.com/ko/compress-image.html?notrack, playwright-core + Chrome headless, 화면 400×860, scratchpad r1128/blog2/112/exp/mk.mjs·run.mjs·results.json, 페이지 오류 0, '오늘 남은 횟수' 20/20 → 16/20, 서버로 가는 요청은 /api/consume(횟수 세기)·cdn-cgi/rum뿐 — 사진 업로드 없음) 실험용 가상 여권면 사진을 canvas로 직접 그림('PASSPORT 여권 (가상 예시)', SPECIMEN 워터마크, '가상 예시 · 실험용으로 만든 그림 · 실제 여권 아님', 얼굴 없는 실루엣, HONG/GILDONG, 여권번호 M00000000, 지어낸 MRZ 두 줄, 책상·그림자·노이즈), 4032×3024 JPG 6,157,717바이트(도구 표시 5.87 MB — TDAC 여권 업로드 한도 5MB 초과). 결과(화면 표시 / 내려받은 파일): 기본값(제한 없음·긴 변 1920px) 5.87 MB → 351.9 KB · 1920×1440 / 360,365B · 2MB 이하+원래 크기 유지 1.87 MB · 4032×3024 / 1,960,183B · 2MB 이하+긴 변 1920px 627.4 KB / 642,445B · 1MB 이하+긴 변 1920px 627.4 KB / 642,445B. 기본값 결과의 MRZ 부분을 잘라 봄(cards/mrz-result.jpg) — 두 줄 글자 또렷. TDAC 사이트의 실제 MRZ 읽기는 실험하지 않음
+이미지: tdac-hero.jpg(새, 1200×630 99.2KB — 남색 #13235b 바탕, '태국 입국신고서 TDAC 작성법', '도착일 포함 3일·무료·가족 10명', 공식 주소 상자 'tdac.immigration.go.th · 끝이 go.th인지 확인', 오른쪽 휴대폰 속 가짜 격자 무늬(스캔 안 되는 그림), '그림 예시 · 실제 화면 아님'), tdac-date-ko.jpg(새, 1200×537 81.8KB — 12/21 ✗ 이름, 12/22·12/23·12/24(도착일) ✓ 가능, '일정이 미뤄지면 새 도착일에 맞춰 다시 내요'), tdac-fields-ko.jpg(새, 1200×648 110.1KB — 직업·교통수단 편명·숙소·최근 방문 국가 4칸), tdac-update-ko.jpg(새, 1200×683 97.4KB — 업데이트로 수정 vs 수정 안 됨(이름, 국적, 생년월일 → 새로 제출), '여러 번 내면 가장 최근 제출만 유효'), tdac-passport-kb-ko.jpg(새, 1200×799 155.3KB — 실험 결과 5.87MB → 351.9KB와 줄인 사진의 MRZ 부분). 중요 글자 44px 이상(설명 줄만 22~34px), 짧은 줄 6줄 이하, 얼굴 없음, 공식 화면 캡처 없음(칸 이름만 공식 문구 그대로)
+예약: 제안 2026-12-05(토) 19:00 — 미예약
+붙이는 법: IMG 표시 자리에서 끊어 붙이고 편집기 '사진'으로 올림. IMG 바로 앞에는 소제목(h2)을 두지 않음. 그림 버튼·CTA 상자 없이 본문 글자 링크 3개: 태국 이민국 TDAC 공식 사이트(https://tdac.immigration.go.th), SlimIO(pdfslimio.com) 사진 용량 줄이기(https://pdfslimio.com/ko/compress-image.html), #51 호주 ETA(https://blog.naver.com/todayz777/224458925756 — PostTitleListAsync(2026-11-28)에서 주소 확인)
+-->
+
+<!--IMG:tdac-hero.jpg-->
+
+<p>태국 항공권을 끊으면 꼭 듣는 말이 있어요. <b>"TDAC 미리 내세요."</b> ✈️</p>
+
+<p>그런데 검색하면 돈을 받는 사이트가 먼저 보이기도 하고, 직업이나 교통수단 칸에서 손이 멈추죠.</p>
+
+<p>11월 28일에 태국 이민국 TDAC 공식 사이트의 사용 설명서와 FAQ, 영어·한국어 화면 문구를 직접 읽었어요.</p>
+
+<p>주태국 한국대사관과 주한 태국대사관 공지도 함께 봤어요. 📝</p>
+
+<p><b>⏱ 3줄 요약</b><br>
+1️⃣ 태국 국적이 아니면 아기까지 모두 내요. <b>도착일 포함 3일 이내</b>, 비용은 무료예요<br>
+2️⃣ 공식 주소는 <b>tdac.immigration.go.th</b>예요. 결제 화면이 나오면 공식 사이트가 아니에요<br>
+3️⃣ 가족은 한 번에 <b>10명</b>까지 넣어요. 이름·국적·생년월일은 못 고쳐서 새로 내야 해요</p>
+
+<h2>🇹🇭 TDAC, 누가 내야 하나요</h2>
+
+<p>TDAC(Thailand Digital Arrival Card)는 예전 종이 입국신고서(TM6)를 대신하는 온라인 신고서예요.</p>
+
+<p>2025년 5월 1일부터 시작됐어요. 공식 FAQ는 대상을 <b>태국 국적이 아닌 모든 사람</b>으로 적어요.</p>
+
+<p>비행기만이 아니에요. 육로나 배로 들어가도 내야 해요.</p>
+
+<ul>
+  <li>👶 <b>아이·아기:</b> 유아와 어린이도 한 명씩 내요</li>
+  <li>🔁 <b>환승만 할 때:</b> 입국심사를 거치지 않으면 안 내요. 공항 밖으로 나가면 내야 해요</li>
+  <li>🧑‍✈️ <b>승무원:</b> 대상이 아니에요</li>
+</ul>
+
+<p>TDAC는 비자가 아니에요. 비자 여부와 상관없이 따로 내는 신고서예요.</p>
+
+<p>참고로 태국은 2026년 9월 15일부터 비자 면제 제도를 바꿨어요.</p>
+
+<p>주태국 한국대사관 공지에 따르면 한국은 1981년 협정 대상이라 한 번에 <b>90일</b> 무비자가 그대로예요.</p>
+
+<h2>📅 언제 내나요? '3일 전까지'가 아니에요</h2>
+
+<p>공식 FAQ 문장은 이래요. "within 3 days in advance of arriving in Thailand (including the date of arrival)".</p>
+
+<p>도착일을 포함한 <b>3일 안</b>에 내라는 뜻이에요. 그보다 일찍은 못 내요.</p>
+
+<!--IMG:tdac-date-ko.jpg-->
+
+<p>주태국 한국대사관 예시도 같아요. 5월 4일에 들어가면 5월 2일~4일 사이에 내요.</p>
+
+<p>⚠️ 사이트를 한국어로 바꾸면 첫 화면 공지가 이렇게 보여요. "외국인은 태국 도착일 3일 전까지 입국 카드 정보를 제출해야 합니다."</p>
+
+<p>마감일처럼 읽히지만 영어 원문은 "3 days in advance"예요. 한국어 FAQ도 "3일 전부터 제출할 수 있습니다"라고 적어요.</p>
+
+<ul>
+  <li>🌙 <b>기준 날짜:</b> 칸 이름이 '도착 날짜(Date of Arrival)'예요. 밤 비행기는 항공권의 태국 도착 날짜를 보세요</li>
+  <li>🔕 <b>알림 없음:</b> 시스템이 미리 알려 주지 않아요. 달력에 직접 적어 두세요</li>
+  <li>🗓️ <b>일정이 미뤄지면:</b> 새 도착일에 맞춰 다시 작성하라는 게 대사관 안내예요</li>
+  <li>🛬 <b>휴대폰·인터넷이 없으면:</b> 도착 공항에 키오스크와 와이파이가 있어요</li>
+</ul>
+
+<p>키오스크가 있는 공항은 수완나품, 돈므앙, 푸껫, 치앙마이, 핫야이 5곳이에요(공식 FAQ).</p>
+
+<h2>💸 무료예요, 가짜 사이트 구별법</h2>
+
+<p>공식 사이트는 제목부터 "No Fees Required"예요. 신청 수수료가 없다는 뜻이에요.</p>
+
+<p>그런데 주태국 한국대사관이 두 번이나 공지를 올렸어요. 검색하면 다른 사이트가 위에 뜨는 경우가 있다고요.</p>
+
+<p>그런 곳은 신청 수수료로 많게는 <b>수천 바트</b>를 받는대요. 공식 사이트는 결제 시스템 자체가 없어요.</p>
+
+<table>
+  <tr><th>확인할 것</th><th>공식 사이트</th><th>의심할 곳</th></tr>
+  <tr><td>주소</td><td>tdac.immigration.go.th</td><td>주소 끝에 go.th가 없음</td></tr>
+  <tr><td>결제</td><td>결제 화면 없음</td><td>카드 결제·수수료 요구</td></tr>
+</table>
+
+<p>대사관은 주소에 태국 정부기관을 뜻하는 "go.th"가 있는지 확인하라고 해요.</p>
+
+<p>여행사가 대신 내 주는 것 자체는 공식 FAQ상 가능해요. 다만 직접 하면 무료라는 점은 알아 두세요.</p>
+
+<p>📱 <b>앱이 따로 있나요?</b> 공식 매뉴얼과 FAQ가 안내하는 곳은 웹사이트 하나예요.</p>
+
+<p>따로 내려받을 TDAC 앱은 공식 안내에서 찾지 못했어요. 휴대폰 브라우저로 열면 돼요.</p>
+
+<p>공식 사이트 아래쪽의 'TPB 앱' 안내는 태국 관광경찰(Tourist Police Bureau) 앱이에요. TDAC를 내는 앱이 아니에요.</p>
+
+<p>👉 바로 가기: <a href="https://tdac.immigration.go.th">태국 이민국 TDAC 공식 사이트(tdac.immigration.go.th)</a></p>
+
+<h2>🧾 준비물과 화면 순서</h2>
+
+<p>공식 FAQ가 꼽은 준비물이에요. 다 모아 두면 1인당 <b>3~5분</b>이면 된대요.</p>
+
+<ul>
+  <li>🛂 여권</li>
+  <li>✈️ 항공편 번호와 도착일</li>
+  <li>🏨 태국 숙소 주소</li>
+  <li>🎯 여행 목적, 건강 신고 정보</li>
+  <li>📧 TDAC를 받을 이메일</li>
+</ul>
+
+<p>⚠️ 중간 저장이 안 돼요. FAQ도 정보를 먼저 다 모은 뒤 한 번에 끝내라고 해요.</p>
+
+<p>화면은 오른쪽 위에서 한국어로 바꿀 수 있어요. 하지만 입력은 <b>모두 영어</b>로 해야 해요.</p>
+
+<p>순서는 이래요. 버튼은 영어 화면 이름과 한국어 화면 이름을 같이 적었어요.</p>
+
+<ol>
+  <li>첫 화면에서 'Arrival Card(입국 카드)'</li>
+  <li>여권·개인 정보 입력 → 'Continue(계속)'</li>
+  <li>여행·숙박 정보 입력 → 'Continue(계속)'</li>
+  <li>건강 신고 → 'Preview(미리 보기)'</li>
+  <li>내용 확인, 받을 이메일 입력, 약관 동의 → 'Submit(제출)'</li>
+  <li>TDAC 문서 내려받기</li>
+</ol>
+
+<p>나라처럼 목록에서 고르는 칸은 영어 세 글자를 치면 후보가 떠요. 한국은 KOR을 치면 돼요.</p>
+
+<h2>✍️ 헷갈리는 칸 ① 이름·직업·사는 곳</h2>
+
+<p>검색이 많은 칸 네 개를 먼저 한 장으로 모았어요.</p>
+
+<!--IMG:tdac-fields-ko.jpg-->
+
+<p>개인 정보 단계는 이렇게 쓰면 돼요.</p>
+
+<table>
+  <tr><th>칸(영어)</th><th>한국어 화면</th><th>이렇게 써요</th></tr>
+  <tr><td>Family Name</td><td>성</td><td>여권의 영문 성</td></tr>
+  <tr><td>First Name</td><td>이름</td><td>여권의 영문 이름</td></tr>
+  <tr><td>Middle Name</td><td>미들네임/중간이름</td><td>없으면 비워요</td></tr>
+  <tr><td>Occupation</td><td>직업</td><td>영어로 직접 입력</td></tr>
+  <tr><td>City/State of Residence</td><td>도시/거주</td><td>사는 도시(예: SEOUL)</td></tr>
+  <tr><td>Country/Territory of Residence</td><td>거주 국가/지역</td><td>KOR 치고 고르기</td></tr>
+  <tr><td>Visa No.</td><td>비자 번호</td><td>비자를 받은 사람만</td></tr>
+</table>
+
+<p>👔 <b>직업(Occupation)</b>은 목록이 아니라 직접 쓰는 칸이에요. 비워 두면 넘어가지 않아요.</p>
+
+<p>정해진 표현 목록은 공식 안내에 없어요. 회사원이면 OFFICE WORKER, 학생이면 STUDENT처럼 쉬운 영어면 돼요.</p>
+
+<p>한글과 숫자는 들어가지 않아요. 영문자와 띄어쓰기, 일부 기호만 받아요.</p>
+
+<p>🏙️ '도시/거주'는 번역이 어색한 칸이에요. 영어 원문은 City/State of Residence, 즉 지금 사는 도시예요.</p>
+
+<p>📧 이메일은 개인 정보 단계가 아니라 마지막 미리 보기 단계에서 적어요. TDAC가 그 주소로 가요.</p>
+
+<h2>🚌 헷갈리는 칸 ② 교통수단·편명</h2>
+
+<p>여행 정보 단계예요. 칸 이름이 비슷해서 많이들 멈춰요.</p>
+
+<table>
+  <tr><th>칸(영어)</th><th>한국어 화면</th><th>이렇게 써요</th></tr>
+  <tr><td>Date of Arrival</td><td>도착 날짜</td><td>태국에 내리는 날</td></tr>
+  <tr><td>Country/Territory where you Boarded</td><td>탑승한 국가/지역</td><td>태국행을 탄 나라</td></tr>
+  <tr><td>Purpose of Travel</td><td>여행 목적</td><td>목록에서 고르기</td></tr>
+  <tr><td>Mode of Travel</td><td>여행 방법</td><td>항공·육로·해상</td></tr>
+  <tr><td>Mode of Transport</td><td>교통수단</td><td>세부 종류 고르기</td></tr>
+  <tr><td>Flight No./Vehicle No.</td><td>항공편 번호/차량 번호</td><td>항공권의 편명</td></tr>
+</table>
+
+<p>🚌 <b>교통수단</b> 칸은 '여행 방법'과 짝이에요. 여행 방법에서 항공·육로·해상을 정하고, 교통수단에서 세부 종류를 골라요.</p>
+
+<p>목록 항목의 정확한 이름은 공식 매뉴얼과 FAQ에 나오지 않아 확인하지 못했어요. 내가 타는 편에 맞는 항목을 고르세요.</p>
+
+<p>✈️ 편명은 항공권에 적힌 그대로 넣어요. 이 칸은 20자까지 받아요.</p>
+
+<p>🔙 '출발 정보(Departure Information)'는 한국에서 떠나는 게 아니에요. <b>태국을 떠나는</b> 날과 편이에요.</p>
+
+<p>이 출발 정보는 선택 칸이에요. 날짜는 도착 날짜보다 앞설 수 없어요.</p>
+
+<p>여행 목적은 목록에서 골라요. 맞는 항목이 없으면 기타를 고르고 영어로 직접 적어요.</p>
+
+<h2>🏨 헷갈리는 칸 ③ 숙소·최근 방문 국가</h2>
+
+<p>숙소는 'Type of Accommodation in Thailand(태국의 숙박 유형)'부터 골라요. 그다음 주소를 나눠 적어요.</p>
+
+<ul>
+  <li>🗺️ Province(도,주) → District, Area(지구, 특별구) → Sub-District, Sub-Area(세부 지역)</li>
+  <li>📮 Post Code(우편번호)는 주와 구를 고르면 기본값이 자동으로 들어가요</li>
+  <li>🏠 Address(주소)에는 숙소 이름과 영문 주소를 적어요. 215자까지 돼요</li>
+</ul>
+
+<p>숙박 유형에 따라 구·세부 지역 칸이 필수인지가 달라져요. 영문 주소는 숙소 예약 확인 메일에서 찾으면 편해요.</p>
+
+<p>입력 칸은 숙소 한 곳만 받아요. 여러 곳을 옮겨 다닐 때 어디를 쓰라는 기준은 공식 안내에서 확인하지 못했어요.</p>
+
+<p>🔁 태국에 묵지 않는 사람을 위한 체크 칸도 있어요. "저는 환승 승객이며 태국에 머무르지 않습니다."와 당일치기를 묻는 칸이에요.</p>
+
+<p>🩺 <b>최근 방문 국가</b>는 건강 신고 단계에서 물어요. "입국 전 2주 동안 체류한 국가/지역의 이름을 작성해 주세요."</p>
+
+<p>한국에서 바로 간다면 한국을 넣어요. 2주 안에 머문 나라가 더 있으면 그 나라도 함께 넣어요.</p>
+
+<p>이 나라나 탑승국, 국적, 항공편이 태국 보건부 목록에 있으면 추가 질문이 나와요. 황열 예방접종 증명서 같은 거예요.</p>
+
+<p>증명서 파일은 JPG·JPEG·PNG·PDF, 5MB 이하예요. 해당하면 입국심사 전에 질병통제국 카운터에 들르라는 안내도 떠요.</p>
+
+<h2>👨‍👩‍👧 가족·일행 한 번에 넣기</h2>
+
+<p>한 번에 최대 <b>10명</b>까지 낼 수 있어요. 가족이나 아이 것을 대신 써도 된다고 FAQ에 적혀 있어요.</p>
+
+<ol>
+  <li>첫 번째 사람의 개인·여행·숙박·건강 정보를 넣어요</li>
+  <li>'Add Other Travelers(다른 여행자 추가하기)'를 눌러요</li>
+  <li>다음 사람의 여권 정보를 넣어요</li>
+  <li>일정과 숙소가 같으면 'Same as Previous Traveler(이전 여행자와 동일)'에서 골라요</li>
+  <li>다 넣었으면 'Preview(미리 보기)'에서 확인하고 제출해요</li>
+</ol>
+
+<p>잘못 넣은 사람은 'Delete This Traveler(이 여행자 삭제)'로 빼요.</p>
+
+<p>아기도 한 사람으로 따로 넣어요. 주아르헨티나 태국대사관 안내는 함께 가는 부모나 보호자가 대신 작성한다고 적어요.</p>
+
+<p>11명 이상이면 10명 제한 때문에 나눠서 내야 해요. 중간 저장이 안 되니 모두의 여권을 미리 옆에 두세요.</p>
+
+<h2>✏️ 제출한 뒤 수정하는 법</h2>
+
+<p>출발 전이라면 언제든 고칠 수 있어요. 첫 화면에서 'Update Arrival Card(입국 카드 업데이트)'를 눌러요.</p>
+
+<p>내 제출 건을 찾으려면 세 가지가 필요해요.</p>
+
+<ul>
+  <li>🔢 TDAC 번호(TH Digital Arrival Card No.)</li>
+  <li>🎂 생년월일</li>
+  <li>🌏 국적</li>
+</ul>
+
+<p>그러니 제출 화면이나 메일에 있는 <b>TDAC 번호</b>는 꼭 남겨 두세요.</p>
+
+<!--IMG:tdac-update-ko.jpg-->
+
+<p>🚫 다만 <b>이름·국적·생년월일</b>은 고칠 수 없어요. 매뉴얼과 FAQ가 똑같이 적어요.</p>
+
+<p>여권번호는 공식 안내끼리 엇갈려요. FAQ는 못 고친다고 하고, 2025년 5월 버전 기록은 고칠 수 있게 바꿨다고 해요.</p>
+
+<p>여권번호가 틀렸다면 새로 내는 쪽이 확실해요.</p>
+
+<p>새로 내도 괜찮아요. 여러 번 내면 <b>가장 최근 제출</b>만 유효하다고 FAQ에 적혀 있어요.</p>
+
+<p>항공편이나 호텔이 바뀌어도 입국 전에 고치거나 새로 내면 돼요. 도착일이 미뤄졌다면 새 날짜에 맞춰 다시 써요.</p>
+
+<p>대충 써도 되냐고요? FAQ는 정보가 틀리면 입국심사관 판단으로 입국이 거부될 수 있다고 적어요.</p>
+
+<h2>📱 확인 메일·QR, 심사대에서 보여 주기</h2>
+
+<p>제출하면 "태국 디지털 입국 카드 제출이 완료되었습니다!"가 떠요. 이어서 문서를 내려받거나 새 탭에서 열 수 있어요.</p>
+
+<p>같은 내용이 적어 둔 이메일로도 와요. <b>QR 코드</b>가 담긴 문서예요.</p>
+
+<ul>
+  <li>🖨️ <b>출력:</b> 꼭 안 해도 돼요. 휴대폰에 내려받아 보여 주면 된대요(FAQ)</li>
+  <li>📸 <b>캡처:</b> 공항 인터넷이 느릴 수 있으니 출력이나 캡처로 따로 챙기래요(대사관)</li>
+  <li>🛂 <b>심사대:</b> 여권과 함께 확인 메일을 보여 줘요</li>
+  <li>❓ <b>메일이 안 왔다면:</b> 입국심사대 직원에게 말하래요</li>
+</ul>
+
+<p>휴대폰이 없는 일행은 한 장 출력해 두면 마음이 편해요. 키오스크로 냈다면 화면의 QR을 사진으로 찍어 두래요.</p>
+
+<p>TDAC는 한 번 들어갈 때만 써요. 다음 태국 여행 때는 새로 내야 해요.</p>
+
+<h2>📸 여권 사진으로 자동 입력, 5MB 넘으면 (실험)</h2>
+
+<p>개인 정보 단계에 'Retrieve with Passport(여권으로 정보 조회)' 버튼이 있어요. 여권 아래쪽 두 줄(MRZ)을 읽어 칸을 채워 줘요.</p>
+
+<p>카메라로 찍는 'Scan Passport(여권 스캔)'와 파일을 올리는 'Upload from Device(장치에서 업로드)'가 있어요.</p>
+
+<p>올리는 파일은 <b>JPG·JPEG·PNG·BMP, 5MB 이하</b>예요. 불러온 뒤에는 내용을 매번 다시 확인하라고 매뉴얼에 적혀 있어요.</p>
+
+<p>요즘 휴대폰 사진은 5MB를 넘기도 하죠. 그래서 제가 만든 무료 도구로 직접 줄여 봤어요.</p>
+
+<!--IMG:tdac-passport-kb-ko.jpg-->
+
+<p>실험용으로 그린 가상 여권면 사진(4032×3024, 도구 표시 5.87MB)을 썼어요. 실제 여권이 아니에요.</p>
+
+<table>
+  <tr><th>설정</th><th>결과</th><th>크기</th></tr>
+  <tr><td>기본값(제한 없음·긴 변 1920px)</td><td>351.9KB</td><td>1920×1440</td></tr>
+  <tr><td>2MB 이하·원래 크기 유지</td><td>1.87MB</td><td>4032×3024</td></tr>
+</table>
+
+<p>기본값만으로 5MB보다 훨씬 작아졌어요. 아래 두 줄(MRZ) 글자도 또렷하게 남았어요.</p>
+
+<p>TDAC 사이트가 이 사진을 실제로 읽는지까지는 시험하지 않았어요. 읽은 결과는 꼭 눈으로 다시 확인하세요.</p>
+
+<p>👉 <a href="https://pdfslimio.com/ko/compress-image.html">무료 사진 용량 줄이기 도구(pdfslimio.com)</a>에 올리고 '사진 용량 줄이기'를 누르면 돼요.</p>
+
+<p>사진은 브라우저 안에서만 바뀌고 서버로 가지 않아요. 촬영 위치 같은 정보(EXIF)도 지워져요.</p>
+
+<p>여권 사진을 올리기 싫다면 이 단계는 건너뛰고 직접 입력해도 돼요.</p>
+
+<h2>✅ 출발 전 체크리스트</h2>
+
+<ul>
+  <li>☑️ 주소가 tdac.immigration.go.th인지, 결제 화면이 없는지</li>
+  <li>☑️ 도착일 포함 3일 안에 제출</li>
+  <li>☑️ 직업·사는 도시·편명·숙소 주소는 영어로</li>
+  <li>☑️ 가족은 10명까지 한 번에, 아기도 한 명으로</li>
+  <li>☑️ TDAC 번호와 QR 문서를 휴대폰에 저장</li>
+  <li>☑️ 심사대에서 여권과 함께 보여 주기</li>
+</ul>
+
+<p>다른 나라 입국 서류도 정리해 두었어요. 앱으로만 신청하는 호주는 <a href="https://blog.naver.com/todayz777/224458925756">호주 ETA 신청 방법 정리</a>에 있어요. 즐거운 태국 여행 되세요! 🌴</p>
+
+<p>출처: 태국 이민국(Immigration Bureau) TDAC 공식 사이트(tdac.immigration.go.th — 첫 화면 공지, 영어·한국어 화면 문구, 사용자 가이드 1.20판, FAQ·버전 기록, 앱 버전 2026.11.00), 주태국 대한민국 대사관 공지 '디지털 입국 카드 신청 관련 주의사항 안내'(2025.6.11)·'태국 입국절차 재안내'(2026.8.31)·'태국 비자면제 제도 개편 관련 공지'(2026.9.9), 태국 외교부 비자 면제 개편 요약표(2026), 주한 태국대사관·주아르헨티나 태국대사관 TDAC 안내. 2026년 11월 28일 확인 기준이고 화면 문구는 바뀔 수 있어요. 실험 수치는 실제 pdfslimio.com에서 쟀고, 여권 사진은 가상 예시예요.</p>
