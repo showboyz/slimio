@@ -1,0 +1,291 @@
+<!--
+네이버 블로그 글 #129 — 싱가포르 입국신고서 SG Arrival Card: 메일 두 통(확인 메일·e-Pass) 구별과 안 올 때 순서, D/E 번호로 수정·못 고치는 6칸, 큐알(비행기 입국은 불필요), 어플 vs 웹, 공식 사이트·무료, 도착일 포함 3일(싱가포르 날짜 기준), 헷갈리는 칸·여권 스캔·가족 10명 (blog.naver.com/todayz777)
+제목: 싱가포르 입국신고서 메일 안 올 때: 확인 메일·e-Pass 차이, D/E 번호로 수정·큐알·어플 정리 (2026)
+태그: 싱가포르입국신고서, 싱가포르입국신고서메일, 싱가포르입국신고서수정, 싱가포르입국신고서사이트, 싱가포르입국신고서어플, 싱가포르입국신고서큐알, sgarrivalcard, 싱가포르전자입국신고서, 싱가포르입국카드, 싱가포르epass
+근거: (모두 2026-11-29 확인. 원문 텍스트·파일: scratchpad r1129/blog/129/src/*, src/dl/*)
+  ① ICA 'SG Arrival Card with Electronic Health Declaration'(https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration, "Last updated 24 Nov 2026") — 제출 경로 "SGAC e-Service"·"MyICA Mobile application", "Download the official app for free…", "The app’s profile-saving function can auto-populate your information for future trips to Singapore.", "Submitting the SGAC is free. ICA does not support or endorse any commercial entity that charges a fee to submit the SGAC on your behalf.", 대상 "All travellers must submit … except: Travellers transiting or transferring through Singapore without clearing immigration", "You must submit the SGAC within 3 days (including the day of arrival) before you arrive in Singapore. For example, if you are arriving in Singapore on 30 June, you can submit your declaration from 28 June onwards.", "If there is a change in your health status after you have submitted your declaration, you must update it using the "Update SGAC" feature on the SGAC e-Service. It is an offence to submit a false declaration.", "The SGAC is not a visa.", "You will receive an acknowledgement email sent to your declared email address upon successful submission.", "After submitting your SGAC, you only need to present your travel document to the ICA officer at the immigration counter when you arrive.", "you can submit up to 3 trips per individual submission", "Time needed for online application: 5–7 mins". 'Submit Online'·'SGAC e-Service' 링크(/redirect-links/e-services/e-services--sgac)는 301로 https://eservices.ica.gov.sg/sgarrivalcard/ → 302 https://eservices.ica.gov.sg/arrivalcard 로 감. 앱 링크는 apps.apple.com/us/app/myica-mobile/id1584952674·play.google.com/store/apps/details?id=sg.gov.ica.mobile.app
+  ② ICA 'Advisory on Fake or Misleading Websites'(https://www.ica.gov.sg/about-ica/news-and-publications/public-advisories/advisory-on-fake-or-misleading-websites) — "Official ICA websites or e-Services’ URLs will always contain “.ica.gov.sg”." 예시 "https://eservices.ica.gov.sg/sgarrivalcard/", 유료 대행으로 수수료를 낸 사례("They were subsequently charged a processing fee, when the same submission done via ICA’s official SG Arrival Card e-Service would have been free of charge.") / ICA 'Public Advisory on the Submission of SG Arrival Card (SGAC)'(…/public-advisories/public-advisory-on-the-submission-of-sg-arrival-card-(sgac), "Last updated 30 Oct 2026") — "Submission of the SGAC is free and should only be done via ICA’s official channels ( SGAC e-Service or MyICA Mobile app )", Annex에 피할 사이트 1~63번(글에는 주소를 적지 않음)
+  ③ SGAC 공식 사이트 화면 문구(https://eservices.ica.gov.sg/arrivalcard — 사이트가 불러오는 공개 문구 파일 assets/i18n/en.json·ko.json, 화면 코드 main-G6QEKBET.js·chunk-*.js, 공개 설정 /arrivalcard/common/api/v1/common/onLoad. 로그인·제출은 하지 않음) — 첫 화면 'I am a Visitor'(방문객입니다)·'Autofill with Passport/Visa'(여권/비자로 자동 입력)·'Fill in Manually'(수동 입력)·'Other Services'(기타 서비스)·'Update Your Singapore Arrival Card'(싱가포르 입국 카드 수정)·'Retrieval of Electronic Pass (e-Pass)'(e-Pass 조회 포털), 번역 안내 "Translations are automatically generated."(번역은 자동으로 생성됩니다), 언어 메뉴에 한국어(ko) 있음, 단계 'Traveller Details'·'Visit Details'·'Review', 도착 날짜 칸은 싱가포르 날짜(Asia/Singapore) 기준 오늘부터 3개 선택지(getDateOfArrival, t=3), 툴팁 "Declaration can only be done within 3 days prior to date of arrival (including the day of arrival)…", 성명 칸 'Full Name (In Passport)' 안내 "Given name followed by Surname"(이름 + 성 순서), 이메일 툴팁 "the email address is not case-sensitive and is automatically set in uppercase format", 완료 화면 'Submission received'(제출 완료)·"Your Singapore Arrival Card submission is successful."·"An acknowledgement email has been sent to the email address you provided. Please check your junk or spam folder if you cannot find the email."(KO "확인 이메일이 입력한 이메일로 발송되었습니다. 스팸함도 확인해 주세요.")·'Tracking ID'·"Please note that the Singapore Arrival Card is not a visa. The use of the Singapore Arrival Card e-Service is free of charge.", 수정 조회 칸 5개(DE_NUMBER 최대 10자·NATIONALITY·DATE_OF_BIRTH·PASSPORT_NUMBER·DATE_OF_PASSPORT_EXPIRY), 외국인 수정 불가 목록 "1. Date of Arrival 2. Full Name 3. Passport Number 4. Date of Passport Expiry 5. Date of Birth 6. Nationality/Citizenship … please make a new submission.", 오류 "ERR0000032 Record has been utilised, no amendment can be made."·"ERR0000033 One or more travelers have used up the maximum allowable SGAC declaration count for the declared date of arrival."·"ERR0000042 … record has expired", D/E 툴팁 "The D/E number can be found from the SGAC Acknowledgement email…", e-Pass 조회 방법 'DE_NUMBER' 또는 'PASSPORT_DETAILS'(국적·생년월일·여권 번호·만료일), e-Pass 화면 'Download as PDF'(PDF 다운로드)·'Print'(인쇄), 여권 업로드 "Supported file types: PNG, JPG, BPM, HEIC, HEIF"·"Maximum file size: 10MB"·"Only one file can be uploaded."·"Ensure the Machine Readable Zone (MRZ) … is clearly visible."·오류 "The Machine Readable Zone (MRZ) could not be detected."·"Automatic passport image processing is not supported by your browser or security settings (e.g., Lockdown Mode)…", 여권 경고 "a minimum of 6-month passport validity is required when entering Singapore", 그룹 'Travelling as a group?'·'Add Traveller'·'Same as Group Leader'(그룹 리더와 동일)·'Submit All Travellers', 항공편: 'Flight Code'는 항공사 목록, 'Flight Number'는 숫자 칸, 'Private/Cargo Airline/Others'면 'Carrier Name/Flight Number', 숙박 유형 Hotel·Residential(주거지)·Transit·Day Trip, 호텔 툴팁 "select "OTHERS", and key in the hotel name manually", 'Last City/Port of Embarkation before Singapore'·'Next City/ Port of Disembarkation after Singapore'·'Same as Last City', 허위 건강 신고 "a fine of up to S$10,000 and/or imprisonment of up to 6 months". onLoad 설정: GROUP_SUBMISSION 10, CAPTCHA_ENABLED TRUE, 마지막 웹 갱신 2026-11-12T09:53:10Z. 선택 목록: 국적 'KOREAN, SOUTH'(KOR)·"DEMOCRATIC PEOPLE'S REPUBLIC KOREAN", 출생국 'REPUBLIC OF KOREA', 거주지 'SOUTH KOREA, SEOUL, SEOUL'·'SOUTH KOREA, GYEONGGI, OTHERS IN GYEONGGI'(경기는 GOYANG·SEONGNAM·SUWON·YONGIN만 따로 있음, 파주 없음), 항구 'SOUTH KOREA, INCHEON, INCHEON'(JCN), 항공사 KOREAN AIR (KE)·ASIANA AIRLINES (OZ)·JEJU AIR (7C)·SINGAPORE AIRLINES (SQ)·SCOOT (TR), 전화 +82. 외국인 건강 신고 3문항(공개 getForm FOREIGNER/SGAC, 영어·한국어): 발열·기침·호흡곤란·두통·구토·어지럼증 / 도착 전 6일 아프리카·중남미 황열 위험국 / 도착 전 21일 방글라데시·인도(케랄라·웨스트벵골)·아프리카·중동·중남미
+  ④ SGAC 공식 사이트 FAQ(같은 사이트 /arrivalcard/sgac/faq가 불러오는 공개 getForm SGAC/FAQ, 영어·한국어) — Q14 "Each group submission is capped at a maximum of 10 persons of the same residency type… It is not possible to submit a group submission for a mixture of residents and visitors. The trip details of the lead traveller (i.e. first traveller) will be replicated…", Q15 'Same as Lead Traveller' 해제, Q16 그룹은 한 번 여행만, Q18 "You can update your arrival information via "Update SG Arrival Card", provided the record has not expired. … expires i) after the date of the arrival; or ii) after you have made your trip, whichever is earlier. You will need … a) Reference number on the acknowledgement message … b) Your passport information.", Q19 "No, you do not need to void the submission.", Q47 "If you do not have an email address, please approach an ICA officer for assistance prior to clearing immigration.", Q48 호텔 없으면 "OTHERS", Q24 "You may select "PRIVATE/CARGO AIRLINE/OTHERS" … and input your flight details under the "Carrier Name/Flight number" field.", Q30 "You will receive the e-Pass upon clearing arrival immigration clearance… If your SG Arrival Card is submitted via a proxy, your proxy is to ensure the receipt of your e-Pass.", Q31·Q33 D/E 번호는 확인 메일·확인 PDF(제출 때 받은 경우)·"MyICA Mobile App (if you have submitted via the app)", Q32 "https://eservices.ica.gov.sg/arrivalcard/sgac/e-pass … If you have made multiple SG Arrival Card submissions prior to your arrival, you may wish to refer the email address that was declared in your latest SG Arrival Card submission."
+  ⑤ ICA 'Electronic Visit Pass (e-Pass) Retrieval for Short-Term Visitors'(https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-(e-pass)-retrieval-for-short-term-visitors, "Last updated 25 Nov 2026") — "your e-Pass will automatically be sent to this email address after you clear immigration.", "Your e-Pass contains your Disembarkation/Embarkation (D/E) number and visit pass details, including the maximum number of days and the last day you are allowed to stay in Singapore.", 조회 "Disembarkation/Embarkation (D/E) number issued after your SGAC submission"·"Passport details", "If you have multiple SGACs, refer to the submission for your current trip.", 문의 'submit your enquiry' / ICA 'Visa Guidelines'("Last updated 28 Oct 2026") — 한국은 비자 필요국 목록에 없음, "Your period of stay is determined by the electronic visit pass (e-Pass) issued to you at the checkpoint.", "From 11 March 2022, all foreign visitors arriving in Singapore will be notified digitally of their Visit Pass (e-Pass) through email. There will not be any endorsement on your passport." / ICA 'Visiting Singapore'(2026-10-09) — 웹 제출은 PDF 문서 또는 이메일로 받음, "the SG Arrival Card comes with a unique DE Number"
+  ⑥ ICA 'Automated Immigration Clearance'(https://www.ica.gov.sg/information-and-e-services/entry-and-departure/immigration-and-clearance/automated-lanes-at-the-passenger-halls, "Last updated 25 Nov 2026") — "All travellers, including first-time foreign visitors, are eligible to use the automated lanes at the Passenger Halls, without the need for prior enrolment before arrival.", "Land Checkpoints (QR Code Clearance): All travellers (except first-time foreign visitors) can present a QR code generated via the MyICA Mobile app.", 순서 "Scan your passport or QR code at the first gantry"→들어가기→"Look between blue arrows for facial and/or iris scanning. If prompted, place your right thumb on the fingerprint scanner."→통과, "If you are travelling with children below 6 years old, please use the Special Assistance Lanes (SAL)", "family groups of up to 4 people", 선글라스·모자·마스크·컬러렌즈 주의, "Foreign visitors can also enjoy the convenience of token-less clearance when departing Singapore."
+  ⑦ ICA 보도자료 'ICA to Issue No-Boarding Directives from 30 January 2026'(…/media-room/ica-to-issue-no-boarding-directives-from-30-january-2026) — "In some cases, the airlines may be required to perform additional checks, such as verification of visa or SGAC submission, before allowing the passenger or crew member to board the flight." / ICA 보도자료 2026-11-16(…/media-room/heavy-traffic-expected-at-land-checkpoints-during-year-end-school-holidays--travellers-reminded-to-check-their-passports-and-qr-codes) — "Bring along your passport and ensure that it has a remaining validity of at least six months.", "The enhanced SGAC has been implemented since 30 September and travellers are to ensure that their mobile app has been updated to the latest version before submission."
+  ⑧ MyICA Mobile 앱스토어(apps.apple.com/us/app/myica-mobile/id1584952674, ICA 링크로 연결) — 판매자 "Immigration and Checkpoints Authority of Singapore", Free, "Provide a group submission for up to 10 travellers", "Retrieve submitted records with ease", 버전 2.0.0(Sep 30) "Major update to new SGAC", 현재 2.0.3(Nov 10)
+  ⑨ 외교부 해외안전여행 싱가포르(https://www.0404.go.kr/ntnSafetyInfo/134/detail) — "일반여권 소지자 … : O, (90일) 협정", "시차 : 우리 시간 –1 (예: 한국 09:00, 싱가포르 08:00)"
+  확인 못 한 것: 한 도착일에 낼 수 있는 SGAC 최대 횟수(오류 문구만 있고 숫자는 서버 쪽), 확인 메일을 보내는 주소·제목·PDF 첨부 여부(제출하지 않아 확인 못 함 → 글에 쓰지 않음), MyICA 앱 화면의 한국어 지원(앱스토어 언어 표기는 English뿐 → 글에 쓰지 않음), 웹으로 낸 기록을 앱에서 불러오는지, 휴대폰 번호 앞 0을 빼는지(화면 안내 없음 → '국가 코드 +82'만 씀), 친척·지인 집이 아닌 공유 숙소를 어느 유형으로 고르는지(공식 안내 없음 → 글에 쓰지 않음)
+수요: 네이버 자동완성(ac.py, 2026-11-29) '싱가포르 입국신고서' → 사이트·작성·메일·큐알·메일 안와요·어플·이메일·작성 사이트·수정 / '싱가포르 입국신고서 메일' → 메일 안와요·메일 안 옴·메일 오는 시간·메일 화면·메일 pdf다운방법 / '싱가포르 입국신고서 작성' → 작성 사이트·작성 방법·작성 어플·작성 후·작성 기간 / '싱가포르 입국신고서 큐알' → 큐알 받는법·큐알 캡처 방법 / 'sg arrival card' → 사이트·qr·작성·메일·메일 시간 / '싱가포르 전자입국신고서' → 메일·수정·사이트·작성·이메일·유효기간 / '싱가포르 입국카드' → 사이트·쓰는 방법·스캔방법. top.py(11/29, 세 번째 검색어에서 403으로 멈춤 — 우회 안 함) '싱가포르 입국신고서': chee1992·before_flight·letsgodanang·airportbusguide·retriangle·cider_lab / '…메일 안와요': before_flight·chee1992·thomas827·tidlsajtmzptvheh·hanafamilytour·retriangle. 읽은 글(before_flight·chee1992·retriangle·thomas827): 3일·무료·대행 주의·메일 두 통·SAL·이름+성 순서는 이미 있음. 없는 것 = 이 글의 차별점: 수정 화면을 여는 5칸(D/E 번호·국적·생년월일·여권 번호·만료일)과 못 고치는 6칸, 메일 주소 오타면 D/E 번호가 없어 수정이 막히므로 새로 제출(FAQ '최신 제출' 근거)·횟수 상한 있음, 확인 메일이 안 올 때 순서, 비행기 지연으로 날짜가 바뀌면 새로 제출, 도착 날짜는 싱가포르 날짜 기준이라 한국 0~1시에는 하루 덜 보임, 큐알은 육로 검문소용(처음 온 외국인 제외)이라 비행기 입국엔 불필요, 탑승 금지 지시(NBD)로 항공사가 SGAC 제출을 볼 수 있음, 국적 'KOREAN, SOUTH'·출생국 'REPUBLIC OF KOREA'·목록에 없는 도시는 'OTHERS IN 도', 항공사 목록에 없을 때, 여권 스캔 파일 형식·10MB·잠금 모드, e-Pass 조회 화면 PDF 다운로드·인쇄
+겹침 점검: 우리 네이버 글·사이트 가이드에 싱가포르·SG Arrival Card 글 없음(grep '싱가포르|singapore|sgac|arrival card' → #72·#112 근거 줄과 인도 e비자 가이드 한 줄뿐, 주제 다름). 같은 갈래 #112 태국 TDAC·#118 필리핀 eTravel(12/5·12/8 발행 예정)과 구성·문장·그림을 새로 씀(메일 두 통·수정 5칸 중심, 색도 빨강). 이번 묶음의 #126 대만·#132 말레이시아 MDAC·#138 발리와 주제 겹치지 않음(그 나라 언급 안 함). 같은 검색어를 노리는 우리 글 없음
+겹침 수치: overlap.py(2026-11-29 17:06, 원래 저장소 판·워크트리 판 tools/overlap.py 모두) 12단어 0%(공통 0개, grams 1563) / 8단어 0%(grams 1567). 워크트리 전체판(scratchpad r1129/blog/overlap_wt.py — 그때 있던 #124~#130·#133·#137 초안 포함) 12·8·6단어 0%. public/ko·en/guides 따로 비교도 12·8·6단어 0%. 처음 판에서 #118과 6단어로 겹친 마지막 줄('제출 전에 공식 사이트를 한 번 더 확인하세요')은 고쳐 씀. #131·#132·#134~#136·#138은 아직 파일이 없어 비교하지 못함
+실험: 없음(도구 링크를 넣지 않아 SlimIO 실험 안 함. SGAC 사이트는 제출하지 않고 공개 문구·설정 파일만 읽음)
+이미지: sgac-hero.jpg(새, 1200×630 83.9KB — 크림 #fff6f1·빨강 #c8102e·먹색 #1e1a22, 'ICA 공식 안내 기준 (2026)'·'싱가포르 입국신고서 메일 안 올 때'·'확인 메일 · e-Pass · 수정 · 큐알', 공식 주소 상자 'eservices.ica.gov.sg · 주소에 .ica.gov.sg가 있는지 확인', 오른쪽 봉투 그림 2개 ①확인 메일 ②e-Pass, '그림 예시 · 실제 메일 화면 아님'), sgac-date-ko.jpg(새, 1200×666 84.9KB — '12월 20일 도착이면 18일부터' 17(아직 ✕)·18·19·20(도착일) 칸, '날짜는 싱가포르 시간 기준 / 한국 0~1시엔 싱가포르는 아직 전날'), sgac-mail-ko.jpg(새, 1200×751 80.2KB — 'SGAC 메일은 두 통이에요' ①확인 메일·제출 직후·D/E 번호 ▼창이공항 입국심사 통과 ②e-Pass·입국심사 뒤·체류 일수, '출발 전 e-Pass 없음 = 정상'), sgac-update-ko.jpg(새, 1200×589 102.4KB — '수정 화면, 이것만 있으면 열려요' D/E 번호·국적·생년월일·여권 번호·만료일 / '이 6가지는 못 고쳐요 → 새로 제출' 도착일·이름·여권 번호·만료일·생년월일·국적), sgac-fields-ko.jpg(새, 1200×716 85.5KB — '헷갈리는 칸 4개 예시: 홍길동' 성명 GILDONG HONG·국적 KOREAN, SOUTH·출생국 REPUBLIC OF KOREA·이전 출발 도시 INCHEON, '가상 인물 예시'). 중요 글자 44px 이상(출처 줄·작은 꼬리표만 22~30px), 얼굴·공식 화면 캡처·정부 로고 없음. 그림 HTML: scratchpad r1129/blog/129/cards
+예약: 제안 2026-12-12(토) 19:00 — 미예약
+붙이는 법: IMG 표시 자리에서 끊어 붙이고 편집기 '사진'으로 올림. IMG 바로 앞에는 소제목(h2)을 두지 않음. 그림 버튼·CTA 상자 없이 본문 글자 링크 2개: ICA SG Arrival Card 공식 사이트(https://eservices.ica.gov.sg/sgarrivalcard/), ICA e-Pass 조회 포털(https://eservices.ica.gov.sg/arrivalcard/sgac/e-pass). 사이트(pdfslimio.com)·블로그 링크 없음(맞는 도구 없음 — 여권 업로드가 HEIC·10MB까지 받음)
+-->
+
+<!--IMG:sgac-hero.jpg-->
+
+<p>싱가포르 입국신고서를 내고 나면 이런 걱정이 꼭 생겨요. "메일이 안 와요. 제출이 안 된 걸까요?" 📧</p>
+
+<p>SG Arrival Card(SGAC)는 메일이 한 통이 아니라 <b>두 통</b>이에요. 언제 오는 메일인지만 알면 대부분 걱정할 일이 아니에요.</p>
+
+<p>11월 29일에 싱가포르 출입국관리청(ICA) 안내를 직접 읽었어요. SGAC 사이트의 화면 문구와 자주 묻는 질문(FAQ)도 함께 봤어요. 📝</p>
+
+<p>수정할 때 무엇이 필요한지, 큐알(QR)이 따로 있는지, 어플과 웹 중 어디가 나은지도 정리했어요.</p>
+
+<p><b>⏱ 3줄 요약</b><br>
+1️⃣ 공식 창구는 ICA의 <b>SGAC 사이트와 MyICA 앱</b> 두 곳, 무료예요. 도착일 포함 3일 안에 내요<br>
+2️⃣ 메일은 제출 직후 '확인 메일', 입국심사 뒤 'e-Pass' 두 통이에요. 출발 전 e-Pass가 없는 건 정상이에요<br>
+3️⃣ 수정은 확인 메일의 <b>D/E 번호</b>가 있어야 열려요. 도착일·이름·여권 번호 같은 6칸은 못 고쳐서 새로 내요</p>
+
+<h2>🔗 공식 사이트·어플은 두 곳, 비용은 0원</h2>
+
+<p>ICA가 안내하는 제출 창구는 딱 두 개예요. 웹의 'SGAC e-Service'와 휴대폰 앱 'MyICA Mobile'이에요.</p>
+
+<p>ICA는 SGAC 제출이 <b>무료</b>라고 밝혀 두었어요. 돈을 받고 대신 내 주는 업체는 ICA와 관계없다고 해요.</p>
+
+<p>실제로 공식 사이트인 줄 알고 냈다가 수수료를 낸 사례도 ICA 공지에 나와요. 10월 30일 공지에는 피해야 할 사이트가 63곳이나 올라 있어요.</p>
+
+<ul>
+  <li>🔍 ICA 공식 주소에는 늘 <b>.ica.gov.sg</b>가 들어가요</li>
+  <li>💳 카드 번호나 수수료를 묻는다면 공식 창구가 아니에요</li>
+  <li>📲 앱은 판매자가 'Immigration and Checkpoints Authority of Singapore'인지 봐요</li>
+</ul>
+
+<p>👉 바로 가기: <a href="https://eservices.ica.gov.sg/sgarrivalcard/">ICA SG Arrival Card 공식 사이트(eservices.ica.gov.sg)</a></p>
+
+<p>🇰🇷 <b>한국어:</b> 웹은 언어 메뉴에서 한국어를 고를 수 있어요. 다만 번역은 자동으로 만든 거라고 화면에 적혀 있어요.</p>
+
+<p>그래서 '거주 국가 내 거주지'처럼 어색한 칸 이름이 섞여 있어요. 헷갈리면 영어로 바꿔 원래 칸 이름을 보면 쉬워요.</p>
+
+<h2>📱 어플이 나을까, 웹이 나을까</h2>
+
+<p>둘 다 공식이라 제출 결과는 같아요. 차이는 이 정도예요.</p>
+
+<table>
+  <tr><th>항목</th><th>웹(SGAC 사이트)</th><th>앱(MyICA)</th></tr>
+  <tr><td>설치</td><td>필요 없음</td><td>무료 설치</td></tr>
+  <tr><td>다음 여행</td><td>공식 안내 없음</td><td>프로필 저장, 자동 입력</td></tr>
+  <tr><td>D/E 번호 보기</td><td>확인 메일</td><td>확인 메일·앱 기록</td></tr>
+</table>
+
+<p>앱은 9월 30일 2.0.0판에서 '새 SGAC'로 크게 바뀌었어요. ICA도 앱으로 낼 땐 최신 버전으로 업데이트하라고 해요.</p>
+
+<p>한 번 가는 여행이면 웹으로도 충분해요. 싱가포르에 자주 간다면 프로필이 저장되는 앱이 편해요.</p>
+
+<h2>📅 언제 내나요? 도착일 포함 3일</h2>
+
+<p>ICA 안내는 "도착일을 포함해 3일 안"이에요. 예시도 있어요. 6월 30일에 도착하면 6월 28일부터 낼 수 있어요.</p>
+
+<p>그보다 일찍은 안 돼요. 도착 날짜 칸이 <b>오늘·내일·모레</b> 세 개 중에서만 고르게 되어 있어요.</p>
+
+<p>⏰ 여기서 '오늘'은 싱가포르 날짜예요. 싱가포르는 한국보다 1시간 늦어요(외교부 해외안전여행).</p>
+
+<p>그래서 한국 시간 자정부터 새벽 1시 사이는 싱가포르가 아직 전날이에요. 이때 열면 원하는 날짜가 하나 덜 보일 수 있어요.</p>
+
+<!--IMG:sgac-date-ko.jpg-->
+
+<p>🌙 밤 비행기는 <b>싱가포르에 내리는 날짜</b>로 세요. 12월 19일 밤에 인천을 떠나 20일 새벽에 내린다면 기준은 20일이에요.</p>
+
+<p>✈️ 공항 가기 전에 끝내 두는 게 좋아요. ICA는 2026년 1월 30일부터 항공사에 '탑승 금지 지시(NBD)'를 내기로 했어요.</p>
+
+<p>이 보도자료에는 경우에 따라 항공사가 탑승 전에 비자나 SGAC 제출을 확인할 수 있다고 적혀 있어요.</p>
+
+<p>🔁 3일 안에 싱가포르를 여러 번 드나든다면, 한 번 제출에 여행 3번까지 넣을 수 있어요(ICA 안내).</p>
+
+<h2>📧 메일 안 와요? 어떤 메일인지 먼저 봐요</h2>
+
+<p>SGAC 메일은 오는 때가 서로 달라요. 둘을 하나로 생각하면 "안 왔다"고 느끼기 쉬워요.</p>
+
+<table>
+  <tr><th>메일</th><th>오는 때</th><th>들어 있는 것</th></tr>
+  <tr><td>확인 메일</td><td>제출 직후</td><td>D/E 번호</td></tr>
+  <tr><td>e-Pass</td><td>입국심사 통과 뒤</td><td>머물 수 있는 일수·마지막 날</td></tr>
+</table>
+
+<p>e-Pass는 여권 도장 대신 메일로 받는 전자 방문 허가예요. 2022년 3월 11일부터 싱가포르는 여권에 도장을 찍지 않아요.</p>
+
+<p>그러니 출발 전날 e-Pass가 없는 건 <b>정상</b>이에요. ICA 안내대로 입국심사를 마치면 자동으로 와요.</p>
+
+<!--IMG:sgac-mail-ko.jpg-->
+
+<h2>🔎 확인 메일이 안 올 때, 이 순서로</h2>
+
+<ol>
+  <li>📥 스팸·정크함을 열어 봐요. 제출 완료 화면에도 스팸함을 보라는 문구가 있어요</li>
+  <li>✅ 마지막에 '제출 완료' 화면을 봤는지 떠올려요</li>
+  <li>📱 앱으로 냈다면 앱의 제출 기록에서 D/E 번호를 볼 수 있어요(ICA FAQ)</li>
+  <li>⌨️ 이메일 주소를 잘못 치지 않았는지 확인해요</li>
+</ol>
+
+<p>📌 입력한 이메일이 대문자로 바뀌어 보여도 괜찮아요. 대소문자를 가리지 않아 자동으로 대문자로 보인다는 안내가 화면에 있어요.</p>
+
+<p>완료 화면의 '추적 ID(Tracking ID)'는 의견을 남길 때 쓰는 번호예요. D/E 번호는 확인 메일에서 찾으라고 ICA가 안내해요.</p>
+
+<p>🙋 <b>주소를 잘못 적었다면</b> 새로 내는 게 빨라요. 수정 화면은 메일 속 D/E 번호가 있어야 열리거든요.</p>
+
+<p>ICA FAQ도 도착 전에 여러 번 냈다면 가장 최근 제출의 이메일을 보라고 해요. 이번엔 주소를 두 번 확인하고 내세요.</p>
+
+<p>다만 끝없이 낼 수는 없어요. 한 도착일에 낼 수 있는 횟수를 다 쓰면 막는 오류 문구가 있어요. 정확한 횟수는 공식 안내에서 확인하지 못했어요.</p>
+
+<p>🛂 메일을 못 찾아도 입국심사는 받을 수 있어요. ICA는 SGAC를 냈다면 심사대에서 <b>여권만</b> 보여 주면 된다고 해요.</p>
+
+<p>📭 이메일 주소가 아예 없다면 입국심사 전에 ICA 직원에게 도움을 청하라고 FAQ에 적혀 있어요.</p>
+
+<h2>🎫 e-Pass 메일이 안 올 때</h2>
+
+<p>입국한 뒤에도 e-Pass가 없다면 'e-Pass 조회 포털'에서 다시 볼 수 있어요. 방법은 두 가지예요.</p>
+
+<table>
+  <tr><th>조회 방법</th><th>넣는 것</th></tr>
+  <tr><td>D/E 번호</td><td>확인 메일의 번호</td></tr>
+  <tr><td>여권 정보</td><td>국적·생년월일·여권 번호·만료일</td></tr>
+</table>
+
+<p>👉 <a href="https://eservices.ica.gov.sg/arrivalcard/sgac/e-pass">ICA e-Pass 조회 포털(eservices.ica.gov.sg)</a></p>
+
+<p>📄 조회 결과 화면에는 'PDF 다운로드' 버튼이 있어요. 컴퓨터 화면에는 '인쇄'도 보여요. 메일을 지웠어도 여기서 PDF로 다시 받으면 돼요.</p>
+
+<p>e-Pass에는 머물 수 있는 최대 일수와 마지막 날이 적혀 있어요. 한국 일반여권은 무비자 90일이지만(외교부), 실제 허가 일수는 e-Pass로 봐요.</p>
+
+<p>조회도 안 되면 ICA에 문의를 남길 수 있어요. 오류 화면이 뜨면 캡처해 두었다가 함께 보내요.</p>
+
+<h2>✏️ 제출 뒤 수정하는 법</h2>
+
+<p>첫 화면 '기타 서비스'에 '싱가포르 입국 카드 수정'이 있어요. 영어 화면에서는 Update Your Singapore Arrival Card예요.</p>
+
+<p>내 기록을 불러오려면 다섯 칸을 채워요.</p>
+
+<table>
+  <tr><th>넣는 칸</th><th>어디서 보나요</th></tr>
+  <tr><td>D/E 번호</td><td>확인 메일(10자 이내)</td></tr>
+  <tr><td>국적</td><td>KOREAN, SOUTH</td></tr>
+  <tr><td>생년월일</td><td>여권</td></tr>
+  <tr><td>여권 번호</td><td>여권</td></tr>
+  <tr><td>여권 만료일</td><td>여권</td></tr>
+</table>
+
+<p>⛔ 이 여섯 칸은 <b>못 고쳐요</b>. 도착일, 이름, 여권 번호, 여권 만료일, 생년월일, 국적이에요. 바꾸려면 새로 제출해요.</p>
+
+<!--IMG:sgac-update-ko.jpg-->
+
+<p>이 여섯 칸 말고 항공편·숙소·출국 예정일 같은 칸은 수정 화면에서 고치면 돼요.</p>
+
+<p>🤒 제출한 뒤 몸 상태가 바뀌었다면 꼭 고쳐야 해요. ICA는 이때 수정 기능으로 업데이트하라고 하고, 거짓 신고는 처벌 대상이라고 해요.</p>
+
+<p>✈️ <b>비행기가 늦어져 날짜가 바뀌면?</b> 도착일은 못 고치는 칸이에요. 새 도착일로 다시 내요.</p>
+
+<p>🗓️ 수정에도 기한이 있어요. FAQ는 도착일이 지나거나 여행을 마치면 기록이 끝난다고 해요. 입국에 쓴 기록은 고칠 수 없다는 오류 문구도 있어요.</p>
+
+<p>❌ 여행을 취소했다면 따로 취소할 건 없어요. 다음에 갈 때 새로 내면 된다고 FAQ에 적혀 있어요.</p>
+
+<h2>🔲 큐알(QR)은 필요 없나요?</h2>
+
+<p>'싱가포르 입국신고서 큐알'도 많이 찾아요. 비행기로 들어가는 한국 여행자라면 SGAC용 QR을 따로 챙기지 않아도 돼요.</p>
+
+<p>ICA 안내에서 QR로 통과하는 곳은 <b>육로 검문소</b>예요. 말레이시아와 이어진 우드랜즈·투아스 검문소에서 MyICA 앱 QR을 써요.</p>
+
+<p>그마저 싱가포르에 처음 오는 외국인은 QR 대상에서 빠진다고 적혀 있어요.</p>
+
+<p>공항 자동 심사대는 이렇게 지나가요. 처음 온 외국인도 미리 등록하지 않고 쓸 수 있어요.</p>
+
+<ol>
+  <li>첫 게이트에서 여권 스캔</li>
+  <li>첫 문이 열리면 안으로 들어가기</li>
+  <li>파란 화살표 사이를 보며 얼굴·홍채 인식</li>
+  <li>지문을 요구하면 오른손 엄지 올리기</li>
+  <li>두 번째 문이 열리면 통과</li>
+</ol>
+
+<p>선글라스·모자·마스크는 벗고, 색이 들어간 콘택트렌즈는 빼라고 해요.</p>
+
+<p>👶 6세 미만 아이와 함께라면 넓은 '특별 지원 심사대(SAL)'로 가요. 가족 4명까지 함께 지나갈 수 있어요.</p>
+
+<h2>✍️ 헷갈리는 칸 (한국 여권 기준)</h2>
+
+<p>화면은 여행자 정보 → 방문 정보 → 검토 순서예요. ICA는 5~7분이면 된다고 해요. 예시 이름은 가짜 홍길동이에요.</p>
+
+<table>
+  <tr><th>칸(한국어 화면)</th><th>이렇게 골라요</th></tr>
+  <tr><td>성명(여권상)</td><td>이름 + 성 순서, GILDONG HONG</td></tr>
+  <tr><td>국적</td><td>KOREAN, SOUTH</td></tr>
+  <tr><td>출생국/지역</td><td>REPUBLIC OF KOREA</td></tr>
+  <tr><td>거주 국가 내 거주지</td><td>SOUTH KOREA, SEOUL, SEOUL</td></tr>
+  <tr><td>휴대폰 번호</td><td>국가 코드 +82 고르고 번호</td></tr>
+</table>
+
+<p>⚠️ 'KOREA'로 검색하면 북한 국적·출생국도 같이 뜰 수 있어요. 국적은 'KOREAN, SOUTH', 출생국은 'REPUBLIC OF KOREA'인지 봐요.</p>
+
+<p>🏠 사는 도시가 목록에 없으면 도 단위 '기타'를 골라요. 경기도 파주시라면 'OTHERS IN GYEONGGI'예요.</p>
+
+<!--IMG:sgac-fields-ko.jpg-->
+
+<p>여행·교통·숙소 칸은 이렇게 채워요.</p>
+
+<table>
+  <tr><th>칸</th><th>이렇게 써요</th></tr>
+  <tr><td>싱가포르 이전 출발 도시/항구</td><td>인천공항이면 INCHEON</td></tr>
+  <tr><td>싱가포르 이후 도착 도시/항구</td><td>바로 귀국이면 '마지막 도시와 동일'</td></tr>
+  <tr><td>여행 수단 → 교통 수단</td><td>항공 → 상업 항공편</td></tr>
+  <tr><td>항공편 코드 / 번호</td><td>목록에서 항공사, 번호는 숫자만</td></tr>
+  <tr><td>숙박 유형</td><td>호텔, 친척·지인 집은 주거지</td></tr>
+</table>
+
+<p>✈️ '이전 출발 도시'는 싱가포르 직전에 비행기를 탄 도시예요. 방콕을 거쳐 간다면 방콕을 골라요.</p>
+
+<p>항공사가 목록에 없으면 '화물/전세기/기타'를 골라요. 그다음 항공사 이름과 편명을 직접 적으라고 FAQ에 나와요.</p>
+
+<p>🏨 호텔이 목록에 없으면 '기타'를 고르고 호텔 이름을 직접 써요.</p>
+
+<p>🩺 건강 신고는 세 문항이에요.</p>
+
+<ul>
+  <li>지금 열·기침·숨참·두통·구토·어지럼증이 있는지</li>
+  <li>도착 전 6일 안에 황열 위험이 있는 아프리카·중남미 나라에 갔는지</li>
+  <li>도착 전 21일 안에 방글라데시, 인도 일부 주, 아프리카, 중동, 중남미에 갔는지</li>
+</ul>
+
+<p>한국에서 바로 간다면 대부분 '아니요'예요. 다만 거짓으로 답하면 최대 1만 싱가포르달러 벌금이나 6개월 이하 징역이라고 화면에 적혀 있어요.</p>
+
+<h2>📷 여권 스캔으로 자동 입력하기</h2>
+
+<p>'여권으로 자동 입력'을 누르면 여권 사진을 올리거나 찍어서 칸을 채울 수 있어요. 화면 안내는 이래요.</p>
+
+<table>
+  <tr><th>항목</th><th>화면 안내</th></tr>
+  <tr><td>파일 형식</td><td>PNG·JPG·BMP·HEIC·HEIF</td></tr>
+  <tr><td>용량</td><td>최대 10MB, 한 장만</td></tr>
+  <tr><td>꼭 보일 곳</td><td>사진면 맨 아래 MRZ</td></tr>
+</table>
+
+<p>MRZ는 여권 사진면 맨 아래의 영문·숫자 두 줄이에요. 이 줄이 잘리거나 빛이 번지면 "MRZ를 감지할 수 없습니다"가 떠요.</p>
+
+<p>아이폰 '잠금 모드(Lockdown Mode)'에서는 자동 처리가 안 될 수 있대요. 그럴 땐 다른 브라우저로 열거나 직접 입력해요.</p>
+
+<p>자동으로 채운 뒤에도 이름·여권 번호·만료일을 여권과 한 번 더 맞춰 봐요. 모두 제출 뒤에는 못 고치는 칸이에요.</p>
+
+<h2>👨‍👩‍👧 가족·일행은 한 번에 (최대 10명)</h2>
+
+<p>'그룹으로 여행하시나요?'에서 '여행자 추가'를 누르면 함께 낼 수 있어요. FAQ 기준 한 번에 <b>10명</b>까지예요.</p>
+
+<p>첫 번째 여행자(그룹 리더)의 여행 정보가 모두에게 그대로 복사돼요. 일정이 다른 사람은 '그룹 리더와 동일' 체크를 풀고 고쳐요.</p>
+
+<p>방문객과 싱가포르 거주자는 한 그룹으로 낼 수 없어요. 3일 안 여러 번 여행도 그룹으로는 안 된대요.</p>
+
+<p>📧 대신 낼 때는 각자의 e-Pass 메일을 누가 받는지 봐 두세요. FAQ는 대신 낸 사람이 e-Pass를 받았는지 챙기라고 해요.</p>
+
+<h2>✅ 싱가포르 입국신고서 체크리스트</h2>
+
+<ul>
+  <li>☑️ 창구: SGAC 사이트 또는 MyICA 앱 (결제를 요구하면 가짜)</li>
+  <li>☑️ 시점: 싱가포르 도착일 포함 3일 안, 싱가포르 날짜 기준</li>
+  <li>☑️ 이름: 이름 + 성 순서, 여권 영문 그대로</li>
+  <li>☑️ 이메일: 오타 확인, 안 오면 스팸함부터</li>
+  <li>☑️ 확인 메일: D/E 번호 캡처해 두기</li>
+  <li>☑️ e-Pass: 입국 뒤 메일로, 머물 수 있는 날 확인</li>
+  <li>☑️ 여권: 남은 유효기간 6개월 이상</li>
+  <li>☑️ 심사대: 여권만, 6세 미만 아이와는 SAL</li>
+</ul>
+
+<p>확인 메일의 D/E 번호만 잘 챙겨 두면 수정도, e-Pass 조회도 막히지 않아요. 즐거운 싱가포르 여행 되세요! 🦁</p>
+
+<p>출처: ICA 'SG Arrival Card with Electronic Health Declaration'(2026년 11월 24일 업데이트), ICA 자동 심사대·e-Pass·비자 안내, ICA 유료 대행 사이트 공지, ICA 탑승 금지 지시(NBD)·11월 16일 보도자료, SGAC 공식 사이트 화면 문구와 FAQ(영어·한국어), MyICA 앱스토어 정보, 외교부 해외안전여행 '싱가포르'(모두 2026년 11월 29일 확인). 화면 문구는 바뀔 수 있어요. 내기 직전에 ICA 안내를 다시 보세요.</p>

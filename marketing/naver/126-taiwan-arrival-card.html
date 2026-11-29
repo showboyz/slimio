@@ -1,0 +1,350 @@
+<!--
+네이버 블로그 글 #126 — 대만 입국신고서 TWAC 작성방법: 공식 사이트·무료·가짜 사이트(이민서 비공식 목록), 도착일 포함 7일(2026-07-15 변경), 준비물, 작성 순서·이메일 인증(한국어 버튼 번역 오류), 영어 이름 순서·날짜 형식, 직업 42개 목록 고르기·OTHER 직함, 비자 종류 3갈래, 항공편·출국일·방문 목적·숙소, 동행자 10명(엑셀 16명)·'주요 입국자와 동일' 2곳, 제출 뒤 수정, 입국심사대, 여권 사진 JPG·PNG 5MB (blog.naver.com/todayz777)
+제목: 대만 입국신고서 TWAC 작성방법: 도착 7일 전부터·무료, 직업 고르기·비자 종류·동행자·수정 (2026)
+태그: 대만입국신고서, 대만입국신고서twac, 대만입국신고서작성방법, 대만입국신고서사이트, 대만입국신고서직업, 대만입국신고서비자종류, 대만입국신고서동행자, 대만입국신고서수정, 대만twac, twac작성법
+근거: (모두 2026-11-29 확인. 원문 텍스트·파일: scratchpad r1129/blog/126/src/*, dl/*)
+  ① 대만 내정부 이민서 TWAC 공식 사이트(https://twac.immigration.gov.tw, 제목 "TWAC Taiwan Arrival Card") — 입력 화면은 Cloudflare 보안 확인(Turnstile)·이메일 인증 뒤에 열려서 직접 열지 않고, 사이트가 공개로 내려받는 앱 코드(static/js/main.db0e76f4.js)와 화면 문구 파일(/language/Korean·English·Chinese/translation.json)만 읽음. 첫 화면 "Submission is Free."(한국어 "무료 신청")·"Complete and submit within 7 days before arrival."(한국어 "대만 입국 전 7일 내에 작성 및 제출해야 합니다.")·날짜 표시는 오늘~오늘+6일, 입국일 달력은 오늘부터 6일 뒤까지 7개 날짜만 허용(그 밖은 DateMustBeWithin7Days). 대상 "Foreign nationals without "Alien Resident Certificate", "Resident Visa", or "Diplomatic ID card"."(한국어 "대만 거류증/ 거류 비자/ 외교관증 미소지한 외국인"). 버튼 '입국신고서 제출하기'(Submit Arrival Card)·'입국신고서 수정하기'(Update Arrival Card)·'동행자 추가'·'동행자 삭제'·'작성 취소'·'다음'·'수정'·'제출', 단계 이름 이메일 인증·입국자 정보·여행 정보·리뷰·확인. 이메일 단계: 인증 코드 보내기 버튼(SendVerificationCode)의 한국어 문구가 "이메일 주소를 입력해주세요."(영어 "SEND VERIFICATION CODE"), "동일한 이메일로 인증 코드를 재발송하려면 5분 후에 다시 시도하세요.", "인증 코드는 대소문자를 구분하지 않습니다.", 스팸·광고 메일함 확인·"다른 이메일 주소로 시도", 보안 인증 상자 안내. 입국자 정보 칸(한국어/영어): 대만 예정 입국일(Date of Entry Taiwan (DD/MM/YYYY))·영어 이름(English Name, 입력란 흐린 글씨 "Given Name followed by Surname", 별표 필수)·한자 이름(Chinese Name, 별표 없음)·여권번호·여권 만료일(DD/MM/YYYY)·성별·생년월일(DD/MM/YYYY)·국적·출생지(목록)·도시/주 또는 도(별표 없음)·거주지(Place of Residence, 검색 목록)·비자 종류·비자 번호·국가/지역 코드·휴대폰 번호(숫자만 "Please enter numbers only")·직업·직함·이메일 주소. 안내 "영문 성명란에는 영문 알파벳과 공백만 입력", "한자를 입력해야 할 경우, 반드시 정체자(번체)로", 여권 6개월 미만이면 "여권 유효기간 확인 필요". 직업 목록(select, 42개, 언어와 관계없이 중국어/영어 문자열 그대로): 會計員/ACCOUNTANT/CPA … 職員/CLERK/EMPLOYEE/STAFF·公務員/GOVERNMENT OFFICER·家庭照顧者/HOMEMAKER·資訊人員/IT·護士/看護婦/NURSE·學生/STUDENT/SCHOLAR/PUPIL·教師/TEACHER/EDUCATOR·商/執行長/總裁/BUSINESS/DIRECTOR/CEO·無業/NONE/BABY/INFANT·其他(外籍勞工)/OFW·其他/OTHER(맨 끝). 직업 코드 24(OTHER)일 때만 직함(JobTitle) 칸 표시·필수, 직함 허용 문자 "Chinese characters, English letters, numbers, spaces, periods (.), commas (,), and hyphens (-)". 비자 종류 라디오 3개 ["VisaExempt","HoldingVisa","LandingVisa"] → "비자 면제（TAC포함）"·"비자 소지"·"도착비자/ 임시 입국", 비자 번호 칸은 비자 소지·도착비자일 때만 나오고 별표(필수)는 비자 소지만. 여행 정보: 입국 수단 비행기/선박, 예정 입국 항공사 코드(목록 108개 — KE Korean Air·OZ Asiana·7C JEJUAIR·LJ Jin Air·TW TWay Air·BX Air Busan·ZE Eastar Jet·RF Aero K·4V Fly Gangwon·BR EVA Air·CI China Airlines·IT Tigerair Taiwan·JX STARLUX 등), "a flight code followed by a flight number of up to five digits", 대만 예정 출국일 "출국일은 입국일 다음 날로부터 180일 이내입니다.", 출국 수단·출국 항공편, 방문 목적 10개(1.商務 Business·2.求學 Study·3.觀光 Sightseeing / Travel / Leisure·4.展覽 Exhibition·5.探親 Visit Relative·6.醫療 Medical Care·7.會議 Conference·8.就業 Employment·9.宗教 Religion·10.其他 Others), 방문 대상자 이름·전화번호·사유, 대만 숙소 라디오 '거주 주소'·'호텔 이름'·'경유', 주소 허용 문자(한자·영어·숫자·공백·쉼표·마침표·하이픈), 주소 확인 체크 "입력하신 주소가 정확하다면 해당 칸을 체크", 혼자 낼 때 이전 기록이 있으면 "이전 여행 정보를 불러오시겠습니까?". 동행자: "Same as Lead Traveler"(주요 입국자와 동일), SameAsLeadText "주요 입국자(첫 번째 입국자)의 여행 정보는 다른 동행자들에게 자동으로 복사됩니다. … '주요 입국자와 동일' 옵션을 해제", "1회 작성 최대 10명", "Excel 단체 작성 최대 16명", Excel·CSV만·"200KB 제한", '작성 취소' "모든 작성된 정보가 삭제되며 이메일 인증 화면으로 돌아갑니다". 리뷰 선언문 3 "본인이 동행자를 대신하여 … 동의했음을 확인", 선언문 4 "입국이 금지될 수 있음 … 공동으로 법적 책임". 여권 사진: "이 단계는 생략하셔도 됩니다", 파일 형식 검사 image/jpeg·image/png만("JPG 또는 PNG 파일을 업로드하세요"), 5,242,880바이트 초과 "파일 크기가 5MB 제한을 초과했습니다.", "붉은 테두리 안의 텍스트가 완전하고, 선명하며, 빛 반사가 없도록", 인식 실패 시 "'취소'를 선택한 후 정보를 수동으로 입력". 제출 완료 "귀하의 온라인 입국 신고서 제출이 성공적으로 완료되었습니다.", "해당 자료는 출력할 필요는 없으나, 입국 심사 시 필요할 경우, 해당 확인서를 언제든지 제시할 수 있도록", "입국 심사 전에 정보를 다시 수정하실 수 있습니다.", "입국 신고서는 비자가 아님". 수정 화면 입력칸: Arrival Card Number(최대 10자)·생년월일·국적 3개, "업데이트가 완료되었습니다.", AcardUsed "입국 신고서는 이미 사용되었습니다. 다시 신청해 주세요."
+  ② TWAC FAQ(사이트 /faq, 같은 앱 코드 안의 영어·중국어 문답) — Q1 "Starting October 1, 2025, it officially replaces the traditional paper-based arrival cards. … within 7 days prior to their scheduled arrival in Taiwan and free of charge." / Q3 "regardless of age. Each person, including infants and children" / Q4 "completely FREE of charge", "The official platform will NEVER request credit card details or any form of payment information.", "Avoid using third-party sites" / Q5 "within 7 days prior to your arrival date in Taiwan (including the day of arrival)", "If your scheduled arrival is October 7, 2025, you may submit your application online starting from October 1, 2025." / Q6 준비물(여권, 이메일, "Occupation and Phone Number", 출입국 날짜·편명·숙소) / Q7 "please create an email account before applying" / Q8 "at the Immigration Hall using a tablet device" / Q9 "Travel agencies or family members may assist … retain the confirmation email" / Q10 "Web-based Submission: Up to 10 people", "Excel File Import: Up to 16 people" / Q11 "valid for a single entry only" / Q13 업로드 실패 시 직접 입력 / Q14 인증 코드 안 오면 입국장 태블릿·직원 / Q16 "must have a confirmed return or onward ticket" / Q20 "all data fields must be completed in either Chinese or English" / Q21 "The system will only retain the information from your most recent submission." / Q23 "a physical printout is not required" / Q24 "No, you do not need to proactively present it. However, if requested by an officer … show the confirmation email"
+  ③ TWAC 사용 설명서(중국어판 'TWAC 使用說明手冊', twac.immigration.gov.tw/files/43363641-53a4-44f1-a904-b7c4577cb8ae.pdf, 47쪽, Ghostscript로 글자 추출 — 영어판 링크 files/7f314150-….pdf는 리디렉트가 반복돼 받지 못함) — "您可於入境前七天填寫入國登記卡", "在畫面的右上角 … 切換畫面語系，本系統支援英文、中文、日文、韓文、印尼文、越南文、泰文", "本驗證碼時效為5分鐘", "一次最多可填寫10名旅客", "若為免簽證 Visa-Exempt，簽證號碼Visa Number不須填寫", "職業Occupation選擇其他/OTHER，必須填寫職稱Job Title", 동행자 이메일 "可勾選 Same as Lead Traveler，系統即會自動帶入第一位團員之 Email Address … 亦可不勾選 … 填入第二位團員之Email Address", 화면 전환 "透過上方選單(모바일)/左方頁籤(PC)", 여행 정보 "若行程與第一位旅客相同，可勾選 Same as Lead Traveler … 除入境航班/班機號碼 … 外，皆仍可進行編輯", "若與第一位旅客之入境班機不同，請勿勾選", 探親 → "親屬姓名Relatives Name、親屬手機號碼", 其他 → "目的說明Reason", 숙소 "在臺實際居住地址或飯店名稱", 엑셀 "適用團體旅客，一次最多可填寫16名旅客"·TEMPLATE→IMPORT, 제출 뒤 "若填報資訊需變更，可以在入境證照查驗前更新資料", 수정 "請輸入Arrival Card 號碼、生日Date of Birth、護照號碼Passport Number及國籍Nationality"(설명서는 4칸, 지금 코드는 3칸), "系統開放所有旅客資料及行程資料欄位編輯", "更新成功後，系統將再次寄送一次新版電子證件，請使用最新版電子證件入境"
+  ④ 이민서 보도자료 2026-07-15 「來臺更便利！TWAC填報期限放寬至抵臺前7天 旅客可提前完成入國申報」(www.immigration.gov.tw/5385/7229/7238/415735/, 國境事務大隊) — "移民署即日起將TWAC填報期限，由原本抵達臺灣前3天內，放寬為抵臺前7天內", "考量旅客轉乘多段航程之便利性", "目前填報率已超過99％", "入境時無需出示填報畫面或電子郵件，查驗人員讀取護照後即可調閱旅客填報資料", "尚未完成填報的旅客，也可利用機場或港口現場提供的TWAC QR Code完成申報", "家庭或團體旅客還可由一人代為填報，合計最多16位同行旅客"
+  ⑤ 이민서 보도자료 2025-09-21 「遊臺必知！114年10月1日起全面推行網路填寫入國登記表(TWAC)」(…/7238/398036/) — "紙本入境卡將正式步入歷史", "TWAC是「 免付費 」採線上填報", 공식 주소 https://twac.immigration.gov.tw, "外來旅客於入境查驗前請完成TWAC填報，否則將無法進行入境查驗通關手續", 대상 "一、外國人持停留簽證或以免簽證來臺"
+  ⑥ 이민서 Anti-Fraud 'Warning：Beware of fraudulent websites and websites impersonating the TWAC (Taiwan Arrival Card)'(www.immigration.gov.tw/5475/5478/6928/392106/400432/cp_news, Date 2026-08-05, Updated 2026-10-21) — "Certain apps and online platforms claim that they can scan your passport and complete or submit applications on your behalf. Please be advised that using such services may compromise the security of your personal data.", "The TWAC application is completely free of charge.", "Unofficial Website Links" 21곳 + "Application(APP)" 2개(주소는 글에 안 씀) / 국경사무대대 2025-11-17 「別再上當！… TWAC為「完全免費」」(servicestation.immigration.gov.tw/2275/2281/11505/11508/401410/) "以TWAC、TAIWAN ARRIVAL CARD等關鍵字廣告，誘導外籍旅客誤點網站填寫資料，進而詐騙支付費用", "網站絕對不會向旅客收取任何費用" / 이민서 2025-12-16 즉시 해명(…/153324/404023) 공항·항구 QR 전수 점검 결과 정상, "機場港口皆無設立宣導旗幟"
+  ⑦ 대만 외교부 영사사무국 'Visa-Exempt Entry'(www.boca.gov.tw/cp-149-4486-7785a-2.html, Updated 2026-07-17) — "eligible for the visa-exemption program, with a duration of stay of up to 90 days: … Republic of Korea", "A passport with remaining validity of at least six months as of the date of entry", "A confirmed return air/sea ticket or air/sea ticket and a visa for the next destination, and a confirmed seat reservation for departure flight.", 무비자 목적 "tourism, visiting friends or relatives, … conducting business, attending exhibitions"
+  ⑧ 주타이베이 대한민국 대표부 공지 '대만 입국신고서 변경 안내'(www.mofa.go.kr/tw-ko/brd/m_1452/view.do?seq=1347652, 작성 2025-06-17·수정 2026-10-12) — "대만 입국 7일 전부터 온라인(https://twac.immigration.gov.tw)상에서 등록 가능하며, 가족 및 단체 여행의 경우 한 사람이 대표로 동행 인원 16명까지 대신 등록 가능함.", "대만에 도착 후 입국심사를 받기 전까지 필히 등록 요망", "10월7일 입국 예정일 경우, 10월1일부터 작성 가능". 참고: 주한국 타이베이대표부 영문 공지(roc-taiwan.org/kr_ko/post/19042.html)는 아직 "within 3 days before arrival" — 옛 기준이 남은 예
+  ⑨ 도구 화면 문구: 실제 https://pdfslimio.com/ko/compress-image.html?notrack (curl 본문이 저장소 public/ko/compress-image.html과 글자 같음) — 제목 '사진 용량 줄이기', 올리기 상자 "(JPG, PNG, HEIC 등)"(public/js/compress-image.js가 SlimIO.acceptHeic·HEIC 디코더 사용), "사진은 내 기기 밖으로 나가지 않아요. 위치정보(EXIF)도 지워져요.", 목표 용량 '2MB 이하', 저장 형식 'JPG — 어디서나 호환', 버튼 '사진 용량 줄이기'
+  확인 못 한 것: 거주지·출생지 목록의 실제 항목(이메일 인증 뒤 서버에서 불러옴 → 글에 '목록에서 검색'만 씀), 실제 입력 화면 모양(보안 확인·이메일 인증을 거치지 않고 공개 파일로만 확인), 동행자마다 신고서 번호가 따로 나오는지(글은 '동행자 확인서의 번호'로만 씀), 수정 때 여권번호가 필요한지(설명서 4칸·지금 코드 3칸 → 글에 둘 다 씀), 숙소 '경유'를 언제 고르는지(공식 설명 없음 → 글에서 뺌), 휴대폰 번호 앞 0을 빼는지(안내 없음 → '숫자만'만 씀), TWAC 전용 공식 앱(공식 안내에 없음 → '찾지 못했어요'), 직업 짝짓기(공식 표 없음 → 예시라고 밝힘), 영어판 설명서(받지 못함)
+수요: 네이버 자동완성(ac.py, 2026-11-29) '대만 입국신고서' → twac·작성·사이트·작성방법·직업·비자·수정·동행자·비자종류 / '대만 twac' → 작성 예시·비자·방법·신청·입국방법·신청기간·사용방법·시간·입국심사 / 'twac' → 대만 twac·작성법·신고방법·입국신고서·작성·비자·수정·신청방법·사이트 / '대만 입국신고서 작성' → 작성방법·사이트·직업·기간·비자·작성 후·작성 시기 / '…수정' → 수정하는방법·수정 메일·수정 방법 / '…직업' → 회사원·주부·무직·직장인·공무원·학생·자영업·아르바이트·간호사 / '…동행자' → 동행자 따로·동행자 이메일·동행자 수정 방법 / '…비자' → 비자종류·비자면제·비자 타입·비자미보유. top.py(11/29) '대만 입국신고서': ontheroadonthegreen·nomadist_2·gusalslee·cider_lab·ganadara0714·02haeun / '…직업': gxon123·solomon__kjh('42개 직업 중 선택')·marigold_bin·longjane·nadaepyo_01·s2_9807 / '…동행자': s2_9807·qkr9811·wi_sh_list·ganadara0714·tripwise·loyya697 / '…수정': marigold_bin·happy_ben·boram95_·lulu_night·travelcalculator·kkdrb(첫 조회 때 두 번째 검색어부터 403 → 몇 분 뒤 한 번만 다시 돌림). 상위 글 제목은 '7일 전'·직업·비자·동행자 입력 순서가 대부분 — 이 글은 공식 FAQ·설명서·화면 코드로만 확인한 것(한국어 버튼 번역 오류, '이름 성' 순서, 날짜 일/월/연, 비자 3갈래와 번호 필수 여부, '주요 입국자와 동일' 2곳의 차이와 입국 편명 잠김, 수정 칸, 이민서 비공식 사이트 목록, 여권 사진 JPG·PNG 5MB)으로 차별. rank.py(11/29) '대만 입국신고서' 우리 글 블로그 탭·통합검색 모두 없음
+겹침 점검: 대만 TWAC 글은 네이버·사이트 가이드에 없음(grep '대만|taiwan|twac' → #47 국제운전면허 사용국 목록 한 줄뿐, 주제 다름). 같은 갈래 #112 태국 TDAC·#118 필리핀 eTravel(같은 '입국신고서' 검색 갈래지만 나라·검색어가 달라 각도 겹침 없음, 구성·예시·문장·그림 새로 씀, 링크 안 함). 이번 묶음의 #129 싱가포르·#132 말레이시아·#138 발리 입국 주제는 언급하지 않음
+겹침 수치: overlap.py(2026-11-29 17:04 KST) 원래 저장소 판(/Users/home/orca/projects/slimio/tools/overlap.py — 원래 저장소 naver·tistory·content/guides 비교) 12단어 0%(공통 0개, grams 1671) / 8단어 0%(grams 1675). 워크트리 판(scratchpad r1129/blog/overlap_wt.py — 워크트리 blog1129의 naver·tistory·content/guides, 같은 날 쓰는 #124~#138 초안 포함) 12단어 0% / 8단어 0%. 참고로 6단어에서만 #112 TDAC와 0.1%('오른쪽 위에서 한국어로 바꿀 수 있어요', '무료 사진 용량 줄이기 도구 pdfslimio.com' 링크 문구). 처음 판에서 #112와 8단어로 겹친 EXIF 문장(0.1%)은 새로 씀
+실험: 없음 — 도구 실험은 하지 않고, 도구 화면 문구만 실제 페이지(?notrack)를 curl로 읽어 확인. TWAC 사이트에는 아무것도 제출하지 않음
+이미지: twac-hero.jpg(새, 1200×630 105.2KB — 크림 #fbf6ef 바탕·왼쪽 붉은 띠 #b3202a, '대만 내정부 이민서 공식 안내 기준 · 2026년 11월 확인', '대만 입국신고서 TWAC 작성방법', '도착 7일 전부터'·'무료'·'한 번에 10명', 검은 상자 '공식 주소 · 끝이 gov.tw인지 확인 / twac.immigration.gov.tw', 오른쪽 기울인 카드 그림 GILDONG HONG·CLERK/EMPLOYEE·VISA-EXEMPT, '그림 예시 · 실제 화면 아님'), twac-dates-ko.jpg(새, 1200×562 69.1KB — '예시 · 12월 24일(목) 대만 도착 / 이 7일 안에 내요', 17일 ✗ 아직 안 됨, 18~23일 ✓, 24일 도착·심사 전까지, '도착일 포함 7일 · '3일 전'은 옛 기준'), twac-job-ko.jpg(새, 1200×785 115.4KB — '한국어 화면에서도 목록은 영어', 회사원→CLERK/EMPLOYEE/STAFF·주부→HOMEMAKER·학생→STUDENT/SCHOLAR/PUPIL·무직·아기→NONE/BABY/INFANT·은퇴·프리랜서→OTHER + 직함, '왼쪽 짝짓기는 예시'), twac-companion-ko.jpg(새, 1200×635 93.9KB — '주요 입국자와 동일' 2곳: ① 이메일 체크 → 대표 메일로 확인서 / ② 일정 체크 → 대표 일정 복사·입국 편명은 잠김, '한 번에 10명 · PC 엑셀 올리기는 16명'), twac-update-ko.jpg(새, 1200×707 78.1KB — 수정 4단계 '입국신고서 수정하기'→번호·생년월일·국적→고친 뒤 제출→새 확인서 메일(최신본으로 입국), '여러 번 내면 마지막 제출만 남아요'). 중요 글자 44px 이상(머리 작은 줄·설명 줄만 24~30px), 얼굴 없음, 공식 화면 캡처 없음. 그림 HTML: scratchpad r1129/blog/126/cards/*.html
+예약: 제안 2026-12-11(금) 19:00 — 미예약
+붙이는 법: IMG 표시 자리에서 끊어 붙이고 편집기 '사진'으로 올림. IMG 바로 앞에는 소제목(h2)을 두지 않음. 그림 버튼·CTA 상자 없이 본문 글자 링크 2개: 대만 이민서 TWAC 공식 사이트(https://twac.immigration.gov.tw), SlimIO(pdfslimio.com) 사진 용량 줄이기(https://pdfslimio.com/ko/compress-image.html). 블로그 글 링크 없음
+-->
+
+<!--IMG:twac-hero.jpg-->
+
+<p>대만행 비행기에서 나눠 주던 종이 입국카드, 이제 없어요. ✈️</p>
+
+<p>2025년 10월 1일부터 대만은 온라인 입국신고서 TWAC로만 받아요.</p>
+
+<p>막상 열어 보면 직업은 영어 목록이고, 비자 칸은 세 갈래로 나뉘어 있죠.</p>
+
+<p>11월 29일에 대만 내정부 이민서의 TWAC FAQ, 사용 설명서, 화면 문구를 하나씩 읽고 정리했어요. 📝</p>
+
+<p><b>⏱ 3줄 요약</b><br>
+1️⃣ 도착일을 포함해 <b>7일 안</b>에 내요. 2026년 7월에 3일에서 7일로 늘었어요<br>
+2️⃣ 공식 주소는 twac.immigration.gov.tw 하나예요. 돈을 받는 곳은 공식이 아니에요<br>
+3️⃣ 직업은 42개 목록에서 고르고, 한국 여권 무비자면 비자 종류는 '비자 면제'예요</p>
+
+<h2>🇹🇼 누가 내나요? 아기도 한 장씩</h2>
+
+<p>TWAC(Taiwan Arrival Card)는 종이 입국카드를 대신하는 온라인 신고서예요.</p>
+
+<p>대상은 대만 거류증·거류 비자·외교관증이 없는 외국인이에요. 한국 여권으로 여행이나 출장을 가면 해당돼요.</p>
+
+<ul>
+  <li>👶 <b>아기·어린이:</b> 나이와 상관없이 한 사람당 한 장이에요</li>
+  <li>🔁 <b>다음 여행:</b> 한 번 들어갈 때만 쓸 수 있어요. 갈 때마다 새로 내요</li>
+  <li>🪪 <b>거류증이 있으면:</b> 외국인 거류증을 가진 사람은 안 내요</li>
+</ul>
+
+<p>TWAC는 비자가 아니에요. 입국 허가는 여전히 입국심사에서 받아요.</p>
+
+<h2>📅 언제부터 쓰나요? 이제 '7일 전'이에요</h2>
+
+<p>공식 FAQ 기준은 "대만 도착일을 포함해 도착 전 7일 안"이에요.</p>
+
+<p>FAQ 예시로는 10월 7일에 도착하면 10월 1일부터 낼 수 있어요.</p>
+
+<!--IMG:twac-dates-ko.jpg-->
+
+<p>처음 시작할 때는 '도착 3일 전'이었어요.</p>
+
+<p>이민서가 <b>2026년 7월 15일</b>에 7일로 늘렸어요. 비행기를 여러 번 갈아타는 여행자 의견을 반영했대요.</p>
+
+<p>그래서 검색하면 아직 '3일'이라고 적힌 안내도 보여요. 지금 기준은 7일이에요.</p>
+
+<ul>
+  <li>📆 <b>날짜 고르기:</b> 사이트 달력은 오늘부터 6일 뒤까지만 입국일로 골라져요</li>
+  <li>⏰ <b>마감:</b> 대만에 내린 뒤 입국심사를 받기 전까지예요</li>
+  <li>🛬 <b>깜빡했다면:</b> 입국장에 태블릿이 있어요. 공항·항구에 붙은 TWAC QR로도 낼 수 있어요</li>
+</ul>
+
+<p>내지 않으면 입국심사를 진행할 수 없다고 이민서가 안내했어요. 줄을 두 번 서지 않게 미리 끝내 두세요.</p>
+
+<h2>💸 공식 사이트는 하나, 돈을 받으면 가짜</h2>
+
+<p>공식 사이트 주소는 <b>twac.immigration.gov.tw</b>예요. 대만 정부 기관 주소답게 끝이 gov.tw예요.</p>
+
+<p>FAQ는 TWAC가 완전 무료이고, 카드 정보나 결제 정보를 절대 묻지 않는다고 적어요.</p>
+
+<p>그런데 TWAC라는 이름으로 검색 광고를 내고 돈을 받는 사이트가 계속 나왔어요.</p>
+
+<p>이민서 경고 공지(2026년 10월 21일 갱신)는 비공식 사이트 <b>21곳</b>과 앱 2개를 이름까지 밝혔어요.</p>
+
+<p>여권을 스캔해 대신 내 준다는 앱도 개인정보가 위험할 수 있다고 했어요.</p>
+
+<table>
+  <tr><th>확인할 것</th><th>공식</th><th>의심할 곳</th></tr>
+  <tr><td>주소 끝</td><td>gov.tw</td><td>gov.tw가 아님</td></tr>
+  <tr><td>결제</td><td>없음</td><td>수수료·카드 입력</td></tr>
+  <tr><td>형태</td><td>웹사이트</td><td>'대신 내 줌' 앱</td></tr>
+</table>
+
+<p>📱 공식 FAQ와 설명서는 웹사이트만 안내해요. 따로 설치하는 TWAC 공식 앱은 찾지 못했어요.</p>
+
+<p>👉 바로 가기: <a href="https://twac.immigration.gov.tw">대만 이민서 TWAC 공식 사이트(twac.immigration.gov.tw)</a></p>
+
+<p>화면 오른쪽 위에서 한국어로 바꿀 수 있어요. 다만 칸에는 영어나 번체 한자만 넣어요.</p>
+
+<h2>🧾 준비물 4가지</h2>
+
+<p>FAQ가 꼽은 준비물이에요. 중간에 찾으러 가지 않게 먼저 모아 두세요.</p>
+
+<ul>
+  <li>🛂 대만에 들어갈 때 쓸 여권</li>
+  <li>📧 인증 코드와 확인서를 받을 이메일</li>
+  <li>📞 직업과 휴대폰 번호</li>
+  <li>✈️ 오고 가는 항공편과 날짜, 대만 숙소 이름이나 주소</li>
+</ul>
+
+<p>이메일이 없다면 먼저 만들래요. 메일 인증을 거쳐야 신고서 칸이 열려요.</p>
+
+<p>여권은 입국일에 유효기간이 <b>6개월</b> 넘게 남아야 해요. 대만 외교부 영사사무국의 무비자 조건이에요.</p>
+
+<p>사이트도 6개월이 안 남은 여권을 넣으면 "여권 유효기간 확인 필요"라고 알려 줘요.</p>
+
+<h2>✍️ 작성 순서와 이메일 인증</h2>
+
+<p>전체 흐름은 이래요. 버튼 이름은 한국어 화면 그대로 적었어요.</p>
+
+<ol>
+  <li>첫 화면 '입국신고서 제출하기' → 안내를 읽고 START</li>
+  <li>이메일 인증: 주소 입력, 보안 확인 상자 체크, 코드 받기</li>
+  <li>입국자 정보: 여권·직업·비자 칸 → '다음'</li>
+  <li>여행 정보: 항공편·출국일·목적·숙소 → '다음'</li>
+  <li>리뷰: 내용 확인, 선언문 체크 → '제출'</li>
+  <li>확인 메일 받기</li>
+</ol>
+
+<p>⚠️ 한국어 화면에 헷갈리는 번역이 하나 있어요.</p>
+
+<p>인증 코드를 보내는 버튼에 "이메일 주소를 입력해주세요."라고 적혀 있어요. 영어 화면에선 SEND VERIFICATION CODE예요.</p>
+
+<p>메일 주소를 적은 뒤 그 버튼을 누르면 코드가 와요.</p>
+
+<p>설명서 기준으로 코드는 <b>5분</b> 안에 넣어야 해요. 대문자·소문자는 가리지 않아요.</p>
+
+<p>메일이 안 오면 스팸함과 광고함부터 봐요. 같은 주소로 다시 받으려면 5분을 기다려야 해요.</p>
+
+<p>그래도 안 되면 다른 메일 주소로 해 보래요. 끝내 안 되면 대만 입국장 태블릿으로 내면 돼요.</p>
+
+<h2>🛂 입국자 정보: 이름은 '이름 성' 순서</h2>
+
+<p>헷갈리기 쉬운 칸만 골랐어요.</p>
+
+<table>
+  <tr><th>한국어 화면</th><th>영어 화면</th><th>이렇게 써요</th></tr>
+  <tr><td>대만 예정 입국일</td><td>Date of Entry Taiwan</td><td>달력에서 고르기</td></tr>
+  <tr><td>영어 이름</td><td>English Name</td><td>이름 먼저, 성 뒤</td></tr>
+  <tr><td>한자 이름</td><td>Chinese Name</td><td>필수 아님</td></tr>
+  <tr><td>여권 만료일·생년월일</td><td>DD/MM/YYYY</td><td>일/월/연 순서</td></tr>
+  <tr><td>거주지</td><td>Place of Residence</td><td>목록에서 검색</td></tr>
+  <tr><td>휴대폰 번호</td><td>Mobile Number</td><td>숫자만</td></tr>
+</table>
+
+<p>🔤 영어 이름 칸 안에 흐린 글씨로 "Given Name followed by Surname"이 적혀 있어요.</p>
+
+<p>여권에 성 HONG, 이름 GILDONG이면 <b>GILDONG HONG</b>으로 써요. 영문자와 띄어쓰기만 들어가요.</p>
+
+<p>📅 날짜는 일/월/연 순서예요. 1990년 3월 5일생이면 05/03/1990으로 써요.</p>
+
+<p>휴대폰은 국가/지역 코드를 따로 고르고, 번호 칸엔 숫자만 넣어요.</p>
+
+<p>📸 여권 사진을 올리면 이 칸들이 자동으로 채워져요. 고를 수 있는 단계라 건너뛰어도 돼요(아래에 따로 정리했어요).</p>
+
+<h2>👔 직업 칸: 42개 목록에서 고르기</h2>
+
+<p>직업은 직접 쓰는 칸이 아니라 목록이에요. 한국어 화면에서도 항목은 "職員/CLERK/EMPLOYEE/STAFF"처럼 중국어와 영어로 나와요.</p>
+
+<!--IMG:twac-job-ko.jpg-->
+
+<p>검색이 많은 직업을 목록 이름에 맞춰 봤어요.</p>
+
+<table>
+  <tr><th>내 상황</th><th>고를 항목</th></tr>
+  <tr><td>회사원·직장인</td><td>CLERK/EMPLOYEE/STAFF</td></tr>
+  <tr><td>공무원</td><td>GOVERNMENT OFFICER</td></tr>
+  <tr><td>주부</td><td>HOMEMAKER</td></tr>
+  <tr><td>학생</td><td>STUDENT/SCHOLAR/PUPIL</td></tr>
+  <tr><td>무직·아기</td><td>NONE/BABY/INFANT</td></tr>
+  <tr><td>간호사</td><td>NURSE</td></tr>
+  <tr><td>개발자 등 IT 업무</td><td>IT</td></tr>
+  <tr><td>사장·임원</td><td>BUSINESS/DIRECTOR/CEO</td></tr>
+  <tr><td>은퇴·프리랜서</td><td>OTHER + 직함</td></tr>
+</table>
+
+<p>이 짝짓기는 항목 이름의 뜻에 맞춘 예예요. 공식 안내에 '이 직업은 이 항목'이라는 표는 없어요.</p>
+
+<p>자영업이나 아르바이트도 딱 맞는 항목이 없어요. 하는 일에 가까운 항목을 고르거나 OTHER를 쓰면 돼요.</p>
+
+<p>📝 OTHER는 목록 맨 끝에 있어요. 고르면 '직함(Job Title)' 칸이 새로 생기고, 꼭 채워야 해요.</p>
+
+<p>직함 칸엔 영어·한자·숫자·띄어쓰기와 마침표·쉼표·하이픈만 들어가요. RETIRED, FREELANCER처럼 짧게 적어요.</p>
+
+<p>아이도 직업 칸을 비울 수 없어요. 아기와 어린아이는 NONE/BABY/INFANT가 항목 이름부터 맞아요.</p>
+
+<h2>🛃 비자 종류: 한국 여권 무비자면 '비자 면제'</h2>
+
+<p>비자 종류는 세 개 중 하나를 눌러요. 한국어 화면 글자를 그대로 옮겼어요.</p>
+
+<table>
+  <tr><th>고르는 것</th><th>이럴 때</th><th>비자 번호</th></tr>
+  <tr><td>비자 면제（TAC포함）</td><td>무비자 입국</td><td>칸 없음</td></tr>
+  <tr><td>비자 소지</td><td>대만 비자를 받음</td><td>꼭 입력</td></tr>
+  <tr><td>도착비자/ 임시 입국</td><td>도착 비자</td><td>칸은 나오나 필수 아님</td></tr>
+</table>
+
+<p>대만 외교부 영사사무국 목록에 대한민국은 무비자 <b>90일</b> 나라로 올라 있어요.</p>
+
+<p>관광, 친척·지인 방문, 출장은 무비자로 갈 수 있는 목적이에요. 90일 안에 머물면 '비자 면제（TAC포함）'를 골라요.</p>
+
+<p>워킹홀리데이처럼 대만 비자를 미리 받았다면 '비자 소지'를 고르고 비자 번호를 넣어요.</p>
+
+<p>⚠️ 무비자 조건에는 <b>확정된 귀국편</b>(또는 다음 나라로 가는 표와 그 나라 비자)도 있어요.</p>
+
+<p>FAQ도 무비자 입국자는 입국심사 때 보여 줄 수 있게 돌아가는 표를 준비하라고 해요.</p>
+
+<h2>✈️ 여행 정보: 항공편·출국일·목적·숙소</h2>
+
+<table>
+  <tr><th>칸</th><th>이렇게 써요</th></tr>
+  <tr><td>입국 수단</td><td>비행기 또는 선박</td></tr>
+  <tr><td>예정 입국 항공사 코드</td><td>목록에서 고르기</td></tr>
+  <tr><td>예정 입국 항공편 번호</td><td>편명의 숫자, 5자리까지</td></tr>
+  <tr><td>대만 예정 출국일</td><td>입국 다음 날부터 180일 안</td></tr>
+  <tr><td>방문 목적</td><td>10개 중 고르기</td></tr>
+  <tr><td>대만 숙소</td><td>호텔 이름 또는 거주 주소</td></tr>
+</table>
+
+<p>✈️ 항공사 코드 목록에는 KE·OZ·7C·LJ·TW·BX·ZE와 BR·CI·IT·JX 등이 있어요.</p>
+
+<p>항공권에 KE123처럼 적혀 있으면 코드는 KE, 번호 칸엔 123을 넣는 식이에요.</p>
+
+<p>🔙 출국일과 출국 항공편도 같은 방식으로 넣어요. 출국일은 입국일보다 앞설 수 없어요.</p>
+
+<p>🎯 여행이면 방문 목적에서 "3.觀光 Sightseeing / Travel / Leisure"를 골라요.</p>
+
+<p>"5.探親 Visit Relative"를 고르면 방문할 친척의 이름과 휴대폰 번호를 꼭 넣어요. "10.其他 Others"는 사유를 적어요.</p>
+
+<p>🏨 호텔에 묵으면 숙소에서 '호텔 이름'을 고르고 호텔 이름을 적어요.</p>
+
+<p>지인 집처럼 호텔이 아니면 '거주 주소'를 고르고 대만에서 실제로 지낼 주소를 적어요.</p>
+
+<p>주소엔 한자·영어·숫자·띄어쓰기와 쉼표·마침표·하이픈만 들어가요. 주소가 맞다는 체크 칸도 함께 나와요.</p>
+
+<p>혼자 낼 때 예전 TWAC 기록이 있으면 "이전 여행 정보를 불러오시겠습니까?" 창이 뜰 수 있어요.</p>
+
+<p>불러오면 편하지만 날짜와 편명은 이번 여행에 맞게 꼭 다시 봐요.</p>
+
+<h2>👨‍👩‍👧 동행자 함께 내기: 한 번에 10명</h2>
+
+<p>가족이나 일행 것은 한 사람이 대신 낼 수 있어요. 한 번 작성에 <b>10명</b>까지예요.</p>
+
+<p>PC 화면에선 예시 엑셀 파일을 받아 채운 뒤 올리는 방법도 있어요. 이 방식은 16명까지예요.</p>
+
+<p>이민서 발표와 주타이베이 한국대표부 공지에 나오는 '최대 16명'은 FAQ로 보면 엑셀로 올릴 때 숫자예요.</p>
+
+<ol>
+  <li>첫 번째 사람(주요 입국자) 정보를 다 적어요</li>
+  <li>'동행자 추가'를 눌러 다음 사람을 적어요</li>
+  <li>휴대폰은 위쪽 메뉴, PC는 왼쪽 탭에서 사람을 바꿔 확인해요</li>
+  <li>다 적었으면 '다음'을 눌러 여행 정보로 가요</li>
+</ol>
+
+<!--IMG:twac-companion-ko.jpg-->
+
+<p>📧 <b>동행자 이메일</b> 칸 옆에 '주요 입국자와 동일'이 있어요. 체크하면 동행자 확인서도 대표 메일로 가요.</p>
+
+<p>동행자가 자기 메일로 받게 하려면 체크를 풀고 그 사람 메일을 적어요.</p>
+
+<p>✈️ 여행 정보 단계에도 같은 이름의 체크 칸이 있어요. 체크하면 첫 번째 사람 일정이 그대로 복사돼요.</p>
+
+<p>복사한 뒤 다른 칸은 고칠 수 있지만 <b>입국 편명</b>은 못 고쳐요. 다른 비행기로 오는 동행자는 체크하지 마세요.</p>
+
+<p>잘못 넣은 사람은 '동행자 삭제'로 빼요. '작성 취소'를 누르면 모두 지워지고 이메일 인증부터 다시 해요.</p>
+
+<p>대신 내는 사람은 리뷰 단계 선언문에도 체크해요. 동행자가 내용을 알고 동의했다는 문장이에요.</p>
+
+<p>대신 냈다면 확인 메일을 잘 챙겨 두세요. 입국심사 때 확인을 요청받을 수 있대요(FAQ).</p>
+
+<h2>✏️ 제출한 뒤 수정하는 법</h2>
+
+<p>제출한 뒤에도 입국심사 전이면 고칠 수 있어요. 첫 화면에서 '입국신고서 수정하기'를 눌러요.</p>
+
+<!--IMG:twac-update-ko.jpg-->
+
+<ul>
+  <li>🔢 Arrival Card Number: 확인 메일(확인서)에 적힌 번호</li>
+  <li>🎂 생년월일</li>
+  <li>🌏 국적</li>
+</ul>
+
+<p>지금 화면은 이 세 칸을 받아요. 설명서에는 여권번호도 있으니 여권도 옆에 두세요.</p>
+
+<p>찾고 나면 입국자 정보와 여행 정보 칸을 모두 고칠 수 있어요.</p>
+
+<p>고친 뒤 '제출'하면 새 확인서가 메일로 다시 와요. 입국은 가장 새 확인서로 하래요(설명서).</p>
+
+<p>수정은 한 사람 단위예요. 동행자 것은 동행자 확인서의 번호와 그 사람의 생년월일·국적으로 찾아요.</p>
+
+<p>아예 새로 내도 돼요. 여러 번 내면 마지막 제출만 남는다고 FAQ에 있어요.</p>
+
+<p>수정하려는데 "입국 신고서는 이미 사용되었습니다. 다시 신청해 주세요."가 뜨면 새로 내요.</p>
+
+<p>틀린 정보는 입국 금지 사유가 될 수 있다고 선언문에 적혀 있어요. 일정이 바뀌면 바로 고쳐 두세요.</p>
+
+<h2>🛬 입국심사대에서는 어떻게 하나요</h2>
+
+<p>출력은 필요 없어요. 심사관에게 먼저 꺼내 보여 줄 필요도 없어요(FAQ).</p>
+
+<p>이민서 설명으로는 심사관이 여권을 읽으면 내가 낸 TWAC 내용을 바로 불러와요.</p>
+
+<p>다만 심사관이 요청하면 확인 메일을 보여 줘야 할 수 있어요. 휴대폰에서 바로 열 수 있게 해 두세요.</p>
+
+<h2>📸 여권 사진 올리기, 안 될 때</h2>
+
+<p>입국자 정보 단계에서 '여권 사진 업로드'나 '여권 촬영'을 쓰면 여권 칸이 자동으로 채워져요.</p>
+
+<p>올릴 수 있는 파일은 <b>JPG·PNG, 5MB 이하</b>예요. 다른 형식은 "지원되지 않는 파일입니다"가 떠요.</p>
+
+<p>붉은 테두리 안 글자가 잘리거나 빛이 반사되지 않게 찍으래요. 인식이 안 되면 '취소'하고 직접 입력해요.</p>
+
+<p>자동으로 들어간 값도 고칠 수 있어요. 여권과 한 번 더 맞춰 보세요.</p>
+
+<p>아이폰 HEIC 사진이거나 5MB가 넘으면 JPG로 바꾸고 줄여서 올리면 돼요.</p>
+
+<p>👉 <a href="https://pdfslimio.com/ko/compress-image.html">무료 사진 용량 줄이기 도구(pdfslimio.com)</a>에 사진을 올려요.</p>
+
+<p>저장 형식은 'JPG', 목표 용량은 '2MB 이하'로 두고 '사진 용량 줄이기'를 누르면 돼요.</p>
+
+<p>제가 만든 도구예요. 변환은 내 휴대폰이나 PC 안에서 끝나요. 사진 속 GPS 같은 숨은 정보(EXIF)도 빠져요.</p>
+
+<p>여권 사진을 아무 데도 올리기 싫다면 자동 입력은 건너뛰고 손으로 쳐도 돼요.</p>
+
+<h2>✅ 출발 전 체크리스트</h2>
+
+<ul>
+  <li>☑️ 주소가 twac.immigration.gov.tw인지, 결제 화면이 없는지</li>
+  <li>☑️ 도착일 포함 7일 안, 입국심사 전까지</li>
+  <li>☑️ 영어 이름은 '이름 성', 날짜는 일/월/연</li>
+  <li>☑️ 직업은 목록에서, OTHER면 직함까지</li>
+  <li>☑️ 한국 여권 무비자면 '비자 면제（TAC포함）'</li>
+  <li>☑️ 동행자 편명이 다르면 '주요 입국자와 동일' 해제</li>
+  <li>☑️ 확인 메일을 휴대폰에서 바로 열 수 있게</li>
+</ul>
+
+<p>칸이 많아 보여도 순서대로 가면 한 사람당 금방 끝나요. 즐거운 대만 여행 되세요! 🧋</p>
+
+<p>출처: 대만 내정부 이민서 TWAC 공식 사이트(twac.immigration.gov.tw — 첫 화면, 한국어·영어 화면 문구, FAQ, 사용 설명서), 이민서 보도자료 '입국신고서 작성 기한 7일로 확대'(2026.7.15)·'TWAC 전면 시행'(2025.9.21), 이민서 가짜 사이트 경고 공지(2026.10.21 갱신), 대만 외교부 영사사무국 무비자 입국 안내(2026.7.17 갱신), 주타이베이 대한민국 대표부 공지 '대만 입국신고서 변경 안내'(2026.10.12 수정). 2026년 11월 29일 확인 기준이고, 화면 문구와 목록은 바뀔 수 있어요.</p>
