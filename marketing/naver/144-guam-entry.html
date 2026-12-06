@@ -1,0 +1,306 @@
+<!--
+네이버 블로그 글 #144 — 괌 입국서류: '입국신고서'는 따로 없음(종이 I-736 2024-11-30 폐지), 여행 허가 ESTA vs 괌·사이판 전용 G-CNMI ETA 차이(비용·기간·지역·여권, ESTA 있으면 ETA 불필요), 공식 주소·무료 근거·대행 사이트, ETA 준비물·신청 순서·여권 업로드(HEIC)·셀카·가족, 승인 5일·'허가 보류 중'·조회, 고칠 때·다시 받을 때, 세관신고서 EDF(72시간·같은 집 가족 1장·영어·QR), EDF '예' 물건 기준, CDC 에볼라 서약서(괌 포함·항공사가 받음·12/19 KST까지 예정) (blog.naver.com/todayz777)
+제목: 괌 입국서류: ESTA·ETA 차이(무료·45일), 세관신고서 72시간·가족 1장, 에볼라 서약서 언제까지 (2026)
+태그: 괌입국서류, 괌입국신고서, 괌eta, 괌eta신청, 괌esta, 괌estaeta차이, 괌세관신고서, 괌전자세관신고서, 괌에볼라서약서, 괌입국준비
+근거: (모두 2026-12-06 확인. curl로 원문을 받아 저장 — scratchpad r1206/blog2/144/src/, 텍스트는 같은 이름 .txt. 화면이 스크립트로 그려지는 G-CNMI ETA 첫 화면·FAQ 목록만 firecrawl로 렌더링 본문을 받음(gcnmi_home_ko_rendered.md·gcnmi_faq_en_rendered.md). 접속 차단(403)이 난 visitguam.com·koreanair.com 공지·mh.usembassy.gov·jejuair.net은 우회하지 않고 다른 공식 페이지를 씀)
+  ① CBP G-CNMI ETA 공식 사이트(https://g-cnmi-eta.cbp.dhs.gov, 제목 "Official G-CNMI ETA Application Website, U.S. Customs and Border Protection") 렌더링 첫 화면(?lang=ko) — "공식 G-CNMI ETA 신청", 버튼 '신규 신청서 생성'·'기존 신청서 계속'·'신규 개인 신청서 시작', 신청 단계 "1. 면책 조항 2. 신청자 정보 3. 개인 정보 4. 여행 정보 입력 5. 적격성 질문 6. 신청서 검토 7. 제출"(결제 단계 없음), 누가: "귀하는 현재 방문 비자를 소지하고 있지 않습니다", "45일 이하로 괌 또는 북마리아나 제도를 방문", "1인을 위한 새로운 허가", 준비물: 유효한 여권·"여행자 셀카 사진."·이메일·집 주소 및 전화번호·비상 연락처 전화번호 및 이메일·"여행자의 미국 연락처 이름, 주소 및 전화번호." / 필요할 수 있음: 가명·주민등록증 또는 개인식별번호·글로벌 엔트리 ID·고용주 주소 및 전화번호, "평균 시간은 23분"
+  ② 같은 사이트가 불러오는 화면 문구 파일(assets/i18n/en.json·ko.json, src/gcnmi_i18n_*.txt) — authorizationPending "허가 보류 중"/"This response does not indicate negative findings. A determination will be available within 5 days."(한국어 "이 응답은 부정적인 결과를 의미하지 않습니다. 결과는 5일 이내에 나올 예정입니다."), FAQ gettingStarted.answer09 "recommends that travel authorization applications be submitted at least five days prior to travel", answer08 "valid for two years from the date of authorization, or until your passport expires", "If your G-CNMI ETA expires while in Guam or the CNMI, it will not affect your departure", "The printout is not required upon arrival", answer12·checkStatus.answer04 '기존 신청서 계속'→'개인 상태 확인' 여권 번호·생년월일·신청서 번호(모르면 여권 번호·시민권 국가·발급일·만료일·생년월일), troubleshooting "Any discrepancy … will result in a No Application Found message", email.answer8 "이메일 인증 후, 신청서 번호가 포함된 이메일", emailVerification 4자리 코드, completeApplication.answer16·17 'Save and Exit' 7일·7일 지나면 삭제, mrz.question6.answer6 "uploading your valid G-CNMI VWP eligible passport is required", mrz.question5.answer5 "Only gif, png, jpg and jpeg file types are accepted", question3.answer3 휴대폰 카메라 촬영 안내, selfie.requirements(흰색·황백색 배경·정면·무표정·두 눈·여권 사진과 다름·스크린샷/복사본 X)·selfie.accuracy(안경 벗기·필터/편집 X)·selfie.copy "동일한 사진을 제출할 경우, 신청은 취소됩니다"·selfie.samePhotoAsPassport(대신 신청 시 여권 소지자의 셀카), aboutG-CNMI ETA.answer03 "Even non-ticketed infants are required to have an approved travel authorization"·"may be submitted by a third party", groupApplication.answer07 아동 "regardless of age … their own G-CNMI ETA", answer21 "the maximum stay is 45 days and stay is restricted to those islands only - travel cannot be to the United States", gettingStarted.answer04 "Have a return or onward ticket", answer10 "The passport must have a machine-readable zone on the biographic page", unauthorized.answer03 "circumstances have not changed, a new application will also be denied", answer05 "unable to guarantee next-day appointments … apply … far in advance", updateInfo.answer03 여권·신상 정보 실수는 새 신청, status.approval.approved.text.2 승인 뒤 괌·북마리아나 주소와 이메일만 변경, confirmReplace.duplicateWarning "30일 이상 남은 … 새로운 신청서를 제출하면 기존 신청서는 취소", traveling.answer06·07 연장 불가·만료 30일 전 메일, cnmiUpdates "Effective October 30th 2026, … EVS-TAP is suspended"(중국인 대상, 한국인과 무관). 참고: en.json에는 ESTA 틀을 옮긴 듯한 faq.feesPayment('$4 processing + $17', 'charged more than U.S. $21.00')·group 문구가 남아 있으나, 렌더링된 FAQ 목록에 'Fees and Payment Options'·단체 신청 항목이 없고(①·gcnmi_faq_en_rendered.md) 앱 코드에 결제 API도 없음 → 글에는 쓰지 않음
+  ③ 미국 연방관보 89 FR 3299(2024-01-18, CBP Dec. 23-07, federalregister.gov full_text, src/fr_2024-00645.txt) 'G-CNMI VWP Automation and Electronic Travel Authorization' — "8. Fee At this time, payment of a fee will not be required to obtain a travel authorization. If DHS determines at a later time … DHS will implement a fee through a separate rulemaking", 각주 54 "travel authorization via ESTA for the general VWP allows for travel to the entire United States, whereas … G-CNMI VWP allows for travel only to Guam or the CNMI", "there are not currently fees for applying for travel authorization for G-CNMI VWP travelers", "If a traveler is a citizen of … South Korea … and has a current ESTA enrollment, then CBP Form I-736 is also not required", 각주 65 "These countries are part of both the general Visa Waiver Program and G-CNMI VWP." / eCFR versioner(8 CFR 212.1) 마지막 개정 2024-09-30 → 수수료 규정 추가 없음
+  ④ CBP 항공사 공지 'G-CNMI VWP Electronic Travel Authorization Transition and Implementation'(cbp.gov/document/bulletins/…, PDF 2024-11-25, Publication No. 3923-1124) — "all eligible G-CNMI VWP applicants on flights arriving in Guam or the CNMI after 12AM … November 30, 2024, have an approved G-CNMI-eTA", "discontinuation of the CBP paper form I-736"
+  ⑤ 외교부 해외안전여행 미국 안전정보(0404.go.kr/ntnSafetyInfo/69/detail) [괌] — "Guam-CNMI 비자면제프로그램(Visa Waiver Program)으로 무비자 입국 시 최대 45일 체류 가능", "2024년 11월 30일 : 전자여행허가제를 통한 사전 승인 의무화", "B1/B2 비자 소지자 및 미국 ESTA 사전허가자는 별도의 허가 필요 없음", "ESTA(Electronic System for Authorization) 허가 시 최대 무비자 90일 체류 가능" / [사이판] "우리국민이 사이판 입국 시 비전자여권(긴급여권, 여행증명서)으로 입국이 불가함"
+  ⑥ 외교부 해외안전여행 '미국무비자(ESTA)'(0404.go.kr/bbs/contsPst/MST0000000000116/16/detail) — "미 정부의 공식 ESTA 홈페이지는 위 홈페이지 하나뿐이며, 인터넷 검색 시 나오는 다른 홈페이지들은 ESTA 공식수수료 외 대행 수수료를 추가적으로 받는 대행업체입니다.", "(2024.11.29. ~ ) … 전자여행허가서(ETA) 필요 - ( https://g-cnmi-eta.cbp.dhs.gov ) 전자여행허가서 신청, 수수료는 없음", "여행허가서 승인서, 유효한 ESTA 승인, 유효한 B1/B2 관광상용비자 중 하나가 있어야 하며, 그렇지 아니한 여행객들은 괌-북마리아나행 비행기 탑승이 거절됨", "최소 여행일 5일 전에 신청 권장"
+  ⑦ 주하갓냐 출장소 공지 '괌 및 북마리아나제도(사이판) 입국시 필수 서류 안내'(mofa.go.kr/us-ko/brd/m_27214/view.do?seq=1343922, 작성 2024-10-02·수정 2024-11-22) — "24.11.30부터는 괌 또는 북마리아나제도(사이판)로 여행하기 전 승인된 G-CNMI ETA를 소지해야 합니다. G-CNMI ETA는 2년동안 유효", "G-CNMI ETA 없이 괌 또는 사이판으로 향하는 항공기에 탑승할 수 없습니다 (24.11.30부터 Form I-736(종이양식)은 무효임)", "출국 5일 전에 G-CNMI ETA 신청을 완료할 것을 권장"
+  ⑧ ESTA 공식 사이트 화면 문구(esta.cbp.dhs.gov/assets/i18n/en.json) — payment.fee "Fee for application is $40.62 USD.", welcome.whoYouAre.3 "Your travel is for 90 days or less.", gettingStarted.answer08 2년·여권 만료, answer09 "recommends that travel authorization applications be submitted when travel plans are made" / CBP 'Electronic System for Travel Authorization'(cbp.gov/travel/international-visitors/esta, Last Modified 2026-12-01) "You must have an e-Passport to use the VWP." / news/active 공지 없음
+  ⑨ 미국 국토안보부 'Visa Waiver Program and Guam-CNMI Visa Waiver Program'(dhs.gov, Last Updated 2023-06-01) — 두 프로그램 모두 괌·북마리아나에서 운영, "VWP: admission not to exceed 90 days", "Guam-CNMI Visa Waiver Program: admission not to exceed 45 days", "Admission only to Guam and/or the CNMI"(이 페이지의 'No electronic travel authorization currently required'·I-736 문구는 2024 규정 전이라 쓰지 않음)
+  ⑩ 괌 세관검역청 CQA(cqa.guam.gov, "Welcome to the Official Guam Customs and Quarantine Agency Website") — 'Guam Electronic Declaration Form' 아래 'Electronic Declaration Form for Desktop/Mobile' 버튼이 https://guamedf.landing.cards/ 로 연결(팝업 배너는 traveller.guamedf.landing.cards) / 신고서 앱(guamedf.landing.cards, 제목 "Guam Mandatory Customs Declaration Form", 공개 JS 번들의 화면 문구, src/edf/en.txt·ko.txt): "the form may be completed up to 72 hours prior to your arrival date"(한국어 "귀하의 편의를 위해 입국일로부터 72시간 이내에 신고서를 작성해주시기 바랍니다."), "괌에 입국하는 모든 승객은 괌 전자 세관 신고서를 의무적으로 작성", "모든 여행객 혹은 가족 구성원 대표는 다음 정보를 반드시 영문으로 제공해야 합니다 (신고서는 가족당 한 장만 작성). “가족”은 동일 세대에 거주하는 혈연, 결혼 (배우자), 가족 관계 및 입양가족 구성원", "Total family members (including yourself) traveling with you", 'Additional Family Members', "다음 문자는 영어가 아닙니다", 물품 목록(Controlled substances (prescription or otherwise)·Firearms·Explosives (… fireworks)·"육류, 우유, 혹은 알을 포함한 동물 제품"·"신선 과일 및 채소, 꽃씨 혹은 식물 재료로 만든 품목"·흙·"다섯 보루/1000개비를 초과하는 담배 혹은 12갑을 초과하는 그 밖의 담배 제품"·"성인 한 명당 US 1갤론/3.7리터를 초과하는 주류"·"미화 10,000달러 이상"(영문 "over $10,000")·상업적 상품), 경고 "이러한 품목을 세관에 신고하지 않으면 … 압류될 수 있습니다", "If you have any questions about what must be reported or declared, ask a Customs Officer.", 끝 화면 "귀하의 고유 QR 코드를 출력/저장하여 괌 세관원에게 제출", "본 QR코드의 사본을 귀하의 이메일로 전송하려면 아래에 이메일 주소를 입력하세요.", "이메일 전송을 원치 않으실 경우, 현재 페이지를 닫지말고 열어두시기 바랍니다.", 언어 선택 "괌 EDF는 여러 언어로 제공" (번들 속 건강신고서 문구는 예전 것일 수 있어 쓰지 않음)
+  ⑪ 괌 공항공사(A.B. Won Pat International Airport Authority) 'Guam Customs Electronic Declaration Form' 안내 페이지와 PDF(guamairport.com/docs/…/guam-electronic-declaration-form-qr-code.pdf, 2021 그림) — "1 ACCESS and COMPLETE the form 2 SAVE your unique QR CODE 3 PRESENT and SCAN your code with a Guam Customs Officer", www.cqa.guam.gov
+  ⑫ CDC 'Order: Requirement for Attestation by All Persons Traveling by Air to the United States'(cdc.gov/port-health/legal-authorities/attestation-order.html, Updated 2026-11-03) — "After November 3, 2026, at 11:59 pm Eastern Standard Time, all people boarding an international flight to the United States must attest … not been present in the Democratic Republic of the Congo (DRC) in the 21 days", "Connecting through an airport in DRC also counts", "U.S. territories and possessions include American Samoa, Guam, the Northern Mariana Islands … They are not considered foreign countries.", "all airlines or other aircraft operators will provide and collect the attestation on behalf of the U.S. Government prior to boarding. Travelers should check with the airline", 18세 미만은 부모·보호자 서명, "Persons who do not sign an attestation will not be allowed to board" / 연방관보 Amended Order(2026-10-30, FR Doc 2026-22211) "shall remain in effect through 11:59 p.m. EST on December 18, 2026. This Amended Order may be amended or rescinded prior to that time", "United States … including … Guam, the Northern Mariana Islands", "Any amendment or extension … will be based on … outbreak metrics" / CDC 'Information for Travelers Returning from Ebola-Affected Areas'(Updated 2026-10-30) 남수단·우간다 21일 비미국인 입국 불가
+  ⑬ 대한항공 뉴스룸 '대한항공, 미국행 승객 대상 에볼라 관련 서약서 제출 의무화'(news.koreanair.com, 2026-11-03) — "서약서는 승객 1인당 1매씩 개별 작성·제출", "영유아를 포함한 모든 탑승객이 각각 제출", "만 18세 미만 미성년자 … 보호자 또는 권한을 위임받은 성인 대리인이 대신 작성", "서약서는 종이 또는 전자 방식으로 작성할 수 있으며, 승객은 출발 당일 탑승 수속 전까지 항공사에 제출", "이번 조치는 CDC 지침에 따라 12월 19일(한국시간)까지 시행될 예정"
+  ⑭ 도구 화면 문구: 실제 https://pdfslimio.com/ko/heic-to-jpg.html?notrack (curl 본문이 워크트리 public/ko/heic-to-jpg.html과 바이트까지 같음) — "아이폰 HEIC 사진을 어디에나 올릴 수 있는 JPG로 바꿔요.", "파일은 내 기기 밖으로 나가지 않아요. 브라우저 안에서 JPG로 바꿔요.", "컴퓨터로 옮긴 아이폰 사진. AirDrop, USB 케이블, 아이클라우드로 옮기면 원본 .HEIC 파일이 그대로 오는 경우가 많고"
+  확인 못 한 것: G-CNMI ETA 실제 신청 화면 칸 순서·문구(reCAPTCHA가 있는 신청 화면은 열지 않음 → 첫 화면 단계와 FAQ 기준으로만 씀), 단체(가족 한 번에) 신청 기능 유무(첫 화면은 '1인을 위한 새로운 허가'만 → '한 명씩'으로 씀), FAQ 파일 속 $4+$17 문구가 실제로 쓰이는지(렌더링 FAQ에 없음·규정상 무료 → 무료로 씀), ESTA 승인 소요 시간(공식은 '결정되면 알림'만), EDF 수수료 유무를 명시한 공식 문장(수수료 이야기가 없다고만 씀), 라면·김치 등 품목별 반입 가능 여부(공식 기준 못 찾음 → 그렇게 씀), 대한항공 외 항공사(제주항공 등) 서약서 받는 방식(제주항공 공지는 오류 화면 → 우회 안 함), CDC 명령 12/18 뒤 연장 여부(12/6 기준 미정 → 발행 직전 다시 볼 것), 괌에 긴급여권으로 들어갈 수 있는지(외교부는 사이판만 언급 → 사이판만 씀), 괌 입국심사 질문 내용(공식 자료 없음 → 안 다룸)
+수요: 네이버 자동완성(ac.py, 2026-12-06) '괌 입국' → 입국심사·입국서류·입국신고서·입국 준비, '괌 입국신고서' → 작성·모바일·출력·qr·작성 방법·eta·기한·승인시간·esta, '괌 esta' → 신청·esta eta차이·있으면·승인 시간·없이·발급비용·뜻·신청 비용, '괌 eta' → 신청·신청방법·출력·작성방법·승인·기간·사진·승인 기간·신청 핸드폰, '괌 eta 승인' → 승인 기간·승인결과 보는법·승인 안될때·승인보류 방법·승인 급할 때·승인메일, '괌 eta 가족' → 가족 함께 신청방법, '괌 세관신고서' → 작성·작성 방법·사이트·음식·수정·가족·언제·담배, '괌 전자세관신고서' → 사이트·작성 방법·가족·체류기간·링크, '괌 에볼라' → 괌 에볼라서약서·괌 에볼라서약서 언제, '에볼라 서약서' → 미국·대한항공·작성 방법·양식·출력·받는법, '사이판 eta' → 승인 시간·유효기간·비자비용. rank.py(12/6) '괌 입국서류' 우리 글 블로그 탭·통합 모두 없음. top.py(12/6) '괌 입국서류': dws1218·eunoia_life·sbdsb·dodo_company·tennisbohemian·viadelapaz / '괌 esta eta차이': familylogs·gbmjhealth·viadelapaz·kimks5228·sa_pmline·hyun881121 / '괌 세관신고서': tennisbohemian·babosh931026·mnbz15·rabbitslab_·busbustoday·viadelapaz / '괌 eta 신청': tennisbohemian·ase0509·healingprocess1004·gbmjhealth·sa_pmline·sumnino_ / '괌 입국신고서': viadelapaz·before_flight·hanana3·babosh931026·tennisbohemian·totemmom10. 상위 15개 본문(scratchpad 144/comp, 키워드 표) — 무료(10)·5일(13)·72시간(11)·가족당 1장(8)·종이 I-736(13)은 대부분 다룸. 에볼라 서약서는 5곳이지만 CDC 명령 종료일(12/18 EST·12/19 KST)은 0곳, '허가 보류 중'의 공식 뜻(부정적 결과 아님·5일 안)은 3곳, 신청 번호로 조회는 2곳, HEIC 0곳, 전자여권·사이판 긴급여권 0곳, 담배·술 기준 1곳, 1만 달러 3곳, 왕복 항공권 1곳, '같은 집' 가족 정의와 신고서 주소(landing.cards)가 정부 주소가 아닌 점은 1곳, 무료 근거(연방관보 규정·외교부 문장)는 0곳 → 이 글의 차별점
+겹침 점검: 같은 검색어(괌 입국서류·괌 ETA·괌 ESTA·괌 세관신고서)를 노리는 우리 글은 네이버·티스토리·사이트 가이드 모두 없음(grep '괌|guam|사이판|CNMI|I-736' → 0건). 가까운 글 #37 ESTA 사진(셀카 규칙)은 링크로만 잇고 셀카 조건 표·찍는 법은 다시 쓰지 않음(한 문단 요약만). #13 미국 비자 사진·사이트 가이드 us-visa-photo-size는 DS-160 사진이라 안 다룸. #135 캐나다 eTA와는 구성(서류 3가지 표→ESTA/ETA 비교표→무료 근거→준비물·순서→보류·조회→고칠 때 표→EDF→EDF 물건 표→서약서→체크리스트)·문장·그림·색을 새로 씀. 같은 날 쓰는 #142 중국 입국신고서·#147 ETIAS 주제 안 다룸
+겹침 수치: overlap.py(2026-12-06 16:41 KST, 원래 저장소 slimio 판 — naver·tistory·content/guides 비교) 12단어 0%(grams 1641, 공통 0) / 8단어 0%(grams 1645, 공통 0). 워크트리 판(scratchpad r1206/blog2/overlap_wt.py — 워크트리 naver 전체, 같은 날 쓰는 #141~#153 초안과 content/guides 포함) 12단어 0% / 8단어 0%. 참고로 6단어에서만 #37 0.1%('사진과 같은 사진을 내면 신청이 취소돼요' — 공식 셀카 규칙 요약). 처음 판에서 #142와 겹친 도구 링크 글자('무료 HEIC→JPG 변환 도구')·도구 설명 문장, #101·#135와 겹친 출처 끝 문장은 고쳐 씀
+실험: 없음 — 브라우저 안에서 끝나는 도구 실험이 꼭 필요한 글이 아님(HEIC→JPG는 링크만, /api/compress 안 부름)
+이미지: guam-hero.jpg(새, 1200×630 89.7KB — 짙은 남색 #0b2e4a 바탕·아래 청록 바다 띠 #13a6b8, '괌 입국서류'·'여행 허가 · 세관신고서 · 서약서', 칩 '괌 ETA 무료'·'EDF 72시간'·'서약 12/19까지', 오른쪽 겹친 종이 3장 서약서·EDF(가짜 격자)·ETA(✓ 승인 도장), '설명용 그림 · 실제 서식·화면 아님'), guam-docs-ko.jpg(새, 1200×836 121.6KB — '괌 입국서류, 언제 뭘 하나요' 출발 5일 전까지 ESTA 또는 괌 ETA / 도착 전 72시간 안 세관신고서 EDF / 출발일 탑승 수속 에볼라 서약서 / 괌 도착 여권 + EDF QR), guam-esta-eta-ko.jpg(새, 1200×699 100.9KB — 'ESTA vs 괌 ETA' 40.62달러·최대 90일·미국 전체 / 무료·최대 45일·괌·사이판만, 띠 'ESTA가 살아 있으면 괌 ETA는 안 받아도 돼요'), guam-pending-ko.jpg(새, 1200×682 119.5KB — ''허가 보류 중'이 떠도 거절은 아니에요' 공식 문구 '부정적인 결과를 의미하지 않습니다'·'5일 이내', 조회 '기존 신청서 계속 → 개인 상태 확인'), guam-edf-ko.jpg(새, 1200×806 125.5KB — '세관신고서 EDF, 3단계면 끝' 72시간·같은 집 가족 1장·QR 저장, 휴대폰 속 가짜 격자 'QR 코드 · 그림 예시 · 스캔 안 됨', 'cqa.guam.gov → Electronic Declaration Form'). 중요 글자 44px 이상(출처·설명 줄만 22~36px), 얼굴·공식 화면 캡처·정부 로고·국기 없음, 다른 글 그림 재사용 없음. 그림 HTML: scratchpad r1206/blog2/144/cards
+예약: 제안 2026-12-16(수) 19:00 — 미예약 (12/6 ondine: 에볼라 서약 명령이 12/19 KST에 끝나서 #142와 칸을 바꿈. 예약 직전 cdc.gov 연장 여부 다시 확인)
+붙이는 법: IMG 표시 자리에서 끊어 붙이고 편집기 '사진'으로 올림. IMG 바로 앞에는 소제목(h2)을 두지 않음. 그림 버튼·CTA 상자 없이 본문 글자 링크 2개: SlimIO HEIC→JPG 변환(https://pdfslimio.com/ko/heic-to-jpg.html), 우리 블로그 #37 ESTA 사진 규격·셀카(https://blog.naver.com/todayz777/224458487016 — PostTitleListAsync(2026-12-06)에서 주소 확인). 공식 사이트 주소(esta.cbp.dhs.gov·g-cnmi-eta.cbp.dhs.gov·cqa.guam.gov·guamedf.landing.cards)는 링크 없이 글자로만 씀. ⚠ 발행 직전(12/17) CDC 서약 명령 연장 여부를 cdc.gov attestation-order 페이지에서 다시 확인
+-->
+
+<!--IMG:guam-hero.jpg-->
+
+<p>괌 항공권을 끊고 '괌 입국신고서'를 찾아보면 ESTA, ETA, EDF가 한꺼번에 튀어나와요. 셋 다 내야 하는 건지부터 헷갈리죠. 🏝️</p>
+
+<p>그래서 미국 관세국경보호청(CBP)의 괌·사이판 전자여행허가 공식 사이트와 미국 연방관보 규정을 직접 읽었어요.</p>
+
+<p>외교부 해외안전여행, 괌 세관검역청, 미국 질병통제예방센터(CDC) 안내도 함께 봤어요. 모두 2026년 12월 6일 기준이에요.</p>
+
+<p>먼저 답부터 말하면, 챙길 서류는 세 가지예요. 여행 허가 하나, 세관신고서 하나, 요즘 새로 생긴 항공사 서약서 하나예요.</p>
+
+<p><b>⏱ 3줄 요약</b><br>
+1️⃣ 여행 허가는 <b>ESTA나 괌 ETA 중 하나</b>면 충분해요. 괌 ETA는 무료이고 최대 45일이에요<br>
+2️⃣ 세관신고서(EDF)는 <b>도착 전 72시간 안에</b> 온라인으로 써요. 한집 가족은 1장이에요<br>
+3️⃣ 에볼라 서약서는 탑승 수속 때 항공사가 받아요. <b>12월 19일(한국시간)까지</b> 예정이에요</p>
+
+<h2>🗂️ 괌 입국신고서, 따로 있을까?</h2>
+
+<p>2024년까지는 기내에서 종이 신청서(I-736)를 나눠 줬어요. 이 종이 양식은 <b>2024년 11월 30일부터</b> 무효예요.</p>
+
+<p>주하갓냐 출장소 공지를 보면, 지금은 출발 전에 온라인으로 받은 허가(ETA나 ESTA)가 없으면 괌행 비행기에 못 타요.</p>
+
+<p>그래서 요즘 '괌 입국신고서'라고 부르는 건 사실 아래 서류들이에요.</p>
+
+<table>
+  <tr><th>서류</th><th>언제</th><th>받는 곳</th></tr>
+  <tr><td>ESTA 또는 괌 ETA</td><td>출발 5일 전까지 권장</td><td>미국 CBP</td></tr>
+  <tr><td>세관신고서 EDF</td><td>도착 전 72시간 안</td><td>괌 세관검역청</td></tr>
+  <tr><td>에볼라 서약서</td><td>출발일 탑승 수속 전</td><td>항공사</td></tr>
+</table>
+
+<p>괌에 내리면 입국심사대에서 여권을 내요. 세관 단계에서는 EDF를 마치고 받은 QR 코드를 보여 주면 돼요.</p>
+
+<!--IMG:guam-docs-ko.jpg-->
+
+<h2>⚖️ ESTA와 괌 ETA, 무엇이 다를까</h2>
+
+<p>둘 다 미국 CBP가 내주는 전자 여행 허가예요. 차이는 쓸 수 있는 곳, 머무는 기간, 비용이에요.</p>
+
+<table>
+  <tr><th>항목</th><th>ESTA</th><th>괌 ETA</th></tr>
+  <tr><td>공식 이름</td><td>ESTA</td><td>G-CNMI ETA</td></tr>
+  <tr><td>비용</td><td>40.62달러</td><td>무료</td></tr>
+  <tr><td>한 번에 머무는 기간</td><td>최대 90일</td><td>최대 45일</td></tr>
+  <tr><td>갈 수 있는 곳</td><td>미국 전체(괌 포함)</td><td>괌·사이판만</td></tr>
+  <tr><td>유효기간</td><td>2년</td><td>2년</td></tr>
+  <tr><td>여권 조건</td><td>전자여권(칩)</td><td>기계판독 여권</td></tr>
+</table>
+
+<p>유효기간은 둘 다 승인된 날부터 2년이에요. 여권이 그보다 먼저 끝나면 여권 만료일까지만 써요.</p>
+
+<p>✅ <b>ESTA가 아직 살아 있다면</b> 괌 ETA는 받을 필요가 없어요. 외교부 해외안전여행에 "미국 ESTA 사전허가자는 별도의 허가 필요 없음"이라고 적혀 있어요.</p>
+
+<p>미국 관광·상용(B1/B2) 비자가 있는 사람도 같아요. 괌 ETA 공식 사이트도 신청 대상을 '현재 방문 비자가 없는 사람'으로 적어 두었어요.</p>
+
+<p>둘 중 무엇을 받을지는 일정으로 정하면 쉬워요.</p>
+
+<ul>
+  <li>🏝️ 괌·사이판만, 45일 안으로 다녀옴 → 괌 ETA(무료)</li>
+  <li>🗽 하와이나 미국 본토도 들르거나 45일을 넘김 → ESTA</li>
+  <li>🔁 2년 안에 받아 둔 ESTA가 있음 → 그대로 사용</li>
+</ul>
+
+<p>괌 ETA로는 괌·사이판에서 미국 본토로 넘어갈 수 없어요. 공식 FAQ에 머무는 곳이 그 섬들로만 제한된다고 나와요.</p>
+
+<p>괌 ETA 대상 조건에는 돌아오는 항공권(또는 다음 목적지 항공권)도 들어 있어요. 편도만 끊었다면 미리 확인해요.</p>
+
+<p>🛂 여권도 한 번 봐요. ESTA는 칩이 든 전자여권이 있어야 써요. 괌 ETA는 사진 면에 기계판독영역(MRZ)이 있는 여권이 조건이에요.</p>
+
+<p>다만 외교부는 사이판에는 긴급여권·여행증명서로 들어갈 수 없다고 안내해요.</p>
+
+<!--IMG:guam-esta-eta-ko.jpg-->
+
+<h2>🔗 공식 주소, 그리고 무료인 근거</h2>
+
+<p>공식 신청 주소는 두 곳이고, 끝이 둘 다 <b>cbp.dhs.gov</b>예요.</p>
+
+<ul>
+  <li>ESTA: esta.cbp.dhs.gov</li>
+  <li>괌 ETA: g-cnmi-eta.cbp.dhs.gov</li>
+</ul>
+
+<p>괌 ETA 첫 화면에는 'OFFICIAL G-CNMI ETA APPLICATION'이라는 큰 제목이 떠요. 한국어로 바꾸면 '공식 G-CNMI ETA 신청'으로 보여요.</p>
+
+<p>💸 괌 ETA가 <b>무료</b>라는 근거는 두 가지예요. 2024년 1월 미국 연방관보 규정에 "At this time, payment of a fee will not be required"라고 나와요.</p>
+
+<p>외교부 해외안전여행 ESTA 안내에도 괌 전자여행허가서는 "수수료는 없음"이라고 적혀 있어요.</p>
+
+<p>12월 6일에 본 공식 사이트도 그랬어요. 첫 화면 신청 단계는 '제출'로 끝나고, 자주 묻는 질문 목록에도 수수료 항목이 없었어요.</p>
+
+<p>그러니 괌 ETA를 해 주고 돈을 받는 곳은 공식 사이트가 아니라 대행 사이트예요.</p>
+
+<p>외교부는 ESTA도 공식 홈페이지는 하나뿐이고, 검색에 함께 나오는 다른 곳은 대행 수수료를 더 받는 업체라고 밝혀요.</p>
+
+<p>여권 번호나 카드 번호를 넣기 전에 주소창 끝이 cbp.dhs.gov인지부터 봐요.</p>
+
+<h2>📝 괌 ETA 준비물과 신청 순서</h2>
+
+<p>공식 첫 화면 '신청하려면 무엇이 필요한가요?'에 적힌 준비물이에요.</p>
+
+<ul>
+  <li>🛂 유효한 대한민국 여권</li>
+  <li>🤳 여행자 셀카 사진</li>
+  <li>📧 여행자 이메일 주소</li>
+  <li>🏠 집 주소와 전화번호</li>
+  <li>☎️ 비상 연락처의 전화번호·이메일</li>
+  <li>🏨 괌(미국) 연락처의 이름·주소·전화번호</li>
+</ul>
+
+<p>경우에 따라 다른 이름, 주민등록증 번호 같은 개인식별번호, 직장 주소·전화번호도 물어요.</p>
+
+<p>일정이 다 정해지지 않아도 신청은 돼요. 숙소 주소를 모르면 호텔 이름만 넣어도 된다고 FAQ에 나와요.</p>
+
+<p>신청은 첫 화면에 나온 7단계를 따라가요.</p>
+
+<ul>
+  <li>1️⃣ '신규 신청서 생성' → '신규 개인 신청서 시작'</li>
+  <li>2️⃣ 면책 조항 → 신청자 정보(여권 업로드·이메일 인증)</li>
+  <li>3️⃣ 개인 정보 → 여행 정보 입력</li>
+  <li>4️⃣ 적격성 질문 → 신청서 검토 → 제출</li>
+</ul>
+
+<p>공식 안내로는 평균 <b>23분</b>쯤 걸려요. 중간에 멈춰야 하면 '저장 및 종료'를 눌러요. 7일 안에 제출하지 않으면 신청서가 지워져요.</p>
+
+<p>📧 이메일로 온 4자리 코드를 넣어 인증하면 <b>신청서 번호</b>가 메일로 와요. 나중에 상태를 볼 때 쓰니 꼭 남겨 둬요.</p>
+
+<p>📷 <b>여권 업로드는 필수</b>예요. 사진이 있는 면 전체를 가로로 찍고, 맨 아래 두 줄(MRZ)이 잘리지 않게 해요.</p>
+
+<p>휴대폰으로 신청하면 그 자리에서 카메라로 찍어 올릴 수 있어요. 컴퓨터에서 파일로 올릴 때는 gif·png·jpg·jpeg만 받아요.</p>
+
+<p>아이폰 사진을 컴퓨터로 옮기면 HEIC 파일로 오는 일이 많아요. 그럴 땐 <a href="https://pdfslimio.com/ko/heic-to-jpg.html">HEIC를 JPG로 바꾸는 무료 도구(pdfslimio.com)</a>를 거쳐 올리면 돼요.</p>
+
+<p>설치 없이 쓰는 제 도구예요. 변환은 내 브라우저에서만 이뤄지고, 여권 사진은 어디에도 올라가지 않아요.</p>
+
+<p>🤳 <b>셀카</b>는 ESTA와 규칙이 같아요. 흰 배경 앞에서 정면으로, 무표정에 안경은 벗고 찍어요.</p>
+
+<p>여권 속 사진과 같은 사진을 내면 신청이 취소돼요. 필터나 편집도 안 되니 새로 찍어요. 찍는 요령은 <a href="https://blog.naver.com/todayz777/224458487016">ESTA 사진 규격·셀카 찍는 법</a>에 따로 정리했어요.</p>
+
+<p>👨‍👩‍👧 <b>가족은 한 명씩</b> 따로 신청해요. 첫 화면도 '1인을 위한 새로운 허가'라고 적어 두었어요.</p>
+
+<p>아이는 나이와 상관없이 자기 ETA가 있어야 해요. 항공권이 따로 없는 아기도 마찬가지예요.</p>
+
+<p>부모가 아이 신청서를 대신 써도 돼요. 이때 셀카는 그 여권의 주인인 아이 얼굴로 올려요.</p>
+
+<h2>⏳ 승인 기간, '허가 보류 중'이 떴다면</h2>
+
+<p>CBP는 <b>탑승 5일 전까지</b> 신청을 끝내라고 권해요. 결과도 보통 5일 안에 나와요.</p>
+
+<p>제출하자마자 '허가 보류 중(AUTHORIZATION PENDING)'이 뜨기도 해요. 거절이라는 뜻은 아니에요.</p>
+
+<p>공식 화면 문구는 "이 응답은 부정적인 결과를 의미하지 않습니다"예요. 바로 결정하지 못해 검토 중이고, <b>5일 이내</b>에 결과가 나온다고 해요.</p>
+
+<p>결과는 같은 사이트에서 직접 조회해요.</p>
+
+<ul>
+  <li>첫 화면 '기존 신청서 계속' → '개인 상태 확인'</li>
+  <li>여권 번호·생년월일·신청서 번호 넣기</li>
+  <li>번호를 모르면 여권 번호·국적·여권 발급일·만료일·생년월일</li>
+</ul>
+
+<p>조회할 때 넣는 값은 신청서에 쓴 것과 글자 하나까지 같아야 해요. 다르면 신청서를 찾을 수 없다고 나와요.</p>
+
+<!--IMG:guam-pending-ko.jpg-->
+
+<p>⏰ 공식 안내에서 승인을 앞당기는 방법은 찾지 못했어요. FAQ도 여행보다 훨씬 미리 신청하라고만 해요.</p>
+
+<p>'여행 허가되지 않음'이 나오면 사정이 그대로일 때 다시 내도 거절된대요. 이때는 미국 대사관에서 비자를 받아야 해요.</p>
+
+<p>비자 면접은 다음 날 예약도 보장되지 않는다고 적혀 있어요. 그래서 출발이 코앞이면 더 위험해요.</p>
+
+<p>🖨️ 승인 화면은 <b>출력해 가지 않아도</b> 돼요. 항공사가 전자로 확인해요. 다만 신청서 번호를 남겨 두게 출력(또는 캡처)은 권해요.</p>
+
+<h2>✏️ 잘못 냈을 때, 다시 받아야 할 때</h2>
+
+<table>
+  <tr><th>이럴 때</th><th>이렇게 해요</th></tr>
+  <tr><td>여권 번호·생년월일이 틀림</td><td>새로 신청</td></tr>
+  <tr><td>이메일·괌 숙소 주소가 바뀜</td><td>승인 뒤에도 수정 가능</td></tr>
+  <tr><td>여권을 새로 받음</td><td>새로 신청</td></tr>
+  <tr><td>2년이 지남</td><td>새로 신청(연장 없음)</td></tr>
+  <tr><td>괌에 있는 동안 만료</td><td>출국에는 영향 없음</td></tr>
+</table>
+
+<p>⚠️ 30일 넘게 남은 승인이 있는데 새 신청서를 내면, 원래 승인은 취소돼요. 정보가 맞다면 다시 낼 이유가 없어요.</p>
+
+<p>만료가 30일 안으로 다가오면 신청 때 쓴 메일로 알림이 와요.</p>
+
+<h2>🧾 세관신고서 EDF 작성법</h2>
+
+<p>EDF(Electronic Declaration Form)는 괌 세관검역청(CQA)이 받는 전자 세관신고서예요. 괌에 들어오는 모든 사람이 대상이에요.</p>
+
+<ul>
+  <li>🔗 <b>들어가는 곳:</b> 괌 세관검역청 누리집(cqa.guam.gov)의 'Electronic Declaration Form' 버튼</li>
+  <li>🌐 <b>열리는 주소:</b> guamedf.landing.cards — .gov는 아니지만 CQA가 직접 연결해 둔 신고서예요</li>
+  <li>⏰ <b>언제:</b> 괌 도착 전 72시간 안에 써요</li>
+  <li>🔤 <b>언어:</b> 안내 화면은 한국어로 바꿀 수 있지만, 칸은 영어로만 채워요</li>
+</ul>
+
+<p>👪 <b>가족은 1장</b>이에요. 신고서가 말하는 가족은 '같은 집에 사는' 혈연·결혼·입양 가족이에요.</p>
+
+<p>그래서 따로 사는 부모님이나 친구와 함께 가면 각자 한 장씩 써요.</p>
+
+<p>대표 한 명이 쓸 때는 함께 가는 가족 수(본인 포함)를 적고, 추가 가족 정보를 넣어요.</p>
+
+<p>📱 다 쓰면 <b>나만의 QR 코드</b>가 나와요. 저장하거나 출력해서 괌 세관원에게 보여 줘요.</p>
+
+<p>이메일 주소를 넣으면 QR 코드 사본을 메일로 받을 수 있어요. 아니면 그 화면을 닫지 말고 켜 둬요.</p>
+
+<p>저는 캡처도 함께 해 두는 편을 권해요. 도착해서 데이터가 안 잡혀도 바로 꺼낼 수 있어요.</p>
+
+<p>제가 읽은 괌 세관검역청·괌 공항 안내와 신고서 문구 어디에도 수수료 이야기는 없었어요.</p>
+
+<!--IMG:guam-edf-ko.jpg-->
+
+<h2>🍜 세관신고서에서 '예'를 골라야 하는 물건</h2>
+
+<p>신고서에는 이런 물품을 가지고 괌에 들어가는지 묻는 칸이 있어요. 아래에 해당하면 '예'를 골라요.</p>
+
+<table>
+  <tr><th>물건</th><th>신고하는 기준</th></tr>
+  <tr><td>동물 제품</td><td>고기·우유·달걀이 든 것</td></tr>
+  <tr><td>식물</td><td>과일·채소·씨앗·꽃 등</td></tr>
+  <tr><td>담배</td><td>5보루(1,000개비) 넘게</td></tr>
+  <tr><td>그 밖의 담배 제품</td><td>12갑 넘게</td></tr>
+  <tr><td>술</td><td>성인 1명당 3.7L 넘게</td></tr>
+  <tr><td>현금·수표 등</td><td>1만 달러 넘게</td></tr>
+  <tr><td>그 밖에</td><td>규제 약물·총기·폭죽·흙</td></tr>
+</table>
+
+<p>규제 약물 칸은 처방받은 약이어도 해당할 수 있다고 적혀 있어요. 팔 물건(상업용 상품)을 가져가면 따로 묻는 칸도 있어요.</p>
+
+<p>신고서 경고문에는 이런 물건을 신고하지 않으면 압류될 수 있다고 나와요. 실제로 들여올 수 있는지는 세관원이 확인해요.</p>
+
+<p>라면·김치처럼 품목마다 되는지 안 되는지는 공식 안내에서 확인하지 못했어요. 신고서도 헷갈리면 세관원에게 물으라고 해요.</p>
+
+<h2>🦠 에볼라 서약서, 언제까지?</h2>
+
+<p>2026년 11월에 새로 생긴 절차예요. 미국 CDC 명령에 따라 미국으로 가는 비행기를 타는 모든 사람이 서약서를 내야 해요.</p>
+
+<p>괌행도 포함돼요. CDC는 괌·북마리아나 제도 같은 미국 영토를 외국으로 보지 않는다고 밝혔어요.</p>
+
+<p>그래서 한국에서 괌으로 가는 비행기도 '외국에서 미국으로 가는 비행기'가 돼요.</p>
+
+<p>내용은 단순해요. 탑승 전 <b>21일 동안 콩고민주공화국(DRC)에 있지 않았다</b>고 확인하는 거예요. DRC 공항에서 갈아타기만 한 것도 머문 것으로 쳐요.</p>
+
+<ul>
+  <li>📝 <b>받는 곳:</b> 항공사예요. CDC는 받는 방법을 이용할 항공사에 확인하라고 해요</li>
+  <li>✈️ <b>대한항공 예:</b> 종이나 전자 방식, 출발 당일 탑승 수속 전까지 제출</li>
+  <li>👶 <b>몇 장:</b> 한 사람에 한 장, 아기도 포함이에요</li>
+  <li>✍️ <b>아이:</b> 만 18세 미만은 보호자가 대신 작성할 수 있어요</li>
+</ul>
+
+<p>🖨️ CDC는 항공사가 탑승 전에 서약서를 나눠 주고 걷는다고 답해요. 미리 출력할지는 항공사 안내를 따르면 돼요.</p>
+
+<p>📅 <b>기간:</b> CDC 개정 명령은 미국 동부시간 <b>12월 18일 밤 11시 59분</b>까지예요. 한국 시간으로는 12월 19일 오후 1시 59분이에요.</p>
+
+<p>대한항공 뉴스룸도 "12월 19일(한국시간)까지 시행될 예정"이라고 알렸어요. 다만 CDC는 발병 상황을 보고 바꾸거나 늘릴 수 있다고 했어요.</p>
+
+<p>그러니 그 뒤에 떠나더라도 출발 2~3일 전에 항공사 공지를 한 번 더 봐요.</p>
+
+<p>참고로 미국 시민이 아닌 사람이 최근 21일 안에 남수단·우간다에 있었다면 미국 입국이 따로 막혀요. 평범한 괌 여행이라면 해당하지 않아요.</p>
+
+<h2>✅ 괌 출발 전 체크리스트</h2>
+
+<ul>
+  <li>☑️ 2년 안에 받은 ESTA가 있는지 먼저 확인</li>
+  <li>☑️ 없으면 괌 ETA(무료), 주소 끝 cbp.dhs.gov</li>
+  <li>☑️ 탑승 5일 전까지 신청, 아기도 한 명씩</li>
+  <li>☑️ 신청서 번호 메일 보관, 보류면 5일 안에 재조회</li>
+  <li>☑️ 도착 전 72시간 안에 EDF, 한집 가족은 1장</li>
+  <li>☑️ EDF QR 코드 저장이나 출력</li>
+  <li>☑️ 에볼라 서약서는 항공사 안내대로(12월 19일까지 예정)</li>
+  <li>☑️ 돌아오는 항공권 준비, 괌 ETA면 45일 안</li>
+</ul>
+
+<p>여행 허가는 한 번 받아 두면 2년 동안 다시 신경 쓸 일이 없어요. 즐거운 괌 여행 되세요! 🌺</p>
+
+<p>출처: 미국 관세국경보호청(CBP) 괌·사이판 전자여행허가(G-CNMI ETA) 공식 사이트 첫 화면·자주 묻는 질문, ESTA 공식 사이트와 CBP ESTA 안내, 미국 연방관보(2024년 1월 괌·북마리아나 비자면제 규정, 2026년 10월 CDC 개정 명령), 미국 국토안보부 안내, 외교부 해외안전여행 미국 안전정보·ESTA 안내, 주하갓냐 출장소 공지, 괌 세관검역청 누리집과 전자 세관신고서 화면, 괌 공항 안내, CDC 서약 명령 안내, 대한항공 뉴스룸(2026년 11월 3일)을 2026년 12월 6일에 확인했어요. 신청서 칸 설명은 공식 첫 화면과 FAQ를 바탕으로 했어요. 실제 입력 화면의 칸 이름은 조금씩 다를 수 있어요.</p>
