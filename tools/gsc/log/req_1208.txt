@@ -1,0 +1,24 @@
+window 105590
+19:45:52 https://pdfslimio.com/ko/guides/pdf-stamp-seal.html requested (not on Google)
+19:46:14 https://pdfslimio.com/ko/guides/yearend-tax-pdf-password.html requested (not on Google)
+19:46:37 https://pdfslimio.com/ko/guides/gov24-pdf-save.html requested (not on Google)
+19:46:56 https://pdfslimio.com/ko/guides/multiple-photos-to-pdf.html requested (not on Google)
+19:47:15 https://pdfslimio.com/ko/guides/phone-scan-to-pdf.html requested (not on Google)
+19:47:37 https://pdfslimio.com/ko/guides/youth-id-photo.html requested (not on Google)
+19:48:00 https://pdfslimio.com/ko/guides/mail-attachment-size-limit.html requested (not on Google)
+19:48:19 https://pdfslimio.com/ko/guides/pdf-sign-free.html requested (not on Google)
+19:48:38 https://pdfslimio.com/ko/guides/iphone-mac-pdf-size.html requested (not on Google)
+19:49:01 https://pdfslimio.com/ko/receipt-to-pdf.html requested (not on Google)
+19:49:03 RESULTS {
+ "https://pdfslimio.com/ko/guides/pdf-stamp-seal.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/yearend-tax-pdf-password.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/gov24-pdf-save.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/multiple-photos-to-pdf.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/phone-scan-to-pdf.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/youth-id-photo.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/mail-attachment-size-limit.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/pdf-sign-free.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/iphone-mac-pdf-size.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/receipt-to-pdf.html": "requested (not on Google)"
+}
+window 105590 closed
