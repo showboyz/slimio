@@ -48,6 +48,29 @@ def en_path(p): return "/" if p == "index.html" else "/" + p
 def ko_path(p): return "/ko/" if p == "index.html" else "/ko/" + p
 
 
+# Size pages kept out of search (robots noindex, follow; not in the sitemap; no hreflang to or from them).
+# The pages still work, so links from published blog posts keep landing on a working tool.
+# Why (2026-12-08, HANDOFF 2-111): AdSense rejected the site twice for 'Low value content', and these are
+# templated near-copies of the same compressor (53-68% of their text shared with siblings) that almost nobody
+# visits: Umami 9/9-12/8 = English size pages 1-4 visitors each, these Korean ones 0-9. Google had not even
+# crawled some of them ('Discovered - currently not indexed'). Kept in search: the Korean pages with 15+
+# visitors in those 90 days - /ko/compress-image-to-50kb 375, -100kb 47, /ko/compress-pdf-for-email 19,
+# /ko/compress-pdf-to-300kb 17, /ko/compress-image-to-200kb 15.
+NOINDEX = {en_path(p) for p in ["compress-pdf-to-50kb.html", "compress-pdf-to-100kb.html", "compress-pdf-to-200kb.html",
+                                "compress-pdf-to-300kb.html", "compress-pdf-to-500kb.html", "compress-pdf-to-1mb.html",
+                                "compress-pdf-to-2mb.html", "compress-pdf-to-4mb.html", "compress-pdf-for-email.html",
+                                "compress-image-to-20kb.html", "compress-image-to-50kb.html", "compress-image-to-100kb.html",
+                                "compress-image-to-200kb.html"]} | \
+          {ko_path(p) for p in ["compress-pdf-to-50kb.html", "compress-pdf-to-100kb.html", "compress-pdf-to-200kb.html",
+                                "compress-pdf-to-500kb.html", "compress-pdf-to-1mb.html", "compress-pdf-to-2mb.html",
+                                "compress-image-to-20kb.html"]}
+
+
+def set_robots(s, url):
+    want = "noindex, follow" if url in NOINDEX else "index, follow"
+    return sub1(r'<meta name="robots" content="[^"]*" />', lambda m: f'<meta name="robots" content="{want}" />', s, f"{url} robots")
+
+
 # --- text shared by many pages (applied wherever it appears) -----------------
 COMMON = [
     (">Drop your PDF here<", ">PDF 파일을 여기에 끌어다 놓으세요<"),
@@ -1888,10 +1911,12 @@ def rewrite_links(s):
 def lang_links(s, page, lang):
     """hreflang alternates + a visible switch, on both versions. Idempotent."""
     s = re.sub(r'\n<link rel="alternate" hreflang="[^"]+" href="[^"]+" />', "", s)
-    alt = (f'\n<link rel="alternate" hreflang="en" href="{SITE}{en_path(page)}" />'
-           f'\n<link rel="alternate" hreflang="ko" href="{SITE}{ko_path(page)}" />'
-           f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{en_path(page)}" />')
-    s = sub1(r'(<link rel="canonical" href="[^"]*" />)', lambda m: m.group(1) + alt, s, f"{page} canonical")
+    if en_path(page) not in NOINDEX and ko_path(page) not in NOINDEX:   # hreflang only between pages in search
+        alt = (f'\n<link rel="alternate" hreflang="en" href="{SITE}{en_path(page)}" />'
+               f'\n<link rel="alternate" hreflang="ko" href="{SITE}{ko_path(page)}" />'
+               f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{en_path(page)}" />')
+        s = sub1(r'(<link rel="canonical" href="[^"]*" />)', lambda m: m.group(1) + alt, s, f"{page} canonical")
+    s = set_robots(s, en_path(page) if lang == "en" else ko_path(page))
     s = re.sub(r'\n\s*<a [^>]*class="lang-switch"[^>]*>.*?</a>', "", s)
     s = re.sub(r'\n\s*<div class="lang-foot">.*?</div>', "", s)
     other, label, code, flag = (ko_path(page), "한국어", "ko", "kr") if lang == "en" else (en_path(page), "English", "en", "us")
@@ -2058,6 +2083,7 @@ def guide_urls():
 
 def write_sitemap():
     urls = [en_path(p) for p in PAGES + INFO_PAGES + EN_ONLY] + [ko_path(p) for p in PAGES + INFO_PAGES + KO_ONLY] + guide_urls()
+    urls = [u for u in urls if u not in NOINDEX]
     mod = lastmod.dates(urls, TODAY)
     body = "".join(f"""       <url>
            <loc>{SITE}{u}</loc>
@@ -2089,6 +2115,10 @@ if __name__ == "__main__":
         for path, lang in ((os.path.join(ROOT, p), "en"), (os.path.join(ROOT, "ko", p), "ko")):
             html_ = lang_links(open(path).read(), p, lang)
             open(path, "w").write(html_)
+    for p in EN_ONLY:   # no Korean pair, so lang_links never sees them
+        path = os.path.join(ROOT, p)
+        html_ = set_robots(open(path).read(), en_path(p))
+        open(path, "w").write(html_)
     gen_guide_links.fill()
     gen_guide_tools.fill()
     gen_measured.fill()
