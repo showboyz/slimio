@@ -1,0 +1,8 @@
+window 112944
+12:31:44 https://pdfslimio.com/ko/guides/pdf-compression-explained.html requested (not on Google)
+12:32:03 https://pdfslimio.com/ko/guides/pdf-size-test.html QUOTA (not on Google)
+12:32:04 RESULTS {
+ "https://pdfslimio.com/ko/guides/pdf-compression-explained.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/pdf-size-test.html": "QUOTA (not on Google)"
+}
+window 112944 closed
