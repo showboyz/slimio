@@ -1192,6 +1192,21 @@ function toolTests() {
     const left = await p.textContent("#left");
     return /3Byte 넘었어요.*1자/.test(left) ? null : "over message: " + left;
   } });
+  // '학년 단위' only where the 2026 tables put a *: not on 세특 (고 과목별, 중 both) or 중 자유학기/출결
+  T.push({ name: `${NEIS} per-year note only on starred areas`, url: NEIS, fn: async (p) => {
+    const note = () => p.$eval("#note", (e) => e.textContent);
+    const want = [["high", "과목별 세부능력", false], ["high", "개인별 세부능력", true], ["high", "행동특성", true],
+      ["high", "출결상황", false], ["middle", "개인별 세부능력", false], ["middle", "자유학기 진로탐색", false],
+      ["middle", "동아리활동", true], ["elem", "출결상황", true]];
+    for (const [lv, start, yes] of want) {
+      await p.selectOption("#level", lv);
+      const label = await p.$$eval("#area option", (a, s) => (a.find((o) => o.textContent.startsWith(s)) || {}).textContent, start);
+      if (!label) return `no ${start} for ${lv}`;
+      await p.selectOption("#area", { label });
+      if ((await note()).includes("학년 단위") !== yes) return `${lv} ${start}: per-year note ${yes ? "missing" : "shown"}`;
+    }
+    return null;
+  } });
   T.push({ name: `${NEIS} 중학교 자유학기 and a typed byte limit`, url: NEIS, fn: async (p) => {
     await p.selectOption("#level", "middle");
     const opts = await p.$$eval("#area option", (a) => a.map((o) => o.textContent));
@@ -1216,6 +1231,8 @@ function toolTests() {
     // HSK test centre: the maximum has a note in brackets; a 177×236 photo has to be padded up to 50KB
     ["compress-id-photo.html", "사이즈 : 3X4 cm(177X236픽셀), 파일의 크기는 50KB 이상 1024KB(1MB) 이하, jpg, jpeg", { w: 177, h: 236, min: 50, max: 1024 }],
     ["compress-id-photo.html", "JPG, at least 600 pixels wide and 750 pixels tall, at least 50KB and no more than 6MB", { w: 600, h: 750, min: 50, max: 6000 }],
+    // a times sign other than x/× (2027 국립한밭대 정시 요강 writes "3cm✕4cm"): cm at 200dpi
+    ["compress-id-photo.html", "사진: 반명함판(3cm✕4cm), 정면 상반신, 100KB 이하 JPG", { w: 236, h: 315, max: 100 }],
   ];
   for (const [page, text, want] of PASTED) both(page, `pasted rules "${text.slice(0, 24)}…"`, async (p) => {
     const fold = await p.$("details.specs:not([open]) > summary");   // Korean ID photo page: folded into one line

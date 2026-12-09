@@ -52,7 +52,11 @@ const AREAS = {
       ["봉사활동 활동내용", 50, "실적별 50자예요."],
    ],
 };
-const YEAR_NOTE = "최대 글자수는 학년 단위예요";   // 고등학교 표: 과목별 세특은 예외
+const YEAR_NOTE = "최대 글자수는 학년 단위예요";
+// Which limits are per school year (the 2026 tables mark them with *): 고 창체·교과(과목별 세특 제외)·독서·행특,
+// 중 창체·독서·행특 (세특, 자유학기, 일상생활, 출결, 인적·학적, 수상 have no *), 초 the whole table (※ under it).
+const YEAR_AREA = /^(자율·자치활동|동아리활동|진로활동|봉사활동|독서활동|행동특성)/;
+const yearBased = (lv, name) => lv === "elem" || YEAR_AREA.test(name) || (lv === "high" && name.startsWith("개인별"));
 
 const text = $("text"), level = $("level"), area = $("area"), custom = $("custom");
 const fmt = (n) => n.toLocaleString("ko-KR");
@@ -76,7 +80,7 @@ function areaNote() {
    const row = AREAS[level.value][area.selectedIndex];
    const parts = [];
    if (row && row[2]) parts.push(row[2]);
-   if (row && !(level.value === "high" && row[0].startsWith("과목별"))) parts.push(YEAR_NOTE + ". 한 학년 동안 쓴 내용을 합친 양이 이 안에 들어가야 해요.");
+   if (row && yearBased(level.value, row[0])) parts.push(YEAR_NOTE + ". 한 학년 동안 쓴 내용을 합친 양이 이 안에 들어가야 해요.");
    return parts.join(" ");
 }
 

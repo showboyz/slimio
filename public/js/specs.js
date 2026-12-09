@@ -8,9 +8,10 @@ window.SlimSpecs = (() => {
      const KB = "\\s*(kbytes?|kb|k\\.b\\.|kilobytes?|mb)";
      const PAREN = "(?:\\s*\\([^)]{0,20}\\))?";   // "1024KB(1MB) 이하" (HSK): a note in brackets before 이하
      const toKB = (n, unit) => (/^mb/i.test(unit) ? parseFloat(n) * 1000 : parseFloat(n));
-     // Korean notices: "200KB 이하", "가로 3.5㎝", "300 X 400 픽셀"
+     // Korean notices: "200KB 이하", "가로 3.5㎝", "300 X 400 픽셀"; other times signs (✕ ✖ ⨯ ｘ) count as x:
+     // "반명함판(3cm✕4cm)" (2027 국립한밭대 정시 요강)
      const norm = (text) => text.toLowerCase().replace(/\s+/g, " ").replace(/㎝/g, "cm").replace(/㎜/g, "mm")
-             .replace(/㎅/g, "kb").replace(/㎆/g, "mb").replace(/픽셀/g, "px");
+             .replace(/㎅/g, "kb").replace(/㎆/g, "mb").replace(/픽셀/g, "px").replace(/[✕✖⨯ｘ]/g, "x");
 
      function sizes(text) {
              const t = norm(text);
