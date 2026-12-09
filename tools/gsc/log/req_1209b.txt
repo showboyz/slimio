@@ -1,0 +1,12 @@
+window 124248
+20:13:47 https://pdfslimio.com/ko/guides/pdf-size-test.html requested (not on Google)
+20:14:06 https://pdfslimio.com/ko/guides/civil-service-exam-photo.html requested (not on Google)
+20:14:29 https://pdfslimio.com/ko/guides/passport-photo-online.html requested (not on Google)
+20:14:48 https://pdfslimio.com/ko/sign-pdf.html requested (not on Google)
+20:14:50 RESULTS {
+ "https://pdfslimio.com/ko/guides/pdf-size-test.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/civil-service-exam-photo.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/guides/passport-photo-online.html": "requested (not on Google)",
+ "https://pdfslimio.com/ko/sign-pdf.html": "requested (not on Google)"
+}
+window 124248 closed
