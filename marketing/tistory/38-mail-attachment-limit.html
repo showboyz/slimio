@@ -1,0 +1,174 @@
+<!--
+티스토리 글 #38 — 메일 첨부 용량 한도(연말 서류 보낼 때): 지메일·네이버·다음 일반 첨부 한도·합계 기준·대용량 첨부 기한·받는 쪽 한도·한도에 맞추는 순서
+제목: 📮 네이버·다음 메일 첨부파일 용량, 지메일 25MB까지: 대용량 첨부 안 되게 PDF 맞추는 법
+태그: 네이버 메일 첨부파일 용량, 다음 메일 첨부파일 용량, 다음 메일 대용량 첨부, 다음 메일 대용량첨부 용량, 다음 메일 전송 용량, 지메일 용량, 구글 메일 용량, 첨부파일 용량 줄이는 법, 휴대폰에서 메일 첨부파일 보내기
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-09 확인, curl로 받아 읽음, 원문: scratchpad r1209/ts/38/src/ — 네이버 도움말 본문은 HTML meta description에 들어 있어 naver_meta.txt로 따로 뽑음)
+  ① Gmail 고객센터 「Gmail 메일로 첨부파일 전송하기」 https://support.google.com/mail/answer/6584?hl=ko (컴퓨터) — "개인 Gmail 계정의 경우 제한은 25MB입니다." "직장 및 학교 계정의 경우 Google Workspace 관리자가 첨부파일 전송 제한 및 첨부파일 수신 제한을 설정합니다." "총 첨부파일 크기가 제한을 초과하면 Gmail에서 첨부파일을 자동으로 삭제하고 이메일에 Google Drive 링크로 추가합니다." "첨부파일이 2개 이상인 경우 총 25MB를 초과하여 추가할 수 없습니다." / iPhone·iPad판(&co=GENIE.Platform%3DiOS) "스토리지 한도에 도달하면 첨부파일을 보내거나 받을 수 없게 됩니다."
+  ② Gmail 고객센터 「Gmail에서 Google 드라이브 첨부파일 보내기」 https://support.google.com/mail/answer/2487407?hl=ko — "Gmail에서 수신자가 파일에 액세스할 수 있는지 확인합니다. 액세스할 수 없는 경우 메일을 보내기 전에 파일의 공유 설정을 변경하라는 메시지가 표시됩니다." "파일을 비공개로 설정하면 … 사용자가 Google 계정을 보유하지 않은 경우" 볼 수 없음
+  ③ Google One 고객센터 「Google 스토리지 작동 방식」 https://support.google.com/googleone/answer/9312312?hl=ko — "Gmail, Google Drive, Google 포토에서 공유되는 최대 15GB의 스토리지"
+  ④ 네이버 메일 고객센터 「파일을 첨부하는 방법」 https://help.naver.com/service/30029/contents/21293 (PC) — "네이버 메일에서는 10MB 이상의 파일을 '대용량 파일'로 분류", "대용량 파일은 1개의 파일당 최대 2GB까지 첨부할 수 있으며 메일 한 통당 최대 10개까지", "1일 10회 발송 가능하도록 제한", "대용량 파일은 보낸이/받는이 모두 포함하여 30일간 100회 다운로드 가능"
+  ⑤ 네이버 「한 번에 여러 개의 파일을 첨부하는 방법」 https://help.naver.com/service/30029/contents/21294?lang=ko&osType=MOBILE — "파일 첨부는 1회 최대 10MB까지 갯수 제한 없이 첨부할 수 있습니다. 10MB를 초과하면 그 이상의 파일은 대용량 첨부파일로 전환됩니다."
+  ⑥ 네이버 「첨부 가능한 파일 용량 안내」 https://help.naver.com/service/30029/contents/21295 — "1개에 10MB가 넘지 않는 파일을 일반 파일로 분류하며, 다운로드 기간이나 횟수에 제한이 없습니다." "파일을 첨부한 시점을 기준으로 30일간, 100회 다운로드 가능", "보낸 사람이 보낸메일함에서 대용량 첨부 파일을 1번 다운로드하면 보낸 사람/받는 사람 모두 99번만"
+  ⑦ 네이버 「1통 당 수신 가능한 용량 안내」 https://help.naver.com/service/30029/contents/21233 — "메일 한 개당 40MB", "MIME은 통상 base64 혹은 quoted printable", "적게는 25% 이상 커지게", "테스트한 바로는 대략 30MB까지의 첨부파일을 정상적으로 수신"
+  ⑧ Daum 고객센터 「메일 사이즈 제한에 대해 알려주세요.」 https://cs.daum.net/faq/service/43/category/4592/detail/35985 (메일보내기) — "메일 사이즈는 첨부파일을 포함하여 30MB까지 허용", "파일 첨부는 최대 25MB까지 일반 첨부가 가능합니다. (25MB 넘으면 자동으로 대용량 첨부로 전환됩니다.)", "메일 본문은 3MB를 넘지 않아 합니다.", "메일 본문과 일반첨부파일의 용량을 합쳐 30MB가 넘으면, 메일 보내기가 되지 않습니다." (같은 내용 모바일 웹메일 「[메일쓰기] 메일 사이즈 제한에 대해서 알려주세요.」 15550/detail/38481)
+  ⑨ Daum 「[첨부파일] 일반첨부와 대용량 첨부의 기준을 알려주세요.」 https://cs.daum.net/faq/service/43/category/15550/detail/38504 — "단일 파일의 용량이 25MB가 이하이거나 첨부된 파일의 합계가 25MB를 이하인 경우, 일반 첨부로 … 총 50개까지", "대용량 첨부는 한 파일당 4GB의 용량제한" / 「[첨부파일] 대용량 첨부파일을 첨부하는 방법을 알려주세요.」 15550/detail/38502 — "단일 파일의 용량이 25MB가 초과되거나 첨부된 일반 파일의 합계가 25MB를 초과하는 경우, 자동으로 대용량 첨부로 전환"
+  ⑩ Daum 「[첨부파일] 다운로드 제한에 대해서 알려주세요.」 https://cs.daum.net/faq/service/43/category/15550/detail/38501 — "일반 첨부파일의 경우에는 첨부파일의 제한이 별도로 존재하지 않습니다.", "총 다운로드 100회 또는 업로드 시점으로부터 30일의 기간 제한" / 「대용량 첨부파일의 다운로드가 되지 않아요」 https://cs.daum.net/faq/service/43/category/4589/detail/37503 — "30일간 보관되며, 100회까지", "다수에게 발송된 첨부파일의 경우 다운로드 횟수는 합산", "서버에서도 자동삭제되어 복구가 불가능"
+  ⑪ Daum 「일반첨부 기능은 안되나요?」 https://cs.daum.net/faq/service/43/category/4592/detail/37509 (메일보내기) — "모바일웹에서 파일 첨부 시에는 모두 대용량 파일로 발송됩니다." → ⑨(모바일 웹메일 분류, 25MB까지 일반 첨부)와 엇갈림. 글에는 두 안내가 함께 있다고만 쓰고 '붙인 뒤 확인'으로 안내
+  ⑫ SlimIO 사이트 공개 측정값(서버 압축 새 실험 없음): ko/guides/mail-attachment-size-limit.html(2026-10-16) — 6.04MB PDF를 붙인 메일 파일 8.16MB(약 1.35배), 서류 사진 10장 PDF 35.96MB → 10MB 목표 6.04MB(300dpi)·5MB 4.12MB(250dpi)·2MB 1.79MB(150dpi) / ko/guides/iphone-mac-pdf-size.html(2026-10-11) — 글자 위주 보고서 4쪽 101KB
+  ⑬ 도구 화면(라이브 https://pdfslimio.com/ko/compress-pdf-for-email.html?notrack curl, 저장소와 같음): 목표 용량 '50KB 이하'~'25MB 이하' 13개, '10MB 이하' selected, 결과 "✓ {size} 이하"(i18n/ko.js). /target.js?v=0e2c5c50 parseSize 주석 "Decimal (1KB = 1000 bytes) so the file passes whichever definition an upload form checks against."
+  계산: 5+3+3=11MB. 2026-12-30 + 30일 = 2027-01-29(금). 25MB × 1.35 ≈ 34MB
+수요: 다음(Daum) 자동완성 2026-12-09 — '메일 첨부' → 아웃룩 대용량 메일 첨부·네이버 메일 첨부파일 용량·다음 메일 첨부파일 용량·휴대폰에서 메일 첨부파일 보내기·다음 메일 첨부파일 업로드 실패 / '첨부파일 용량' → 네이버·다음 메일 첨부파일 용량·첨부파일 용량 줄이는 법 / '다음 메일 용량' → 다음 메일 용량 늘리기·확인·무제한·초과·전송 용량·기본용량·첨부파일 용량·저장용량·대용량첨부 용량 / '다음메일 대용량' → 다음 메일 대용량 보내기·대용량 첨부·대용량첨부 용량 / '지메일' → 지메일 용량 / '메일 용량' → 구글 메일 용량 / 'pdf 메일' → 연말정산pdf 메일 보내는 방법. '지메일 첨부'·'대용량 첨부파일'·'메일 첨부 용량 초과'·'이메일 첨부파일 용량'은 자동완성 없음. 다음 검색 상위 글 중에는 '다음 메일 개별 파일당 50MB·전체 200MB' 같은 고객센터와 다른 숫자도 있었음(차별점: 고객센터 원문 기준)
+이 글만의 쓸모: 네이버 #06·가이드 mail-attachment-size-limit(7개 서비스 표·카톡·36MB 실험)와 달리 세 메일만 12/9 다시 확인해 새로 나온 점을 넣음 — 지메일 '개인 계정' 25MB·회사/학교는 관리자, 세 곳 모두 '합계' 기준(네이버 PC·모바일 도움말 표현 차이), 다음 한 통 30MB·본문 3MB, 연말 날짜로 계산한 대용량 기한(12/30 → 1/29), 지메일 드라이브 링크 권한, 저장 공간 15GB, 한도에 맞추는 5단계와 목표 고르는 표
+겹침 점검: 네이버 #06, 가이드 mail-attachment-size-limit, 도구 페이지 compress-pdf-for-email, 티스토리 #03 읽고 제목·순서·예시·문장·그림 새로 씀(그 밖 네이버·티스토리 원고 전체와 이번 원고들은 overlap_wt.py로만 견줌). 링크: 도구 compress-pdf-for-email 글자 링크 2개 + 가이드 1개 + 버튼 1개. 우리 티스토리 옛 글 링크 없음
+실험: 하지 않음(메일용 PDF 줄이기는 서버를 써서 금지). 수치는 사이트 가이드의 기존 측정값 인용
+이미지: mailcap-ts-hero.jpg(새 1200×630 104.3KB — 살구색 바탕, '연말 서류 보내기 전에' / '메일 첨부파일 용량, 일반 첨부는 여기까지', 카드 3장 네이버 10MB·다음 25MB·지메일 25MB + 넘으면/한 통 30MB 한 줄), mailcap-ts-sum-ko.jpg(새 1200×836 101.1KB — '한도는 파일 하나가 아니라 합계': 5+3+3=11MB 막대가 네이버 10MB 선을 넘고 다음·지메일 25MB 안), mailcap-ts-expire-ko.jpg(새 1200×684 100.6KB — 검은 바탕 달력 2026-12-30 → 2027-01-29 '30일·다운로드 100회', 대용량 vs 일반 첨부), mailcap-ts-fit-ko.jpg(새 1200×846 114.9KB — '목표 용량, 이렇게 고르세요' 4줄 + 35.96MB → 6.04MB SlimIO 가이드 측정값 표기). 그림 HTML: scratchpad r1209/ts/38/img/
+버튼: cta.py(2026-12-09) — compress-pdf-for-email 상자 1개
+겹침 수치: overlap_wt.py(2026-12-09, 버튼 넣은 뒤) 12단어 최대 0.9% 티스토리 #20(cta.py 메일용 버튼 상자 문구뿐) — 그 밖 0%(네이버 #06·가이드 mail-attachment-size-limit 포함) / 8단어 최대 1.4% #20(버튼 상자 문구뿐), 그 밖 0% (처음 돌렸을 때 네이버 #06 0.4%·0.1%였던 출처 줄·3줄 요약 문장을 고쳐 0으로)
+예약: 제안 2026-12-30(수) 08:00 — 미예약
+대표이미지: mailcap-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/mailcap-ts-hero.jpg" alt="메일 첨부파일 용량 - 네이버 10MB, 다음 25MB, 지메일 25MB 일반 첨부 한도 (2026년 12월 9일 고객센터 기준)" width="760"></p>
+
+<p>12월이면 메일로 보낼 서류가 한꺼번에 몰려요. 연말정산 자료, 경비 영수증, 회사에 낼 증명서까지요. 📨</p>
+
+<p>그런데 파일을 붙이면 어떤 건 그냥 붙고, 어떤 건 '대용량'으로 넘어가요. 그 기준이 메일마다 달라요.</p>
+
+<p>그래서 지메일·네이버·다음 고객센터 안내를 12월 9일에 다시 읽고 정리했어요. 한도에 맞춰 PDF를 줄이는 순서도 함께 적었어요.</p>
+
+<div style="background:#fff7ed;border-left:4px solid #c2410c;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 네이버는 <b>10MB</b>, 다음·지메일은 25MB까지 일반 첨부예요. 다음은 본문까지 합친 한 통이 30MB예요<br>
+2️⃣ 파일 하나가 아니라 첨부를 모두 <b>더한 값</b>으로 따져요. 넘치면 대용량 첨부나 드라이브 링크가 돼요<br>
+3️⃣ 대용량 첨부는 <b>30일</b>이 지나면 못 받아요. 제출 서류는 한도 아래로 줄여 일반 첨부로 보내요
+</div>
+
+<h2>📏 세 메일의 일반 첨부 한도 (12월 9일 확인)</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">메일</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">일반 첨부</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">넘으면</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">지메일</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>25MB</b> (개인 계정)</td><td style="padding:10px;border:1px solid #e5e7eb;">구글 드라이브 링크로 자동 전환</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">네이버 메일</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>10MB</b></td><td style="padding:10px;border:1px solid #e5e7eb;">대용량 첨부 (파일당 2GB, 한 통 10개, 하루 10통)</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">다음 메일</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>25MB</b> (본문까지 한 통 30MB)</td><td style="padding:10px;border:1px solid #e5e7eb;">대용량 첨부 (파일당 4GB)</td></tr>
+</table>
+
+<p>지메일 숫자는 개인 계정 기준이에요. 회사·학교 계정은 관리자가 보내기·받기 한도를 따로 정한다고 적혀 있어요.</p>
+
+<p>다음 메일은 본문에도 따로 선이 있어요. 본문은 <b>3MB</b>를 넘지 않아야 한대요.</p>
+
+<p>그리고 본문과 일반 첨부를 합쳐 30MB가 넘으면 아예 보내지지 않는다고 해요. 큰 첨부를 붙일 땐 본문을 짧게 두는 편이 안전해요.</p>
+
+<h2>➕ 한도는 '파일 하나'가 아니라 '합계'예요</h2>
+
+<p>가장 많이 헷갈리는 부분이에요. 4MB짜리 파일 세 개는 하나씩 보면 작아도, 모두 더하면 12MB예요.</p>
+
+<p>세 곳 모두 합계를 기준으로 설명해요.</p>
+
+<ul>
+  <li>📧 <b>지메일</b>: "첨부파일이 2개 이상인 경우 총 25MB를 초과하여 추가할 수 없습니다"</li>
+  <li>📮 <b>다음</b>: 파일 하나가 25MB를 넘거나, 일반 첨부를 더한 값이 25MB를 넘으면 대용량으로 바뀌어요</li>
+  <li>📨 <b>네이버</b>: 모바일 도움말에 "1회 최대 10MB까지", 넘으면 "그 이상의 파일은 대용량 첨부파일로 전환"</li>
+</ul>
+
+<p>네이버 PC 도움말은 '파일 1개가 10MB를 넘는지'로 설명해서 결이 조금 달라요. 합계를 10MB 아래로 두면 어느 설명으로 봐도 일반 첨부예요.</p>
+
+<p>예를 들어 영수증 모음 PDF 5MB, 증명서 PDF 3MB, 사진 3MB를 한 통에 붙인다고 해 볼게요.</p>
+
+<p>합계가 <b>11MB</b>라서 네이버에서는 넘쳐요. 다음·지메일이라면 25MB 안이라 그대로 붙어요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/mailcap-ts-sum-ko.jpg" alt="첨부 한도는 합계 기준 - 5MB, 3MB, 3MB를 더한 11MB는 네이버 10MB를 넘고 다음·지메일 25MB 안" width="760"></p>
+
+<h2>⏳ 대용량으로 넘어가면 '기한'이 붙어요</h2>
+
+<p>일반 첨부는 파일이 메일에 함께 실려 가요. 네이버와 다음 모두 일반 첨부는 받는 기간·횟수에 제한이 없다고 안내해요.</p>
+
+<p>대용량 첨부는 달라요. 파일은 메일 서비스 저장 공간에 따로 올라가고, 받는 사람은 링크로 내려받아요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">대용량 첨부</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">네이버</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">다음</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">보관</td><td style="padding:10px;border:1px solid #e5e7eb;">첨부한 때부터 30일</td><td style="padding:10px;border:1px solid #e5e7eb;">올린 때부터 30일</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">다운로드</td><td style="padding:10px;border:1px solid #e5e7eb;">100회, 보낸 사람 것도 셈</td><td style="padding:10px;border:1px solid #e5e7eb;">100회, 여러 명이면 합산</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">그 뒤</td><td style="padding:10px;border:1px solid #e5e7eb;">더 받을 수 없음</td><td style="padding:10px;border:1px solid #e5e7eb;">서버에서 지워져 복구 안 됨</td></tr>
+</table>
+
+<p>연말에 보내는 서류라면 날짜를 꼭 따져 봐요. 12월 30일에 보낸 대용량 첨부는 30일 뒤인 <b>1월 29일</b> 무렵이면 받을 수 없어요.</p>
+
+<p>담당자가 2월에 서류를 다시 열어 보면 이미 늦은 거예요. 제출 서류는 일반 첨부로 보내야 마음이 놓이는 이유예요.</p>
+
+<p>지메일은 기한 대신 '권한'이 걸려요. 25MB를 넘으면 파일이 구글 드라이브 링크로 바뀌어요.</p>
+
+<p>이때 받는 사람이 그 파일을 열 수 있는지 Gmail이 먼저 확인해요. 못 열면 공유 설정을 바꾸라는 안내가 떠요.</p>
+
+<p>파일이 비공개면 구글 계정이 없는 사람은 볼 수 없다고 적혀 있어요. 회사 메일로 받는 담당자에겐 이게 걸림돌이 될 수 있어요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/mailcap-ts-expire-ko.jpg" alt="대용량 첨부 기한 - 12월 30일에 보내면 30일 뒤 1월 29일 무렵 받을 수 없음, 일반 첨부는 기한 없음" width="760"></p>
+
+<h2>📥 받는 쪽 메일함에도 한도가 있어요</h2>
+
+<p>보낼 때 잘 붙었어도 받는 쪽 한도에 걸리면 돌아올 수 있어요. 네이버 메일은 한 통에 <b>40MB</b>까지 받아요.</p>
+
+<p>그런데 첨부는 보내는 길에 base64 같은 형식으로 바뀌면서 부풀어요. 네이버는 적게는 25% 이상 커진다고 설명해요.</p>
+
+<p>네이버가 직접 시험해 본 결과로는 약 30MB 첨부까지 정상으로 받았대요. SlimIO가 10월에 재 본 값도 비슷했어요.</p>
+
+<p>6.04MB PDF 한 개를 단 메일이 통째로는 8.16MB였어요. 약 1.35배예요.</p>
+
+<p>이 비율이면 지메일 25MB를 꽉 채운 메일은 34MB쯤이 돼요. 받는 쪽이 네이버라면 40MB 안이지만, 상대 회사 서버의 한도는 알 수 없어요.</p>
+
+<p>받는 사람 메일을 모른다면 10MB 아래가 무난해요. 세 메일 모두에서 일반 첨부로 갈 수 있는 크기이기도 해요.</p>
+
+<p>카카오메일·아웃룩·회사 메일·카카오톡 한도도 궁금하다면 가이드를 보세요. <a href="https://pdfslimio.com/ko/guides/mail-attachment-size-limit.html">메일·카톡 첨부 용량 총정리</a>에 출처와 함께 모아 뒀어요.</p>
+
+<h2>🎯 한도에 맞추는 다섯 단계</h2>
+
+<ol>
+  <li><b>모두 더하기</b>: 붙일 파일 크기를 전부 더해요. 다음이라면 본문도 함께 생각해요</li>
+  <li><b>무거운 파일 찾기</b>: 대개 휴대폰으로 찍은 서류 사진 PDF예요</li>
+  <li><b>목표 정하기</b>: 아래 표에서 골라요</li>
+  <li><b>그 파일만 줄이기</b>: 가벼운 파일은 손대지 않아요</li>
+  <li><b>그래도 넘치면 나누기</b>: 쪽을 덜거나 두 통으로 나눠 보내요</li>
+</ol>
+
+<p>2단계의 차이는 SlimIO 시험 파일만 봐도 커요. 서류 사진 10장을 그대로 묶은 PDF는 35.96MB였어요.</p>
+
+<p>브라우저에서 저장한 글자 위주 4쪽 보고서는 101KB였고요. 줄일 파일은 거의 늘 사진 쪽이에요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">보낼 곳</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">목표 (첨부 합계)</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">받는 곳이 한도를 정해 둠</td><td style="padding:10px;border:1px solid #e5e7eb;">그 숫자보다 조금 아래</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">네이버 메일로 보냄</td><td style="padding:10px;border:1px solid #e5e7eb;">10MB 아래</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">다음·지메일로 보냄</td><td style="padding:10px;border:1px solid #e5e7eb;">25MB 아래</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">받는 사람 메일을 모름</td><td style="padding:10px;border:1px solid #e5e7eb;">10MB 아래</td></tr>
+</table>
+
+<p>무거운 PDF는 <a href="https://pdfslimio.com/ko/compress-pdf-for-email.html">메일 첨부용 PDF 줄이기</a>에 넣으면 돼요. 목표 용량 칸이 처음부터 '10MB 이하'로 맞춰져 있어요.</p>
+
+<p>칸에는 50KB부터 25MB까지 있어요. 다음·지메일로만 보낸다면 '25MB 이하'를 골라도 돼요.</p>
+
+<p>SlimIO가 10월에 그 35.96MB 파일을 줄였을 땐 10MB 목표에서 <b>6.04MB</b>가 나왔어요. 사진은 300dpi로 남았고, 5MB 목표에선 4.12MB였어요.</p>
+
+<p>목표는 1MB를 1,000,000바이트로 쳐서 맞춰요. 그래서 1,024로 세는 화면에서 봐도 한도를 넘지 않아요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/mailcap-ts-fit-ko.jpg" alt="메일 첨부 목표 용량 고르기 - 받는 곳 한도, 네이버 10MB, 다음·지메일 25MB, 모르면 10MB" width="760"></p>
+
+<p>결과 칸에 '✓ 10MB 이하'가 뜨면 내려받아 붙이면 끝이에요. 그래도 넘쳤다면 쪽을 빼거나 메일을 두 통으로 나눠요.</p>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">📧 메일 첨부 한도에 맞게 PDF 줄이기</p>
+<a href="https://pdfslimio.com/ko/compress-pdf-for-email.html" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">메일용 PDF 줄이러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>✅ 보내기 전 30초 점검</h2>
+
+<ul>
+  <li>📎 <b>어떻게 붙었는지</b>: 대용량 첨부나 드라이브 링크로 바뀌었다는 안내가 떴는지 봐요</li>
+  <li>📱 <b>휴대폰에서 보낼 때</b>: 다음 고객센터엔 모바일 첨부 안내가 두 가지로 엇갈려 있어요. '모두 대용량'과 '25MB까지 일반 첨부'예요. 붙인 뒤 한 번 더 봐요</li>
+  <li>💾 <b>지메일 저장 공간</b>: 드라이브·포토와 최대 15GB를 나눠 써요. 한도에 닿으면 첨부를 보내거나 받을 수 없게 된대요</li>
+  <li>📋 <b>받는 곳 기준이 먼저</b>: 회사나 기관이 파일 형식·용량을 정했다면 그걸 따라요</li>
+</ul>
+
+<p>다음에 또 서류를 보낼 땐 <a href="https://pdfslimio.com/ko/compress-pdf-for-email.html">메일용 PDF 줄이기</a>에서 목표만 바꿔 주면 돼요. 올해 마지막 서류도 한 번에 보내시길! 🎄</p>
+
+<p style="color:#888;font-size:13px;">출처: Gmail 고객센터 「Gmail 메일로 첨부파일 전송하기」·「Gmail에서 Google 드라이브 첨부파일 보내기」, Google One 고객센터 「Google 스토리지 작동 방식」, 네이버 메일 고객센터 「파일을 첨부하는 방법」·「한 번에 여러 개의 파일을 첨부하는 방법」·「첨부 가능한 파일 용량 안내」·「1통 당 수신 가능한 용량 안내」, Daum 고객센터 「메일 사이즈 제한에 대해 알려주세요.」·「일반첨부와 대용량 첨부의 기준을 알려주세요.」·「다운로드 제한에 대해서 알려주세요.」·「대용량 첨부파일의 다운로드가 되지 않아요」·「일반첨부 기능은 안되나요?」. 모두 2026년 12월 9일에 확인했어요. 회사·학교 계정이라면 관리자가 정한 한도가 우선이에요. PDF 수치는 SlimIO 가이드의 10월 측정값이고, 시험 서류는 지어낸 예시예요. SlimIO는 제가 혼자 운영하는 무료 도구라서, 메일에 잘 안 붙는 PDF가 있으면 댓글로 알려 주시면 바로 살펴볼게요! 🛠</p>

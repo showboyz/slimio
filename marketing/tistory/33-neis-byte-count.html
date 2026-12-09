@@ -1,0 +1,215 @@
+<!--
+티스토리 글 #33 — 생기부 바이트 계산 (2026 기재요령 세는 법·'한글 기준' 표·중·고 영역별 한도·초등 제한 없음·학년 단위 1·2학기 합산 실험·공백 포함 글자 수 배수 실험·넘쳤을 때 기재요령이 막은 방법·계산기 확인 순서·엑셀 LEN/LENB)
+제목: 🧮 생기부 바이트 계산, 1·2학기 합치면 넘치는 이유와 공백 포함 글자 수로 어림하는 법 (2026 기재요령 영역별 글자수)
+태그: 생기부 바이트 계산기, 나이스 바이트 계산기, 생기부 글자수, 생기부 교과세특 글자수, 나이스 글자수 계산기, 2026 학교생활기록부 기재요령, 학교생활기록부 기재요령, 생기부 기재요령, 한글 바이트 계산, 바이트 계산기
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-09 확인. 원문은 curl로 받아 읽음 — PDF·텍스트: scratchpad r1209/ts/33/dl/(el·mid·high.pdf, .txt, 표 쪽 PNG), src/)
+  ① 교육부 누리집 「2026학년도 학교생활기록부 기재요령 안내」 https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=316&boardSeq=105372&lev=0&m=0302&opType=N&s=moe (등록일 2026-02-19, 교육과정운영지원과) 붙임 PDF 3개(초·중·고). 고등학교 208쪽(PDF 214쪽) '08 학교생활기록부 영역별 입력 가능 최대 글자수'(교육정보시스템, 2026.): 머리 칸 "최대 글자수 (한글 기준)", 행특 300자·과목별 세특 과목별 500자(비고 "공통과목 1·2 합산 500자**", "전공실무과목 학기별 500자")·개인별 세특 500자·자율·자치활동 특기사항 "(3학년은 자율활동)" 500자·동아리 500자·진로 500자·봉사활동실적 활동내용 실적별 50자·일상생활 활동상황 특기사항 1,000자·독서활동 공통 500자/과목별 250자, 별표(*)는 5.창체·7.교과학습발달상황·8.독서·9.행특 옆, "* 최대 글자수 기준은 학년 단위임(과목별 세부능력 및 특기사항은 제외).", "** 2022 개정 교육과정을 적용받는 2026학년도 1~2학년의 경우 공통과목(공통국어, 공통수학, 공통영어, 통합사회, 통합과학, 한국사, 과학탐구실험)은 1･2를 합산하여 500자 이내에서 기재 가능", "※교육정보시스템에서 입력 글자의 단위는 Byte이며, 한글 1자는 3Byte, 영문･숫자 1자는 1Byte, 엔터(Enter)는 1Byte임."
+     중학교 162쪽(PDF 168쪽): 같은 ※ 문장, 별표는 4.창체·8.독서·9.행특 옆("* 최대 글자수 기준은 학년 단위임."), 6.자유학기활동상황 진로탐색·주제선택·예술·체육·동아리활동 특기사항 각 1,000자, 5.일상생활 1,000자
+     초등학교 150쪽(PDF 156쪽): "* 창의적 체험활동상황, 일상생활 활동상황, 교과학습발달상황, 행동특성 및 종합의견의 각 영역별 특기사항 등은 시스템상 입력 가능한 범위에서 별도의 글자수 제한은 없음.", 숫자가 있는 칸은 인적·학적사항(성명 20자·주소 300자·특기사항 500자)·출결상황 특기사항 500자·봉사활동실적 실적별 50자
+     고등학교 28쪽(작성 원칙): "▪학교생활기록부 영역별 내용은 해당 영역에만 입력한다. ※ 입력 글자 수 초과를 이유로 특정 영역의 내용을 타 영역에 입력하지 않음." "③ 문자는 한글로(부득이한 경우 영문으로), 숫자는 아라비아 숫자로 입력한다." "외국인 성명, 도로명 주소에 포함된 영문, 일반화된 명사(CEO, PD, UCC, IT, POP, CF, TV, PAPS, SNS, PPT, AI 등), 고유 명사(도서명과 저자명 등), 단위 등"
+  ② 교육부 학교생활기록부 종합지원포털 도움자료 https://star.moe.go.kr/web/contents/m20900.do — 최신이 '2026 학교생활기록부 훈령 및 기재요령 주요 개정사항 안내'(2026-02-19), 2027학년도 자료 없음(12/9) → 글에 "12월 9일 기준 아직"
+  ③ 한컴 한/글 도움말 「문서 정보: 문서 통계」 https://help.hancom.com/hoffice/multi/ko_kr/hwp/file/document_properties/document_statistics.htm — "파일-문서 정보-문서 통계", 글자(공백 포함) "빈칸이나 탭은 한 글자로 계산합니다. 한글은 한 음절을 한 글자로 계산하고, 영문이나 숫자는 한 자를 한 글자로 계산합니다." (엔터를 글자로 세는지는 도움말에 없음 → 글에 그렇게 씀)
+  ④ Microsoft 지원 「LEN, LENB 함수」 https://support.microsoft.com/ko-kr/office/len-lenb-%ED%95%A8%EC%88%98-29236f94-cedc-429d-affd-b5e33d2c67cb (영어판 en-us/office/len-lenb-functions-…) — "LEN 함수는 텍스트 문자열의 문자 수를 반환합니다", "공백도 문자로 계산됩니다", 중요 상자 "LENB 함수는 더 이상 사용되지 않습니다." (예전 도움말의 'DBCS면 2바이트' 설명은 지금 문서에 없음 → LENB가 한글을 몇으로 세는지는 글에 안 씀)
+  ⑤ 도구 화면 문구: 실제 https://pdfslimio.com/ko/neis-byte-counter.html?notrack (12/9 curl·headless, 배포된 neis-byte.js?v=8b29f5a3가 저장소 public/js/neis-byte.js와 같고 페이지 본문도 같음) — '학교급', '영역', 영역 이름 '동아리활동 특기사항 — 500자 (1,500Byte)', '직접 입력 (바이트)', '…Byte 넘었어요 (한글로 약 …자 줄이기)', '한도를 넘는 부분', '글 복사', 결과 줄 '한글 …자 · 영문·숫자·문장부호 …자 · 띄어쓰기 …개 · 엔터 …개 · 그 밖의 기호 …자', 기호는 UTF-8(· 2, “ ” 3), FAQ "서버로 보내거나 저장하지 않아요"
+  확인 못 한 것(글에 그렇게 씀): 띄어쓰기·기호를 나이스가 몇 바이트로 세는지(기재요령에 없음), 한글 프로그램이 엔터를 글자 수에 넣는지, 엑셀 LENB가 지금 한글을 몇 바이트로 세는지(도움말에서 설명이 빠짐), 나이스에서 1학기·2학기 기록을 한 칸에 이어 쓰는 실제 화면(기재요령의 '학년 단위' 문장으로만 설명)
+수요: 다음(Daum) 자동완성 2026-12-09(sug.py, 결과 33/demand.txt) — '생기부 바이트'·'생기부 바이트 계산' → 생기부 바이트 계산기 / '나이스 바이트'·'나이스 바이트 계산' → 나이스 바이트 계산기 / '나이스 글자수' → 나이스 글자수 계산기 / '생기부 글자수' → 생기부 글자수·생기부 교과세특 글자수 / '세특 글자수' → 생기부 교과세특 글자수 / '학교생활기록부 기재요령' → 학교생활기록부 기재요령·2025학년도 …·2026 학교생활기록부 기재요령 / '생기부 기재요령' / '바이트 계산' → 바이트 계산기·나이스 바이트 계산기·생기부 바이트 계산기·한글 바이트 계산·엑셀 글자수 바이트 계산. '행특 글자수'·'세특 바이트'·'생기부 엔터'·'2026 기재요령'·'창체 글자수'는 자동완성 없음. 다음 검색 결과 페이지는 curl에 290바이트만 와서(차단 화면) 그만둠
+겹침 점검: 네이버 #98(한글 공백 포함·제외와 바이트 — 공백 제외 300자 행특 987·공백 포함 500자 세특 1,186·어림식 3×공백 제외+띄어쓰기+엔터·기호 UTF-8 표·계산기 3단계)과 도구 페이지 ko/neis-byte-counter.html을 읽고 제목·순서·예시·문장·그림 새로 씀. 이 글만의 것: '한글 기준' 머리 칸, 별표가 붙은 영역(학년 단위)과 1·2학기 합산 실험, '직접 입력 (바이트)'로 남은 양 재기, 공백 포함 하나로 어림하는 배수(예문 6개 2.36~2.64)와 한도별 역산표, 초등 제한 없음, 기재요령이 막은 방법(타 영역 입력 금지·영문은 부득이한 경우만), 엑셀 LEN/LENB. 예문은 #98과 다른 새 가상 예문(행특·수학 세특·방송반 동아리 1·2학기·진로·자율). 링크: 도구 글자 링크 2개(+버튼), 가이드 없음, 블로그 옛 글 링크 없음
+실험: (2026-12-09 17:50~17:53 KST, 실제 https://pdfslimio.com/ko/neis-byte-counter.html?notrack, playwright-core headless Chrome 390×844 모바일, 페이지 오류 0, 스크립트 33/exp/run.cjs·run2.cjs, 결과 results.json·results_custom.json, 예문 33/exp/*.txt — 모두 직접 지어낸 가상 기록) 학교급 고등학교
+  A 행특(문단 3개, 영역 '행동특성 및 종합의견 — 300자 (900Byte)'): 914Byte, '14Byte 넘었어요 (한글로 약 5자 줄이기)', 계산기 공백 포함 374(엔터 2 포함)·공백 제외 278, 한글 270·영문숫자문장부호 8·띄어쓰기 94·엔터 2 / 한컴식 공백 포함(엔터 뺌) 372 → 배수 2.457
+  B 수학 세특(GeoGebra·120명 등, 과목별 세특 1,500): 815, '685Byte 남았어요', 한글 234·ASCII 28·띄어쓰기 83·엔터 2 / 345 → 2.362
+  C1 방송반 동아리 1학기(동아리 1,500): 605, 공백 포함 251 → 2.410 / C2 2학기: 939, 389 → 2.414
+  C1+엔터+C2: 1,545, '45Byte 넘었어요 (한글로 약 15자 줄이기)', 계산기 공백 포함 641·공백 제외 471, 한글 452·ASCII 19·띄어쓰기 169·엔터 1, '한도를 넘는 부분'의 mark = '사람을 먼저 생각하는 모습을 보임.' / 640 → 2.414
+  '직접 입력 (바이트)' 895 + C2만: 939 / 895, '44Byte 넘었어요 (한글로 약 15자 줄이기)'
+  D 진로(줄마다 엔터 3, 진로 1,500): 511, 공백 포함 208 → 2.457 / E 자율(띄어쓰기 붙여 씀, 띄어쓰기 16%): 515, 195 → 2.641
+  역산(한도 ÷ 배수): 900 → 340~380자(×2.5면 360), 1,500 → 567~634자(600), 3,000 → 1,135~1,269자(1,200)
+  Python UTF-8 계산값과 계산기 값이 모두 같음
+이미지: (그린 HTML: scratchpad r1209/ts/33/cards/) neisbyte-ts-hero.jpg(새 1200×630 94.6KB — 짙은 초록 칠판 바탕 격자, 노란 알약 '2026 기재요령 · 학년말 생기부', '생기부 / 바이트 계산', '1학기 글까지 합치면 얼마나 남을까?', 아래 칩 '한글 3 · 영문·숫자 1 · 엔터 1', 오른쪽 흰 카드 막대 '1학기 605 + 2학기 939 = 1,545 45 넘침'), neisbyte-ts-limits-ko.jpg(새 1200×667 106.5KB — '표의 글자수 × 3 = 바이트 한도' 900/1,500/3,000, '초등 창체·교과·행특은 글자수 제한 없음'), neisbyte-ts-year-ko.jpg(새 1200×632 72.1KB — ''학년 단위' = 1·2학기 합쳐서 1,500Byte' 막대 605+939, 합계 1,545·45Byte 넘침), neisbyte-ts-ratio-ko.jpg(새 1200×783 91.3KB — '바이트 ≈ 공백 포함 글자 수 × 2.5' 예문 6개 배수 막대·2.5배 점선, '띄어쓰기를 붙여 쓰면 2.64배'), neisbyte-ts-tool-ko.jpg(새 1200×1006 180.2KB — 실제 계산기 화면 캡처(가상 예문 C1+C2) + 설명 4칸). 큰 글자 44px 이상(설명 줄만 21~30px), 얼굴 없음, 공식 화면 캡처 없음
+겹침 수치: overlap_wt.py(2026-12-09, 네이버·티스토리 원고 전체·사이트 가이드·이번 워크트리 원고) 12단어 최대 0.6% 네이버 #98(기재요령 인용문 한 문장뿐) — 그 밖 0% / 8단어 최대 1.4% #98(인용문 + 표 머리 '영역 표의 글자수 바이트 행동특성 및 종합의견 300자') — 그 밖 0%. 도구 페이지 public/ko/neis-byte-counter.html과 따로 비교: 12단어 0.7%·8단어 1.4%(인용문·표 칸 이름). 맺음 문장은 #29와 겹치지 않게 바꿈
+예약: 제안 2026-12-18(금) 08:00 — 미예약
+대표이미지: neisbyte-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/neisbyte-ts-hero.jpg" alt="생기부 바이트 계산 - 2026 기재요령 한글 3Byte 영문·숫자 1Byte 엔터 1Byte, 1학기와 2학기를 합쳐 한도 확인" width="760"></p>
+
+<p>학년말이면 생기부 입력 창 앞에서 숫자와 씨름하게 되죠. 📝</p>
+
+<p>한글 창에서는 분명 넉넉했는데 나이스에 붙이면 빨간 글씨가 떠요. 1학기에 써 둔 기록까지 합치면 더 헷갈리고요.</p>
+
+<p>그래서 교육부 「2026학년도 학교생활기록부 기재요령」 초·중·고 PDF를 12월 9일에 직접 내려받아 읽었어요. 지어낸 예문 6개도 바이트 계산기에 넣어 봤어요.</p>
+
+<div style="background:#fff7ed;border-left:4px solid #c2410c;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 나이스는 <b>한글 3Byte</b>, 영문·숫자 1Byte, 엔터 1Byte로 세요. 표의 '500자'는 1,500Byte예요<br>
+2️⃣ 창체·행특 한도는 <b>학년 단위</b>예요. 1학기에 써 둔 글과 2학기 글을 합쳐서 봐야 해요<br>
+3️⃣ 보통 띄어 쓴 글은 바이트가 공백 포함 글자 수의 <b>2.4배 안팎</b>이었어요. 넉넉히 2.5배로 어림해요
+</div>
+
+<h2>📏 기재요령이 정한 세는 법</h2>
+
+<p>초·중·고 기재요령 모두 '영역별 입력 가능 최대 글자수' 표 바로 밑에 같은 문장이 있어요.</p>
+
+<p>"교육정보시스템에서 입력 글자의 단위는 Byte이며, 한글 1자는 3Byte, 영문･숫자 1자는 1Byte, 엔터(Enter)는 1Byte임."</p>
+
+<p>표의 머리 칸에는 '최대 글자수(한글 기준)'라고 적혀 있어요. 그러니 표에 적힌 숫자에 <b>3을 곱한 값</b>이 실제 한도예요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">글자</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">바이트</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">기재요령에</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">한글 1자</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>3</b></td><td style="padding:10px;border:1px solid #e5e7eb;">적혀 있음</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">영문·숫자 1자</td><td style="padding:10px;border:1px solid #e5e7eb;">1</td><td style="padding:10px;border:1px solid #e5e7eb;">적혀 있음</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">엔터 1번</td><td style="padding:10px;border:1px solid #e5e7eb;">1</td><td style="padding:10px;border:1px solid #e5e7eb;">적혀 있음</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">띄어쓰기 1칸</td><td style="padding:10px;border:1px solid #e5e7eb;">1로 셈</td><td style="padding:10px;border:1px solid #e5e7eb;">따로 없음</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">기호 · “ ” …</td><td style="padding:10px;border:1px solid #e5e7eb;">2~3으로 셈</td><td style="padding:10px;border:1px solid #e5e7eb;">따로 없음</td></tr>
+</table>
+
+<p>아래 두 줄은 이 글의 실험과 SlimIO 계산기가 세는 방식이에요. 띄어쓰기는 영문과 같은 1Byte 글자라서 1로 쳤어요.</p>
+
+<p>기호는 컴퓨터가 글자를 저장하는 방식(UTF-8)대로 셌어요. 나이스 화면도 똑같이 세는지는 공식 안내에서 확인하지 못했어요.</p>
+
+<h2>📋 영역별 최대 글자수, 바이트로 바꾸면</h2>
+
+<p>중·고등학교 표에서 자주 쓰는 칸만 골랐어요. 두 학교급 숫자가 같은 칸이 대부분이에요(고 208쪽, 중 162쪽).</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">영역</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">표의 글자수</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">바이트</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">행동특성 및 종합의견</td><td style="padding:10px;border:1px solid #e5e7eb;">300자</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>900</b></td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">과목별 세부능력 및 특기사항</td><td style="padding:10px;border:1px solid #e5e7eb;">과목별 500자</td><td style="padding:10px;border:1px solid #e5e7eb;">1,500</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">개인별 세부능력 및 특기사항</td><td style="padding:10px;border:1px solid #e5e7eb;">500자</td><td style="padding:10px;border:1px solid #e5e7eb;">1,500</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">자율·자치 / 동아리 / 진로활동</td><td style="padding:10px;border:1px solid #e5e7eb;">각 500자</td><td style="padding:10px;border:1px solid #e5e7eb;">각 1,500</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">봉사활동실적 활동내용</td><td style="padding:10px;border:1px solid #e5e7eb;">실적별 50자</td><td style="padding:10px;border:1px solid #e5e7eb;">150</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">독서활동 공통 / 과목별</td><td style="padding:10px;border:1px solid #e5e7eb;">500자 / 250자</td><td style="padding:10px;border:1px solid #e5e7eb;">1,500 / 750</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">일상생활 활동상황 특기사항</td><td style="padding:10px;border:1px solid #e5e7eb;">1,000자</td><td style="padding:10px;border:1px solid #e5e7eb;">3,000</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">(중학교) 자유학기 4개 활동</td><td style="padding:10px;border:1px solid #e5e7eb;">각 1,000자</td><td style="padding:10px;border:1px solid #e5e7eb;">각 3,000</td></tr>
+</table>
+
+<p>중학교 자유학기 4개 칸은 진로탐색활동, 주제선택활동, 예술·체육활동, 동아리활동 특기사항이에요. 고등학교 비고 칸에는 두 가지가 더 적혀 있어요.</p>
+
+<ul>
+  <li>📚 2022 개정 교육과정을 적용받는 2026학년도 1~2학년 공통과목은 <b>1·2를 합산해 500자</b> 안에서 써요. 공통국어·공통수학·공통영어·통합사회·통합과학·한국사·과학탐구실험이에요</li>
+  <li>🛠 전공실무과목은 학기별 500자예요</li>
+</ul>
+
+<p>자율·자치활동 칸은 3학년이면 '자율활동'이 돼요. 한도는 똑같이 500자예요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/neisbyte-ts-limits-ko.jpg" alt="2026 기재요령 영역별 바이트 한도 - 행동특성 및 종합의견 900Byte, 세특과 창체 각 1,500Byte, 일상생활과 자유학기 3,000Byte" width="760"></p>
+
+<p>🏫 초등학교는 사정이 달라요. 창의적 체험활동, 교과학습발달상황, 행동특성 및 종합의견 같은 칸은 <b>따로 정한 글자수 제한이 없어요</b>.</p>
+
+<p>기재요령은 시스템상 입력 가능한 범위에서 쓰면 된다고 적었어요. 초등 표에 숫자가 있는 건 인적·학적사항 칸, 출결상황 특기사항(500자), 봉사활동실적(실적별 50자) 정도예요.</p>
+
+<h2>🗓 '학년 단위'면 1학기 글까지 합쳐서</h2>
+
+<p>고등학교 표에는 작은 별표(*)가 붙은 칸이 있어요. 창의적 체험활동, 교과학습발달상황, 독서활동, 행동특성 및 종합의견이에요.</p>
+
+<p>별표 설명은 "최대 글자수 기준은 학년 단위임(과목별 세부능력 및 특기사항은 제외)"이에요. 중학교 표는 창체·독서·행특에 별표가 있어요.</p>
+
+<p>1학기에 동아리 특기사항을 써 뒀다면 어떻게 될까요? 2학기에 더 쓸 수 있는 양은 <b>1,500Byte에서 1학기 분량을 뺀 만큼</b>이에요.</p>
+
+<p>🔬 가상의 방송반 기록으로 직접 해 봤어요. 실제 학생 기록이 아니라 제가 지어낸 예문이에요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">기록</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">공백 포함</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">바이트</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">1학기에 써 둔 글</td><td style="padding:10px;border:1px solid #e5e7eb;">251자</td><td style="padding:10px;border:1px solid #e5e7eb;">605</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">2학기에 새로 쓴 글</td><td style="padding:10px;border:1px solid #e5e7eb;">389자</td><td style="padding:10px;border:1px solid #e5e7eb;">939</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">엔터 하나로 이어 붙임</td><td style="padding:10px;border:1px solid #e5e7eb;">640자</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>1,545</b></td></tr>
+</table>
+
+<p>2학기 글만 보면 939Byte라 여유 있어 보여요. 그런데 1학기 글과 합치니 한도 1,500Byte를 <b>45Byte</b> 넘었어요.</p>
+
+<p>합친 글을 <a href="https://pdfslimio.com/ko/neis-byte-counter.html">SlimIO 나이스 바이트 계산기</a>에 넣었더니 '45Byte 넘었어요 (한글로 약 15자 줄이기)'가 떴어요. 손으로 센 값과 같았어요.</p>
+
+<p>'한도를 넘는 부분' 상자에는 마지막 문장 끝 '사람을 먼저 생각하는 모습을 보임.'이 빨갛게 칠해졌어요. 그만큼이 나이스에 들어가지 않는다는 뜻이에요.</p>
+
+<p>💡 1학기 글이 이미 나이스에 들어가 있다면 다르게 해도 돼요. 영역을 '직접 입력 (바이트)'로 바꾸고 남은 양을 넣는 거예요.</p>
+
+<p>이 예에서는 1,500 − 605 = 895를 넣고 2학기 글만 붙였어요. '44Byte 넘었어요'가 나왔어요. 두 글 사이 엔터 1Byte까지 치면 앞의 45Byte와 같아요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/neisbyte-ts-year-ko.jpg" alt="동아리 특기사항 1학기 605Byte와 2학기 939Byte를 합치면 1,545Byte로 한도 1,500Byte를 45Byte 넘는 실험" width="760"></p>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">🧮 나이스 바이트 계산기, 엔터 1바이트</p>
+<a href="https://pdfslimio.com/ko/neis-byte-counter.html" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">생기부 바이트 세러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>🧮 한글 문서 글자 수로 미리 어림하기</h2>
+
+<p>쓰는 동안 계산기를 계속 열어 두기는 번거롭죠. 한글 프로그램에 뜨는 글자 수 하나로 가늠할 수 있는지 예문 6개로 비교했어요.</p>
+
+<p>한글에서는 '파일 → 문서 정보'의 문서 통계 탭에 글자 수가 나와요. 한컴 도움말 설명대로 '공백 포함' 숫자는 빈칸도 한 글자로 쳐요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">가상 예문</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">공백 포함 → 바이트</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">배수</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">행특 (문단 3개)</td><td style="padding:10px;border:1px solid #e5e7eb;">372자 → 914</td><td style="padding:10px;border:1px solid #e5e7eb;">2.46</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">수학 세특 (영문·숫자 섞임)</td><td style="padding:10px;border:1px solid #e5e7eb;">345자 → 815</td><td style="padding:10px;border:1px solid #e5e7eb;">2.36</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">동아리 1학기</td><td style="padding:10px;border:1px solid #e5e7eb;">251자 → 605</td><td style="padding:10px;border:1px solid #e5e7eb;">2.41</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">동아리 2학기</td><td style="padding:10px;border:1px solid #e5e7eb;">389자 → 939</td><td style="padding:10px;border:1px solid #e5e7eb;">2.41</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">진로 (줄마다 엔터)</td><td style="padding:10px;border:1px solid #e5e7eb;">208자 → 511</td><td style="padding:10px;border:1px solid #e5e7eb;">2.46</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">자율 (띄어쓰기를 붙여 씀)</td><td style="padding:10px;border:1px solid #e5e7eb;">195자 → 515</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>2.64</b></td></tr>
+</table>
+
+<p>공백 포함 글자 수는 빈칸은 넣고 엔터는 빼고 직접 셌어요. 엔터를 글자로 치는지는 도움말에 없어서요. 바이트는 계산기 결과예요.</p>
+
+<p>보통 띄어 쓴 다섯 글은 <b>2.36~2.46배</b>였어요. '공백 포함 × 2.5'로 어림하면 실제보다 조금 크게 나와서 안전한 쪽이에요.</p>
+
+<p>⚠️ 예외는 띄어쓰기를 붙여 쓴 글이에요. '학급자치회의', '포스터제작팀장'처럼 붙이면 1Byte짜리 빈칸이 줄어서 배수가 올라가요. 이 예문은 2.64배였어요.</p>
+
+<p>반대로 영문·숫자가 많으면 배수가 내려가요. 수학 세특 예문은 GeoGebra, 120명 같은 1Byte 글자가 28자 섞여서 가장 낮았어요.</p>
+
+<p>이 배수로 한도를 거꾸로 바꾸면 이래요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">바이트 한도</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">× 2.5 어림</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">예문 6개 범위</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">900 (행특)</td><td style="padding:10px;border:1px solid #e5e7eb;">공백 포함 <b>360자</b></td><td style="padding:10px;border:1px solid #e5e7eb;">340~380자</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">1,500 (세특·창체)</td><td style="padding:10px;border:1px solid #e5e7eb;">공백 포함 <b>600자</b></td><td style="padding:10px;border:1px solid #e5e7eb;">567~634자</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">3,000 (일상생활·자유학기)</td><td style="padding:10px;border:1px solid #e5e7eb;">공백 포함 <b>1,200자</b></td><td style="padding:10px;border:1px solid #e5e7eb;">1,135~1,269자</td></tr>
+</table>
+
+<p>범위가 30~70자쯤 벌어지죠. 그래서 어림값에 가까워지면 그때부터는 계산기로 정확히 세는 게 좋아요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/neisbyte-ts-ratio-ko.jpg" alt="공백 포함 글자 수 곱하기 2.5로 바이트 어림 - 가상 예문 6개의 배수 2.36에서 2.64, 띄어쓰기를 붙여 쓴 글이 가장 높음" width="760"></p>
+
+<h2>✂️ 넘쳤을 때, 기재요령이 막아 둔 방법</h2>
+
+<p>바이트를 줄이려다 보면 떠오르는 꼼수가 있어요. 그런데 그중 두 가지는 기재요령이 미리 막아 뒀어요.</p>
+
+<ul>
+  <li>🚫 <b>다른 칸으로 옮겨 적기</b>: "입력 글자 수 초과를 이유로 특정 영역의 내용을 타 영역에 입력하지 않음"이라고 적혀 있어요</li>
+  <li>🚫 <b>영어로 바꿔 쓰기</b>: 영문이 1Byte라 솔깃하지만, 문자는 한글로 쓰고 영문은 부득이한 경우만 써요. 예로 든 것은 외국인 성명, CEO·SNS·AI 같은 일반화된 명사, 도서명 같은 고유 명사, 단위 등이에요</li>
+</ul>
+
+<p>숫자는 아라비아 숫자로 입력하라는 줄도 같은 곳에 있어요. 아라비아 숫자는 1Byte예요.</p>
+
+<p>그 밖에는 내용을 덜어내는 수밖에 없어요. 문단 사이에 빈 줄을 하나 더 넣었다면 그것도 엔터라서 1Byte씩 들어가요.</p>
+
+<h2>✅ 나이스에 붙이기 전 마지막 확인</h2>
+
+<p>마지막 확인은 바이트를 정확히 세는 도구로 해요. 제가 만들어 무료로 열어 둔 <a href="https://pdfslimio.com/ko/neis-byte-counter.html">나이스 바이트 계산기</a>는 글을 서버로 보내거나 저장하지 않아요.</p>
+
+<ol>
+  <li>'학교급'에서 고등학교·중학교·초등학교 고르기</li>
+  <li>'영역'에서 칸 고르기 (예: 동아리활동 특기사항 — 500자 (1,500Byte))</li>
+  <li>한글이나 워드에서 쓴 글을 복사해 붙여 넣기</li>
+  <li>넘쳤으면 '한도를 넘는 부분'에 칠해진 곳부터 줄이기</li>
+  <li>다 고친 글은 '글 복사' 단추로 복사해서 나이스에 붙이기</li>
+</ol>
+
+<p>결과 밑에는 한글, 영문·숫자·문장부호, 띄어쓰기, 엔터가 각각 몇 개인지도 나와요. 왜 넘쳤는지 볼 때 꽤 쓸모 있어요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/neisbyte-ts-tool-ko.jpg" alt="나이스 바이트 계산기 실제 화면 - 동아리활동 특기사항 1,545 / 1,500 Byte, 45Byte 넘었어요, 한도를 넘는 부분 빨간 표시" width="760"></p>
+
+<p>🔁 계산기마다 결과가 다르다면 엔터를 몇 바이트로 치는지부터 보세요. 2026 기재요령 기준은 <b>엔터 1Byte</b>예요.</p>
+
+<h2>🙋 자주 묻는 질문</h2>
+
+<p><b>Q. 엑셀 칸에 모아 둔 글은 엑셀로 셀 수 없나요?</b><br>👉 엑셀 LEN 함수는 빈칸까지 1자로 치는 글자 수라서 바이트가 아니에요. LENB 함수는 Microsoft 도움말에 '더 이상 사용되지 않습니다'로 적혀 있어요. 나이스 규칙대로 세 준다는 안내도 없으니, 칸의 글을 복사해 계산기에 붙여 보세요.</p>
+
+<p><b>Q. 3학년 자율활동도 500자예요?</b><br>👉 네. 중·고 표 모두 '자율·자치활동 특기사항(3학년은 자율활동)' 한 줄에 500자로 적혀 있어요.</p>
+
+<p><b>Q. 2027학년도 기재요령은 나왔나요?</b><br>👉 12월 9일 기준으로는 아직이에요. 2026학년도 기재요령은 교육부 누리집에 <b>2026년 2월 19일</b> 올라왔어요. 학년말 기록은 2026학년도 기재요령을 따르면 돼요.</p>
+
+<p><b>Q. 학교에서 정한 분량은 더 적어요.</b><br>👉 기재요령 표는 시스템에 들어가는 최대치예요. 학교가 따로 정한 기준이 있다면 그쪽이 먼저예요.</p>
+
+<p>정리하면 표의 글자수에 3을 곱한 게 한도예요. 학년 단위 칸은 1·2학기를 합쳐서 보고, 쓰는 동안은 공백 포함 × 2.5로 어림해요. 마지막 확인만 바이트로 정확히 하면 마감 날 잘릴 일이 없어요. 학년말 기록, 힘내세요! 🍀</p>
+
+<p style="color:#888;font-size:13px;">출처: 교육부 「2026학년도 학교생활기록부 기재요령」 초등학교 150쪽·중학교 162쪽·고등학교 208쪽 '학교생활기록부 영역별 입력 가능 최대 글자수'와 고등학교 기재요령 본문(작성 원칙), 교육부 누리집 '2026학년도 학교생활기록부 기재요령 안내'(2026.2.19), 한컴 한/글 도움말 「문서 정보: 문서 통계」, Microsoft 지원 「LEN, LENB 함수」. 모두 2026년 12월 9일에 읽었어요. 예문은 모두 실험하려고 지어낸 가상 기록이에요. 계산기는 제가 직접 만든 무료 SlimIO 도구예요. 세는 방식이 이상하면 댓글로 꼭 알려 주세요! 🛠</p>
