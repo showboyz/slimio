@@ -1,0 +1,197 @@
+<!--
+티스토리 글 #36 — 휴대폰으로 서류 스캔해서 PDF (아이폰 메모·파일 앱, 갤럭시 카메라 문서 스캔 11월 안내·인식 조건, 같은 10쪽을 그냥 사진/스캔 컬러/스캔 흑백으로 찍었을 때 용량, 1MB·500KB·300KB와 장수)
+제목: 📱 휴대폰 문서 스캔 방법, 아이폰·갤럭시 스캔기능으로 서류 PDF 만들기 (같은 10쪽 33MB vs 4MB 실험)
+태그: 휴대폰 문서 스캔, 휴대폰 스캔기능, 핸드폰 스캔하는 법, 아이폰 문서 스캔, 아이폰 메모 스캔, 갤럭시 문서 스캔, 갤럭시 카메라 문서 스캔, 서류 스캔하는 방법, 서류 스캔해서 보내는 방법, 스캔 pdf파일 변환
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-09 확인, 원문 텍스트 scratchpad r1209/ts/36/src/)
+  ① Apple 지원 「iPhone 또는 iPad에서 문서를 스캔하는 방법」 https://support.apple.com/ko-kr/108963 (게시일 2026년 02월 18일) — 메모: "첨부 버튼을 탭한 다음 '문서 스캔'을 탭합니다", "iOS 26에서는 플래시나 이미지 필터와 같은 옵션을 선택할 수도 있습니다", "셔터 버튼을 탭하거나 음량 버튼 중 하나를 누릅니다 … '스캔 항목 유지'를 탭합니다", "완료 버튼을 탭하거나 문서에 스캔본을 더 추가합니다", "메모를 연 상태에서 더 보기 버튼을 탭한 다음 '스캔'을 탭하여 문서를 스캔할 수도 있습니다" / 파일 앱: "파일 앱에서 더 보기 버튼을 탭합니다 … '문서 스캔'을 탭합니다 … 위치를 선택한 다음 '저장'을 탭합니다"
+  ② 삼성전자서비스 「갤럭시, 카메라 촬영 시 문서 스캔 사용 방법이 궁금해요.」 https://www.samsungsvc.co.kr/solution/23374 (날짜 2026-11-02) — "카메라 앱을 실행한 후 퀵 컨트롤로 진입하여 설정을 선택하세요", "스캔을 누른 후 문서 스캔을 활성화하세요", "앱스 화면에 문서 스캔 추가를 활성화하세요", 사용: 카메라 → 테두리 자동 감지 스캔 버튼 → 저장, "메뉴의 명칭과 진입 경로 … 모델 및 적용된 소프트웨어, 앱 버전 등에 따라 다를 수 있습니다"
+  ③ 삼성닷컴 「갤럭시 AI」 https://www.samsung.com/sec/galaxy-ai/ 문서 스캔 각주 11 — "카메라 화면 내 문서 영역은 20% 이상", "네 모서리가 모두 카메라 화면에 가려짐 없이", "촬영 각도를 0˚로 설정한 후 20˚ 이내", "접힌 부분은 130˚에서 180˚ 사이에서 두 바퀴 이내로 보정", "휘어진 문서는 … 바닥과 문서 사이의 거리가 4cm 미만", "객체 … 와 장애물(손가락, 접힌 모서리) 사이에는 0.8cm 이상의 간격", "사용 가능한 저장 파일 형식은 JPEG 또는 PDF", "멀티 스캔은 One UI 9.0 이상이 설치된 기기에서 스캔 세션당 최대 350페이지", "갤러리 스캔 입력 파일 형식은 JPEG 또는 HEIF(JPG, HEIC)"
+  ④ 삼성 멤버스 CamCyclopedia 「문서 스캔」(CamCyclopedia담당 Moderator, 2026-02-26) https://r1.community.samsung.com/t5/camcyclopedia/%EB%AC%B8%EC%84%9C-%EC%8A%A4%EC%BA%94/ba-p/36754882 — 멀티 스캔: "첫 번째 이미지를 스캔한 후 '스캔 추가' 버튼", "'다음' 버튼 … 'PDF로 저장' 버튼 … '…' 버튼을 통해 이미지로 저장", 갤러리: "T 버튼을 누르면 스캔 버튼이 활성화", "화면 내 문서 크기는 전체 화면의 약 80% 정도가 적절", 해상도 기본·높음·낮음, "※ 지원 모델 : Galaxy S25/26 시리즈, Galaxy S25 Edge, Galaxy Z Fold 8 Ultra, Galaxy Z Fold 7/8, Galaxy Z Fold Special Edition, Galaxy Z Flip 7/8" (방해요소 간격은 이 글 0.7cm·삼성닷컴 0.8cm로 달라 삼성닷컴 숫자를 씀)
+  ⑤ 도구 화면 문구: 실제 https://pdfslimio.com/ko/jpg-to-pdf.html?notrack (12/9 curl, 배포된 jpg-to-pdf.js?v=ebaa3538이 저장소와 같음) — 'PDF 용량 제한' 제한 없음·100KB~5MB·직접 입력, "파일은 내 기기 밖으로 나가지 않아요. 브라우저 안에서 변환해요.", ▲ ▼·✕, 결과 문구 "…에 맞추려고 사진을 긴 변 최대 …px로 다시 저장했어요.", "작은 글씨는 읽기 어려울 수 있어요." / https://pdfslimio.com/ko/?notrack "파일은 압축 직후 삭제돼요."
+  확인 못 한 것: Apple iPhone 사용 설명서(support.apple.com/ko-kr/guide/iphone/…) 페이지들이 12/9 내내 HTTP 429(요청 과다)로 열리지 않음 → 메모·파일 앱 스캔의 저장 형식(PDF), 메모 내보내기 때 스캔 첫 쪽만 담긴다는 설명, 미리보기 앱 스캔은 글에 쓰지 않음. 갤럭시 One UI 9.0 배포 기종 목록, 각 기종의 실제 메뉴 이름(기기로 확인 안 함), 스캔 앱이 실제로 만드는 이미지 크기(실험은 2480×3508로 가정)
+수요: 다음(Daum) 자동완성 2026-12-09 — '휴대폰 스캔' → 휴대폰 스캔기능·휴대폰 문서 스캔·휴대폰 카메라 스캔 / '핸드폰 스캔' → 핸드폰 스캔하는 법·핸드폰 스캔 어플 / '아이폰 스캔' → 아이폰 스캔기능·아이폰 문서 스캔·아이폰 메모 스캔 / '갤럭시 스캔' → 갤럭시 스캔기능·갤럭시 카메라 문서 스캔·갤럭시 문서 스캔·갤럭시 s25 문서 스캔 / '서류 스캔' → 서류 스캔하는 방법·서류 스캔해서 보내는 방법 / '휴대폰으로 스캔' → 휴대폰으로 스캔하는 방법 / '스캔 pdf' → 스캔 pdf파일 변환. '핸드폰 스캔 pdf'·'아이폰 스캔 pdf'·'갤럭시 스캔 pdf'·'스캔 pdf 합치기'·'스캔 pdf 용량'은 자동완성 없음
+겹침 점검: 사이트 가이드 phone-scan-to-pdf(10/29 — 메모·파일·미리보기, 갤럭시 '장면별 최적 촬영' 경로·One UI 8.5, 구글 드라이브, 컬러·회색·흑백 3쪽 2.40/2.39/1.24MB, 1MB 656.1KB)·multiple-photos-to-pdf(1·3·5·10장 × 200KB~1MB 긴 변 표), 네이버 #31(가이드와 같은 내용), 티스토리 #19(사진 4장 5MB~100KB) 읽고 제목·순서·예시·문장·그림 새로 씀. 이 글만의 것: 11/2 삼성전자서비스 새 경로(퀵 컨트롤)·앱스 화면 문서 스캔 아이콘, 삼성닷컴 인식 조건 숫자(20˚·0.8cm·4cm·350페이지), 갤러리 스캔, 같은 10쪽을 찍는 방식 3가지로 '제한 없음·4MB·1MB·500KB·300KB'와 5쪽 비교, 흑백이 빡빡한 제한에서 오히려 더 줄어든 결과. 구글 드라이브·미리보기·컬러/회색 비교는 가이드에 있어 뺌. 링크: 도구 글자 링크 2개(+버튼), PDF 압축 1개, 가이드 phone-scan-to-pdf 1개, 블로그 글 링크 없음
+실험: (2026-12-09 17:45~17:58 KST, 스크립트 scratchpad r1209/ts/36/scripts/gen.mjs·run.mjs·crops.mjs, 결과 out/results.jsonl·sheet_*.jpg) 가상 '봉사활동 결과 보고서 (예시)' 10쪽(쪽마다 'SAMPLE · 실험용 가상 예시 문서', 10.5pt 본문, 3·8쪽 표, 10쪽 빨간 '예시' 도장, 맨 아래 7pt 각주 '※ 문서확인번호 SMP-2026-1209-04n7 …')을 A4 300dpi로 그린 뒤 세 가지로 저장 — 그냥 사진(나무 책상·기울기·그림자·노이즈, 3024×4032, 장당 3.31~3.38MB) / 스캔 컬러(종이만, 2480×3508, 종이 색·약한 노이즈, 1.31~1.37MB) / 스캔 흑백(바탕 흰색, 0.35~0.42MB). 실제 https://pdfslimio.com/ko/jpg-to-pdf.html?notrack, playwright-core Chrome headless 400×860, 실행마다 새 컨텍스트, 페이지 오류 0, 매번 '오늘 남은 횟수: 19 / 20':
+  10쪽 제한 없음: 사진 33.35 MB / 스캔 컬러 13.35 MB / 스캔 흑백 3.76 MB
+  10쪽 4MB: 사진 3.45 MB(2000px) / 컬러 3.26 MB(2000px) / 흑백 3.76 MB "이미 4MB보다 작아서 사진을 원래 화질 그대로 넣었어요."
+  10쪽 2MB: 1.82 MB / 1.90 MB / 1.69 MB (모두 2000px) · 1MB: 954.8 KB / 973.5 KB / 970.3 KB (모두 2000px) · 500KB: 487.5 KB / 481.5 KB / 479.1 KB (모두 1280px) · 300KB: 284.5 KB(1024px) / 289.7 KB(1024px) / 292.9 KB(819px, "작은 글씨는 읽기 어려울 수 있어요.")
+  5쪽 500KB: 487.3 / 484.7 / 483.1 KB (모두 2000px) · 5쪽 300KB: 290.7 KB(1600px) / 290.2 KB(1600px) / 291.8 KB(1280px)
+  글씨 판정: PDF에서 1쪽 그림을 꺼내 7pt 각주를 같은 실제 크기로 키워 비교(crops.mjs) — 1MB·2MB(2000px)는 세 방식 모두 또렷, 500KB(1280px)는 스캔 두 가지는 읽힘·그냥 사진은 획이 거칠지만 읽힘, 300KB 10쪽은 사진(1024px) 숫자만 겨우·컬러 스캔(1024px) 숫자 읽힘 한글 번짐·흑백(819px) 번짐, 300KB 5쪽은 세 방식 모두 읽힘(컬러 스캔이 가장 또렷)
+이미지: (그림 HTML: scratchpad r1209/ts/36/cards) scanpdf-ts-hero.jpg(새 대표 이미지 1200×630 — 연한 하늘·민트 배경, 휴대폰 틀 안 문서 그림, '휴대폰 문서 스캔' / '같은 10쪽 33MB → 4MB', 세 막대 33.35·13.35·3.76MB), scanpdf-ts-three-ko.jpg(새 — 같은 1쪽을 그냥 사진·스캔 컬러·스캔 흑백으로, 10쪽 용량), scanpdf-ts-zoom-ko.jpg(새 — 7pt 각주 확대 10쪽 1MB·500KB·300KB와 5쪽 300KB), scanpdf-ts-galaxy-ko.jpg(새 — 갤럭시 문서 인식 조건 20%·4모서리·20˚·0.8cm 그림, 삼성 화면 아님). 얼굴·로고·실제 앱 화면 없음
+겹침 수치: overlap_wt.py(2026-12-09, 네이버·티스토리 원고 전체 + 사이트 가이드 + 이번 워크트리 원고 30~41) 12단어 최대 0.8% 티스토리 #19·#23(둘 다 cta.py 사진→PDF 버튼 상자 문구뿐) — 버튼 상자 빼고는 0% / 8단어 최대 1.1% #19·#23(버튼 상자), 그 밖 네이버 #100 0.3%(출처 문서 제목 「iPhone 또는 iPad에서 문서를 스캔하는 방법」·「갤럭시, 카메라 촬영 시 문서 스캔…」뿐). 가이드 phone-scan-to-pdf와 겹친 모델 이름·iOS 26 문장은 고쳐 씀
+버튼: cta.py(2026-12-09) — ko/jpg-to-pdf.html 상자 1개, 첫 실험 구간 끝(세 방식 그림 아래, '📉 1MB·500KB·300KB' 소제목 바로 위). 글자 링크 4개: 사진→PDF 2(하나는 ?target=1MB), PDF 압축(ko/) 1, 가이드 phone-scan-to-pdf 1
+예약: 제안 2026-12-25(금) 08:00 — 미예약
+대표이미지: scanpdf-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/scanpdf-ts-hero.jpg" alt="휴대폰 문서 스캔 - 같은 10쪽 서류가 그냥 사진은 33.35MB, 스캔 기능 컬러는 13.35MB, 흑백은 3.76MB" width="760"></p>
+
+<p>"서류는 스캔해서 PDF로 보내 주세요." 스캐너가 없어도 휴대폰이면 돼요. 📱</p>
+
+<p>그런데 같은 서류도 어떻게 찍느냐에 따라 파일 크기가 크게 달라요. 10쪽짜리 서류를 세 가지 방식으로 찍어 비교해 보니 <b>33MB와 4MB</b>로 갈렸어요.</p>
+
+<p>아이폰·갤럭시 기본 스캔 기능은 Apple과 삼성 공식 안내(12월 9일 확인)에 적힌 대로만 옮겼어요. 갤럭시는 11월 2일 날짜로 올라온 안내 기준이에요.</p>
+
+<div style="background:#ecfeff;border-left:4px solid #0e7490;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 같은 10쪽 PDF가 그냥 사진은 33.35MB, 스캔 컬러는 13.35MB, 흑백은 <b>3.76MB</b>였어요<br>
+2️⃣ 1MB 제한이면 10쪽도 7pt 각주까지 또렷했어요. 300KB라면 <b>5쪽씩</b> 나눠야 읽혀요<br>
+3️⃣ 갤럭시 문서 스캔은 카메라 <b>퀵 컨트롤 → 설정 → 스캔</b>에서 켜요(삼성전자서비스 11월 2일 안내)
+</div>
+
+<h2>🧭 내 상황부터 골라요</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">지금 상황</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">이렇게 해요</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">종이가 손에 있어요</td><td style="padding:10px;border:1px solid #e5e7eb;">카메라 말고 <b>스캔 기능</b>으로 찍기 (아래 아이폰·갤럭시)</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">이미 카메라로 찍었어요</td><td style="padding:10px;border:1px solid #e5e7eb;">사진 여러 장을 PDF 하나로 묶으면서 용량 맞추기</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">PDF인데 너무 커요</td><td style="padding:10px;border:1px solid #e5e7eb;">PDF 용량 줄이기 (글 아래쪽)</td></tr>
+</table>
+
+<h2>🍎 아이폰: 메모 앱과 파일 앱</h2>
+
+<p>아이폰은 메모 앱과 파일 앱에서 바로 스캔할 수 있어요. Apple 지원 문서 「iPhone 또는 iPad에서 문서를 스캔하는 방법」의 순서예요.</p>
+
+<ol>
+  <li>메모 앱에서 메모를 하나 열거나 새로 만들어요</li>
+  <li>첨부 버튼을 누르고 '문서 스캔'을 눌러요</li>
+  <li>종이를 화면 안에 비추면 자동 모드에서는 알아서 찍혀요</li>
+  <li>직접 찍을 땐 셔터나 음량 버튼을 누르고, 모서리를 맞춘 뒤 '스캔 항목 유지'</li>
+  <li>다음 장을 이어서 찍고, 다 찍으면 완료</li>
+</ol>
+
+<p>메모를 연 상태에서 더 보기 버튼을 누르고 '스캔'을 골라도 스캔할 수 있어요. iOS 26에서는 찍는 화면에서 플래시, 이미지 필터 같은 옵션을 정할 수 있다고 해요.</p>
+
+<p>📁 메모에 남길 필요가 없는 서류라면 파일 앱이 편해요. 파일 앱의 더 보기 버튼에서 '문서 스캔'을 고르고, 같은 방법으로 찍은 뒤 저장할 위치를 정하면 끝이에요.</p>
+
+<p>회사·학교에 낼 서류를 한 폴더에 모아 두기 좋아요. 메일에 붙일 때도 그 폴더에서 바로 고르면 돼요.</p>
+
+<h2>🤖 갤럭시: 카메라 문서 스캔, 11월 안내 기준</h2>
+
+<p>갤럭시는 기본 카메라에 문서 스캔이 들어 있어요. 삼성전자서비스가 11월 2일 날짜로 올린 안내에서는 이렇게 켜요.</p>
+
+<ol>
+  <li>카메라 앱 실행</li>
+  <li>퀵 컨트롤로 들어가 설정 선택</li>
+  <li>'스캔'을 누르고 문서 스캔 켜기</li>
+</ol>
+
+<p>켜 두면 문서를 비출 때 테두리를 알아서 잡고 스캔 버튼이 떠요. 누르면 비뚤어진 종이를 반듯하게 펴서 찍고, 저장을 누르면 끝이에요.</p>
+
+<p>📌 같은 설정 화면에 '앱스 화면에 문서 스캔 추가'도 있어요. 켜면 카메라를 거치지 않고 문서 스캔 아이콘으로 바로 들어가요.</p>
+
+<p>여러 장은 삼성 멤버스의 삼성 담당자 글(2월 26일)에 나와요. 첫 장을 스캔한 뒤 '스캔 추가'를 누르거나, 문서 스캔 아이콘으로 들어가 연달아 찍어요.</p>
+
+<p>다 찍고 '다음'을 누르면 확인 화면이 나와요. 아래쪽 'PDF로 저장'을 누르면 PDF 한 파일, 오른쪽 위 '…'에서는 이미지로 저장해요.</p>
+
+<p>이 글이 꼽은 지원 모델은 S25·S26 시리즈와 S25 엣지, 폴드7·8과 플립7·8 등이에요. 삼성닷컴은 One UI 9.0 이상에서 멀티 스캔을 <b>한 번에 350페이지</b>까지 지원한다고 적어 두었어요.</p>
+
+<p>🖼️ 이미 일반 카메라로 찍어 버렸다면 갤러리에서 스캔할 수도 있어요. 사진에 글자가 보이면 오른쪽 아래에 T 버튼이 생기고, 누르면 스캔 버튼이 나와요.</p>
+
+<p>메뉴 이름과 경로는 모델과 소프트웨어 버전마다 다를 수 있다고 삼성도 적어 두었어요. 내 폰에 안 보이면 카메라 설정 안을 한 번 둘러보세요.</p>
+
+<h2>📐 갤럭시가 문서를 잘 알아보는 조건</h2>
+
+<p>스캔 버튼이 안 뜨거나 결과가 이상하면 찍는 자세를 보세요. 삼성닷컴 갤럭시 AI 페이지의 문서 스캔 안내에 숫자로 적혀 있어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">항목</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">조건</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">화면 속 문서 크기</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>20% 이상</b></td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">네 모서리</td><td style="padding:10px;border:1px solid #e5e7eb;">가려지지 않고 모두 보이게</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">기울기</td><td style="padding:10px;border:1px solid #e5e7eb;">문서와 수평에서 20˚ 이내</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">손가락·접힌 모서리</td><td style="padding:10px;border:1px solid #e5e7eb;">글자·표와 0.8cm 이상 떨어지게</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">휘어진 종이</td><td style="padding:10px;border:1px solid #e5e7eb;">바닥에 놓고 들뜬 높이 4cm 미만</td></tr>
+</table>
+
+<p>20%는 최소선이에요. 삼성 멤버스 글은 화면의 약 80%가 알맞다고 해요. 너무 꽉 채우면 모서리가 화면 밖으로 나가요.</p>
+
+<p>손가락으로 종이를 누르고 찍어도 지워 주는 기능이 있지만, 글자에 닿으면 안 돼요. 모서리 끝을 살짝 잡는 정도가 좋아요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/scanpdf-ts-galaxy-ko.jpg" alt="갤럭시 문서 스캔 인식 조건 그림 - 화면 속 문서 20% 이상, 네 모서리 보이게, 기울기 20도 이내, 손가락은 글자와 0.8cm 이상" width="760"></p>
+
+<h2>🧪 같은 10쪽, 찍는 방식별 PDF 용량</h2>
+
+<p>스캔 기능을 쓰면 뭐가 달라질까요? 가상 '봉사활동 결과 보고서' 10쪽을 만들어 세 가지로 저장했어요. 쪽마다 SAMPLE 표시가 있고 내용은 모두 지어낸 거예요.</p>
+
+<ul>
+  <li>📷 <b>그냥 사진</b>: 나무 책상 위, 조금 기울고 그림자 진 3024×4032 사진</li>
+  <li>📄 <b>스캔 컬러</b>: 스캔 기능처럼 종이만 반듯하게 남긴 2480×3508 이미지 (크기는 제가 정한 값)</li>
+  <li>⬜ <b>스캔 흑백</b>: 같은 이미지에서 바탕을 하얗게 정리한 것</li>
+</ul>
+
+<p>이 30장을 제가 만든 무료 도구 <a href="https://pdfslimio.com/ko/jpg-to-pdf.html">SlimIO 사진→PDF</a>에 10장씩 넣었어요. 'PDF 용량 제한'은 '제한 없음'으로 두었어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">찍는 방식</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">한 장</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">10쪽 PDF</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">그냥 사진</td><td style="padding:10px;border:1px solid #e5e7eb;">3.3MB 안팎</td><td style="padding:10px;border:1px solid #e5e7eb;">33.35MB</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">스캔 컬러</td><td style="padding:10px;border:1px solid #e5e7eb;">1.3MB 안팎</td><td style="padding:10px;border:1px solid #e5e7eb;">13.35MB</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">스캔 흑백</td><td style="padding:10px;border:1px solid #e5e7eb;">0.4MB 안팎</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>3.76MB</b></td></tr>
+</table>
+
+<p>책상 무늬, 그림자, 종이 결 같은 잔무늬가 빠질수록 가벼워졌어요. 흑백은 그냥 사진의 9분의 1이에요.</p>
+
+<p>그래서 흑백 10쪽은 '4MB 이하'를 골라도 "이미 4MB보다 작아서 사진을 원래 화질 그대로 넣었어요."라고 나왔어요. 나머지 둘은 사진을 긴 변 2000px로 줄여서 4MB에 맞췄고요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/scanpdf-ts-three-ko.jpg" alt="같은 서류 1쪽을 그냥 사진, 스캔 컬러, 스캔 흑백으로 저장한 모습과 10쪽 PDF 용량 33.35MB, 13.35MB, 3.76MB" width="760"></p>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">🖼️ 사진을 PDF로, 제출 용량까지 한 번에</p>
+<a href="https://pdfslimio.com/ko/jpg-to-pdf.html" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">사진 PDF로 바꾸러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>📉 1MB·500KB·300KB 제한이면 장수가 더 중요해요</h2>
+
+<p>이번엔 제출 칸에 흔한 용량 제한을 걸었어요. 글씨는 1쪽 맨 아래 <b>7pt 각주</b>로 봤어요. 가장 작아서 가장 먼저 뭉개지는 글씨예요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">10쪽, 제한</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">사진 긴 변</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">7pt 각주</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;"><b>1MB</b></td><td style="padding:10px;border:1px solid #e5e7eb;">2000px (세 방식 모두)</td><td style="padding:10px;border:1px solid #e5e7eb;">✅ 모두 또렷</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">500KB</td><td style="padding:10px;border:1px solid #e5e7eb;">1280px (세 방식 모두)</td><td style="padding:10px;border:1px solid #e5e7eb;">🟡 읽힘, 그냥 사진은 획이 거칢</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">300KB</td><td style="padding:10px;border:1px solid #e5e7eb;">1024px (흑백은 819px)</td><td style="padding:10px;border:1px solid #e5e7eb;">❌ 숫자만 겨우, 한글은 번짐</td></tr>
+</table>
+
+<p>의외였던 건 제한을 걸자 세 방식의 결과 용량과 긴 변이 거의 같아졌다는 거예요. 도구는 PDF 전체가 들어갈 때까지 화질과 크기를 낮추는데, 결국 장수가 정한 선까지 내려가요.</p>
+
+<p>흑백은 오히려 300KB에서 한 단계 더 작아졌어요(819px). 결과 화면에도 "작은 글씨는 읽기 어려울 수 있어요."라는 안내가 떴어요.</p>
+
+<p>그래서 같은 300KB에 <b>5쪽만</b> 넣어 봤어요. 긴 변이 1600px(흑백 1280px)로 올라가고, 세 방식 모두 각주가 읽혔어요. 컬러 스캔이 가장 또렷했어요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/scanpdf-ts-zoom-ko.jpg" alt="7pt 각주 확대 비교 - 10쪽 1MB는 또렷, 500KB는 읽힘, 300KB는 번짐, 5쪽 300KB는 다시 읽힘" width="760"></p>
+
+<ul>
+  <li>📎 제출 칸이 여러 개라면 10쪽을 5쪽씩 두 파일로 나눠요</li>
+  <li>🗑️ 빈 뒷면, 두 번 찍은 장부터 빼요. 장수가 곧 화질이에요</li>
+  <li>⬜ 흑백 필터는 제한이 넉넉할 때 가장 이득이에요. 도장 색이 중요하면 컬러로 두세요</li>
+</ul>
+
+<h2>📦 이미 만든 스캔 PDF가 너무 클 때</h2>
+
+<p>휴대폰 스캔 PDF는 쪽마다 종이를 찍은 그림이 들어 있어요. 그래서 쪽수가 늘면 그만큼 무거워져요.</p>
+
+<p>아직 사진 상태라면 사진→PDF에서 제한을 골라 묶는 게 가장 깔끔해요. 이미 PDF가 됐다면 <a href="https://pdfslimio.com/ko/">PDF 용량 줄이기</a>에 넣으면 돼요. 서버로 압축하는 방식은 화면 안내대로 압축 직후 파일을 지워요.</p>
+
+<p>기기별로 결과가 PDF인지 사진인지, 컬러·회색·흑백 필터를 고를 때 용량이 어떻게 다른지는 사이트에 정리한 <a href="https://pdfslimio.com/ko/guides/phone-scan-to-pdf.html">휴대폰으로 서류 스캔해서 PDF 만들기</a>에 더 자세히 있어요.</p>
+
+<h2>📑 여러 장을 한 파일로 낼 때</h2>
+
+<ul>
+  <li>🔁 <b>처음부터 이어 찍기</b>: 아이폰은 완료 전에 스캔본을 더 추가하고, 갤럭시는 '스캔 추가'로 이어 찍으면 한 묶음이 돼요</li>
+  <li>🧩 <b>나중에 묶기</b>: 따로 찍은 사진은 사진→PDF에 한 번에 올려요. 목록 순서가 쪽 순서예요</li>
+  <li>🔃 <b>순서 바꾸기</b>: ▲ ▼로 옮기고, 필요 없는 장은 ✕로 빼요</li>
+</ul>
+
+<p>스캔할 때부터 제출 순서대로 찍으면 나중에 손이 덜 가요. 신청서처럼 맨 앞에 와야 하는 서류를 먼저 찍으세요.</p>
+
+<h2>🙋 자주 묻는 질문</h2>
+
+<p><b>Q. 스캔 앱을 따로 깔아야 하나요?</b><br>👉 아이폰은 메모·파일 앱, 갤럭시는 카메라에 기본으로 들어 있어요. 여러 장을 PDF로 저장하는 기능이 없는 기종이면 스캔한 사진을 사진→PDF로 묶으면 돼요.</p>
+
+<p><b>Q. 사진→PDF에 올린 서류가 서버로 가나요?</b><br>👉 아니요. 화면에도 "파일은 내 기기 밖으로 나가지 않아요. 브라우저 안에서 변환해요."라고 적혀 있어요.</p>
+
+<p><b>Q. 몇 MB로 만들어야 하나요?</b><br>👉 제출처 안내가 우선이에요. 이번 실험에서는 10쪽이면 1MB, 300KB밖에 안 되면 5쪽 이하가 글씨를 지키는 선이었어요.</p>
+
+<p>정리하면 종이는 스캔 기능으로, 제한이 빡빡하면 장수부터 줄이면 돼요. 바로 묶어 보려면 <a href="https://pdfslimio.com/ko/jpg-to-pdf.html?target=1MB">사진→PDF (1MB 이하로 열기)</a>를 눌러 보세요. 이번 서류는 스캐너 없이 끝내세요! 🖨️</p>
+
+<p style="color:#888;font-size:13px;">출처: Apple 지원 「iPhone 또는 iPad에서 문서를 스캔하는 방법」(2026년 2월 게시), 삼성전자서비스 「갤럭시, 카메라 촬영 시 문서 스캔 사용 방법이 궁금해요.」(2026년 11월 2일), 삼성닷컴 갤럭시 AI 문서 스캔 안내, 삼성 멤버스 CamCyclopedia 「문서 스캔」(삼성 담당자 글, 2026년 2월). 모두 2026년 12월 9일에 읽었고, 메뉴 이름은 기종·버전마다 조금씩 달라요. 실험에 쓴 보고서는 지어낸 예시라 실제 휴대폰 스캔 파일과 크기가 다를 수 있어요. SlimIO는 제가 직접 만들어 운영하는 무료 도구라, 써 보고 아쉬운 점을 댓글로 남겨 주시면 고쳐 볼게요! 🛠</p>

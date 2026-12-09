@@ -1,0 +1,190 @@
+<!--
+티스토리 글 #37 — 연말 경비 정산 영수증을 A4 PDF 하나로 (종이 영수증 사진 + 앱 영수증 캡처 12장, 4장씩·6장씩, 표지 합계, 1MB·300KB, 3만원 증빙 기준, 보관)
+제목: 🧾 출장 경비 정산서 영수증 정리, 사진·앱 캡처 12장을 A4 PDF 한 파일로 (간이영수증 3만원·보관기간)
+태그: 출장 경비 정산서, 경비 정산 영수증, 영수증 pdf, 영수증 a4, 간이영수증 3만원, 영수증 보관기간, 법인카드영수증 보관, 카드 매출전표, 적격증빙, 지출증빙
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-09 확인. 국가법령정보센터 본문을 curl로 받아 읽음 — lsInfoR.do?lsiSeq=…&efYd=…, 원문 텍스트 scratchpad r1209/ts/37/src/body_*.txt)
+  ① 법인세법(법률 제21217호, 시행 2026. 1. 1., lsiSeq=280349) 제116조① "법인은 각 사업연도에 그 사업과 관련된 모든 거래에 관한 증명서류를 작성하거나 받아서 제60조에 따른 신고기한이 지난 날부터 5년간 보관하여야 한다", ② 사업자에게서 재화·용역을 공급받고 대가를 지급하면 "1. 「여신전문금융업법」에 따른 신용카드 매출전표 … 2. 현금영수증 3. 「부가가치세법」 제32조에 따른 세금계산서 4. … 계산서" 중 하나를 받아 보관 / 제75조의5① 받지 않거나 사실과 다르게 받은 금액의 "100분의 2를 가산세로"
+  ② 법인세법 시행령(대통령령 제36878호, 시행 2026. 12. 3., lsiSeq=292121) 제158조② "1. 공급받은 재화 또는 용역의 건당 거래금액(부가가치세를 포함한다)이 3만원 이하인 경우"(증빙 수취 예외) / ④ "신용카드업자로부터 교부받은 신용카드 및 직불카드등의 월별이용대금명세서"를 보관하면 신용카드매출전표를 받아 보관한 것으로 봄 / ⑤ "1. … 현금영수증 2. … 신용카드 매출전표 3. … 국세청장에게 전송된 전자세금계산서 4. … 전자계산서"를 받은 경우 "이를 별도로 보관하지 아니할 수 있다"
+  ③ 소득세법(법률 제21221호, 시행 2026. 1. 1.) 제160조의2① 필요경비 증명서류 "확정신고기간 종료일부터 5년간 보관" / 소득세법 시행령(시행 2026. 12. 3.) 제208조의2① "1. … 거래건당 금액(부가가치세를 포함한다)이 3만원 이하인 경우", ⑤ "1. 현금영수증 2. 국세청 현금영수증홈페이지에 사업용신용카드로 등록한 신용카드 매출전표 …"는 "보관하지 아니할 수 있다"
+  ④ 국세기본법(법률 제21987호, 시행 2026. 10. 2., lsiSeq=289999) 제85조의3② 장부·증거서류는 "법정신고기한이 지난 날부터 5년간(역외거래의 경우 7년간) 보존", ④ "전자화문서로 변환하여 … 공인전자문서센터에 보관한 경우에는 … 갖춘 것으로 본다"(계약서 등 위·변조 쉬운 것 제외)
+  ⑤ 도구 화면 문구: 실제 https://pdfslimio.com/ko/receipt-to-pdf.html?notrack (12/9 curl, 배포된 receipt-to-pdf.js?v=8d726896이 저장소 public/js/receipt-to-pdf.js와 같음) — '한 페이지에 영수증' 1장/2장씩/4장씩/6장씩, '사진에서 영수증만 잘라 크게 (주변 책상 빼기)', '영수증에 번호 붙이기 (1, 2, 3…)', '표지에 목록과 합계 넣기', 'PDF 용량 제한' 제한 없음·1MB·2MB·5MB·10MB·20MB·직접 입력…, 'PDF 만들기', '파일 날짜순 정렬', 지원 형식 JPG·PNG·WebP·HEIC, FAQ "흰 책상 위에서는 종이와 책상을 구분하지 못해 사진을 그대로 써요". 코드: A4를 150dpi(1240×1754)로 그려 페이지마다 JPG 한 장, 사진에서 영수증 찾기는 어두운 바탕 위 밝은 종이만(스크린숏·스캔본은 그대로)
+  확인 못 한 것(글에서 안 쓰거나 그렇게 씀): 회사별 정산 규정(원본 제출 여부·첨부 한도), 직원 개인카드 영수증에 시행령 158조⑤가 그대로 적용되는지(글에는 '법인이 받은'이라고만 쓰고 회사에 확인하라고 씀), 카드사별 매출전표 재출력 메뉴, 기업업무추진비(접대비) 별도 기준(글에서 다루지 않음), 감열지 보존(공식 근거 새로 확인 안 해서 안 씀)
+수요: 다음(Daum) 자동완성 2026-12-09 — '경비 정산서'·'경비정산' → 출장 경비 정산서 / '간이영수증' → 간이영수증 3만원·간이영수증 경비처리·간이영수증 한도액 등 / '영수증 보관' → 영수증 보관기간 / '법인카드영수증' → 법인카드영수증 보관 / '카드 매출전표' → 카드매출전표 출력·카드 매출전표 / '적격증빙' → 적격증빙이란·적격증빙 미수취 가산세 등 / '지출증빙' → 지출증빙용 현금영수증·지출증빙 실무 등 / '종이 영수증' → 감열지 종이영수증 재활용 등. '영수증 pdf'·'영수증 스캔'·'영수증 a4'·'영수증 정리'·'영수증 붙이기'·'영수증 사진 pdf'는 자동완성 없음(scratchpad r1209/ts/37/suggest.txt)
+겹침 점검: 네이버 #23(영수증 A4 제출 — 풀칠 규칙·감열지·촬영 요령·자동 자르기 켬/끔·흰 책상·흐린 글씨, 8장 373/461/745KB), 티스토리 #19(사진→PDF 300KB~5MB), 사이트 가이드 phone-scan-to-pdf·multiple-photos-to-pdf·mail-attachment-size-limit, 도구 페이지 receipt-to-pdf 설명을 읽고 제목·순서·예시·문장·그림을 새로 씀. 이 글만의 것: 연말 경비 정산(앱 영수증 캡처를 섞은 12장), 4장씩 vs 6장씩 크기 비교, 캡처 자르기, 1MB·300KB 결과, 3만원 증빙 기준·보관 의무를 법령 조문으로. 감열지·풀칠·촬영 요령·흐린 글씨는 #23에 있어 뺌. 링크: 도구 글자 링크 2개(+버튼), 가이드 mail-attachment-size-limit 1개, 블로그 글 링크 없음
+실험: (2026-12-09 17:50~17:57 KST, 스크립트 scratchpad r1209/ts/37/scripts/gen.mjs·run.mjs·pages.mjs·sizes.mjs, 결과 out/results.jsonl·sizes.txt) 가상 영수증 12장을 headless Chrome canvas로 만듦 — 모두 'SAMPLE · 실험용 가상 영수증'·상호 '예시…'·사업자 000-00-00000·승인번호 SMP90417(지어냄), 얼굴·실제 정보 없음. 종이 9장(식당 186,000 긴 영수증·카페 23,500·문구 41,800·택시 9,800·주차 6,000·간이영수증 25,000·마트 52,300 긴 영수증·바랜 편의점 7,200·주유 50,000)을 나무·회색·검은 책상 위 휴대폰 사진처럼 3024×4032 JPG(장당 2.83~3.01MB)로, 앱 화면 3장(예시철도 승차권 59,800·예시택시 18,400·예시카드 매출전표 132,000)을 1179×2556 PNG로. 합계 611,800원, 파일 12개 27,899,792바이트(도구 표시 단위로 약 26.6MB). 실제 https://pdfslimio.com/ko/receipt-to-pdf.html?notrack, playwright-core Chrome headless 400×860, 실행마다 새 컨텍스트, 페이지 오류 0, 매번 '오늘 남은 횟수: 19 / 20':
+  4장씩(기본, 자르기·번호 켬) → '영수증 12장 · 3페이지' 635.6 KB / 6장씩 → 2페이지 460.7 KB / 6장씩+표지(날짜·사용처·금액 입력) → 3페이지 594.0 KB, 표지 합계 611,800원 / 같은 설정 1MB 이하 → 594.0 KB "이미 1MB 안에 들어가요 — 원래 화질 그대로예요." / 직접 입력 300KB → 287.5 KB "300KB에 맞추려고 페이지를 150dpi, JPG 화질 55%로 저장했어요." (승인번호·카드 끝자리 확대해도 읽힘) / 캡처 3장을 영수증 카드 부분만 잘라(1059×1230) 넣으면 6장씩+표지 572.9 KB, 4장씩 657.8 KB
+  크기: 배포된 코드의 load·bestGrid·AREA를 그대로 페이지에 넣어 계산(sizes.mjs, 변환·카운트 없음) — 4장씩은 2×2, 6장씩은 3×2. 긴 영수증(식당·마트)은 4장씩·6장씩 모두 52~54×133mm(실제 PDF에서도 폭 313px로 같음 확인), 카페·주유·편의점은 폭 75~79mm → 60mm, 택시·주차·간이영수증은 92mm → 60mm(65%). 앱 캡처는 자르지 않으면(화면 전체 740×1604로 들어감) 4장씩에서 영수증 카드 폭 약 55mm, 잘라 넣으면 92mm / 6장씩에서는 약 54mm → 60mm
+이미지: (그림 HTML: scratchpad r1209/ts/37/cards) rcptpdf-ts-hero.jpg(새 대표 이미지 1200×630 — 짙은 남색+주황, '12월 경비 마감' / '영수증 12장 → A4 PDF 3쪽' / 594KB·1MB 통과 칩, 오른쪽에 실제 결과 표지·영수증 쪽 축소), rcptpdf-ts-layout-ko.jpg(새 — 실제 결과 4장씩 3쪽 vs 6장씩 2쪽, 긴 영수증은 같은 크기), rcptpdf-ts-shot-ko.jpg(새 — 앱 캡처 그대로 vs 잘라서 넣은 4장씩 칸 비교, 55mm → 92mm), rcptpdf-ts-limit-ko.jpg(새 — 300KB 결과 화면 + 승인번호 확대 원래 화질 vs 300KB). 얼굴·실제 브랜드·로고 없음
+겹침 수치: overlap_wt.py(2026-12-09, 네이버·티스토리 원고 전체 + 사이트 가이드 + 이번 워크트리 원고 30~41) 12단어 최대 0.8% 티스토리 #21(cta.py 영수증 버튼 상자 문구뿐) — 버튼 상자 빼고는 0% / 8단어 최대 1.3% #21(버튼 상자), 그 밖 0.1% 이하(#26·#30·#31·#34·#35 맺음말 한 구절). 맺음말이 #29·#40과 겹쳐 고쳐 씀
+버튼: cta.py(2026-12-09) — ko/receipt-to-pdf.html 상자 1개, 첫 실험 구간 끝(4장씩·6장씩 그림 아래, '📏 6장씩으로 바꾸면' 소제목 바로 위). 글자 링크 3개: 영수증 PDF 2(하나는 ?target=1MB), 가이드 mail-attachment-size-limit 1
+예약: 제안 2026-12-28(월) 08:00 — 미예약
+대표이미지: rcptpdf-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/rcptpdf-ts-hero.jpg" alt="12월 경비 마감 - 종이 영수증 사진과 앱 영수증 캡처 12장을 A4 PDF 3쪽 594KB로 정리한 결과" width="760"></p>
+
+<p>연말에 한 해 경비를 마감하는 회사라면 이맘때 정산 공지가 와요. 지갑과 서랍을 뒤지면 영수증이 한 뭉치 나오죠. 🧾</p>
+
+<p>요즘은 종이만 있는 것도 아니에요. 기차표, 택시, 카드 매출전표는 앱 화면으로만 남아 있는 경우가 많아요.</p>
+
+<p>그래서 종이 영수증 사진 9장과 앱 캡처 3장을 섞어 A4 PDF 하나로 만들어 봤어요. 한 쪽에 4장씩과 6장씩, 표지, 용량 제한까지 실제 도구로 비교했어요.</p>
+
+<p>끝에는 3만원 넘는 간이영수증과 종이 원본 보관을 법령 조문 그대로 정리했어요. 12월 9일에 국가법령정보센터에서 읽은 내용이에요.</p>
+
+<div style="background:#fff7ed;border-left:4px solid #c2410c;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 사진·캡처 12장(약 26.6MB)이 표지까지 A4 3쪽, <b>594.0KB</b>가 됐어요. 1MB 제한은 손대지 않고 통과했어요<br>
+2️⃣ 길쭉한 영수증은 6장씩으로 바꿔도 <b>크기가 그대로</b>였어요. 짧은 영수증과 잘라 낸 캡처는 4장씩이 커요<br>
+3️⃣ 회사 돈으로 3만원 넘게 썼다면 간이영수증보다 <b>카드 매출전표·현금영수증</b>을 받아 두세요
+</div>
+
+<h2>🗂️ 실험 재료: 종이 영수증 9장 + 앱 캡처 3장</h2>
+
+<p>12월 한 달 경비를 정산한다고 치고 가상 영수증을 만들었어요. 가게 이름, 금액, 승인번호는 모두 지어낸 거예요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">종류</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">예시</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">파일</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">긴 종이 영수증</td><td style="padding:10px;border:1px solid #e5e7eb;">팀 회식, 다과 구입</td><td style="padding:10px;border:1px solid #e5e7eb;">책상 위 휴대폰 사진</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">보통·짧은 영수증</td><td style="padding:10px;border:1px solid #e5e7eb;">카페, 문구, 택시, 주차, 주유, 편의점</td><td style="padding:10px;border:1px solid #e5e7eb;">책상 위 휴대폰 사진</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">간이영수증</td><td style="padding:10px;border:1px solid #e5e7eb;">현수막 출력 25,000원</td><td style="padding:10px;border:1px solid #e5e7eb;">책상 위 휴대폰 사진</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">앱 화면</td><td style="padding:10px;border:1px solid #e5e7eb;">기차표, 택시 앱, 카드 매출전표</td><td style="padding:10px;border:1px solid #e5e7eb;">휴대폰 캡처 (PNG)</td></tr>
+</table>
+
+<p>합계는 <b>611,800원</b>이에요. 사진 한 장이 3MB 안팎이라, 12개 파일을 그대로 모으면 약 26.6MB나 돼요.</p>
+
+<h2>🧪 A4에 4장씩 vs 6장씩, 직접 만들어 봤어요</h2>
+
+<p>제가 만든 무료 도구 <a href="https://pdfslimio.com/ko/receipt-to-pdf.html">SlimIO 영수증 PDF 만들기</a>에 12개를 한꺼번에 넣었어요. 영수증은 서버로 가지 않고 열어 둔 브라우저 안에서 처리돼요.</p>
+
+<p>'한 페이지에 영수증'만 바꿔 가며 만들었어요. 책상을 잘라 내는 칸과 번호 칸은 처음 켜진 그대로 뒀어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">만든 방법</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">쪽수</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">PDF 용량</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">4장씩 (처음 설정)</td><td style="padding:10px;border:1px solid #e5e7eb;">3쪽</td><td style="padding:10px;border:1px solid #e5e7eb;">635.6KB</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;"><b>6장씩</b></td><td style="padding:10px;border:1px solid #e5e7eb;">2쪽</td><td style="padding:10px;border:1px solid #e5e7eb;">460.7KB</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">6장씩 + 표지</td><td style="padding:10px;border:1px solid #e5e7eb;">3쪽</td><td style="padding:10px;border:1px solid #e5e7eb;">594.0KB</td></tr>
+</table>
+
+<p>26.6MB가 1MB도 안 되게 줄어든 건 도구가 A4 한 쪽을 그림 한 장으로 다시 그리기 때문이에요. 쪽마다 150dpi라서 PDF 크기는 영수증 수보다 쪽수를 따라 늘어요.</p>
+
+<p>📋 표지는 '표지에 목록과 합계 넣기'를 켜면 생겨요. 영수증마다 날짜, 사용처, 금액 칸이 열리고, 첫 쪽에 표와 합계가 들어가요.</p>
+
+<p>이번에는 금액을 '186,000원'처럼 적었더니 표지 맨 아래에 611,800원이 그대로 찍혔어요. 경비 정산서에 옮겨 적을 숫자를 한 번 더 맞춰 보기 좋아요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/rcptpdf-ts-layout-ko.jpg" alt="같은 영수증 12장을 A4에 4장씩 놓으면 3쪽 635.6KB, 6장씩 놓으면 2쪽 460.7KB인 실제 결과 비교" width="760"></p>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">🧾 사진 여러 장을 A4 PDF 하나로</p>
+<a href="https://pdfslimio.com/ko/receipt-to-pdf.html" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">영수증 PDF 만들러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>📏 6장씩으로 바꾸면 영수증이 작아질까</h2>
+
+<p>쪽수가 줄면 영수증이 작아질 것 같잖아요. 도구의 배치 계산으로 영수증마다 A4에 몇 mm로 들어가는지 뽑아 봤어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">영수증 모양</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">4장씩 (폭)</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">6장씩 (폭)</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">긴 영수증 (식당·마트)</td><td style="padding:10px;border:1px solid #e5e7eb;">52~54mm</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>52~54mm 그대로</b></td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">보통 (카페·주유·편의점)</td><td style="padding:10px;border:1px solid #e5e7eb;">75~79mm</td><td style="padding:10px;border:1px solid #e5e7eb;">60mm</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">짧은 것 (택시·주차·간이)</td><td style="padding:10px;border:1px solid #e5e7eb;">92mm</td><td style="padding:10px;border:1px solid #e5e7eb;">60mm</td></tr>
+</table>
+
+<p>이번 12장은 4장씩일 때 A4를 2×2로, 6장씩일 때 3×2로 나눠 놓였어요. 칸 높이는 같고 폭만 좁아진 거예요.</p>
+
+<p>긴 영수증은 원래 칸 높이에 맞춰 들어가서 폭이 좁아져도 손해가 없어요. 실제 PDF에서도 회식 영수증의 폭이 두 방법 모두 같았어요.</p>
+
+<p>반대로 짧은 영수증은 칸 폭에 맞춰 들어가요. 그래서 6장씩에서는 3분의 2 크기가 돼요.</p>
+
+<ul>
+  <li>🧻 마트·식당처럼 <b>긴 영수증이 대부분</b>이면 6장씩: 쪽만 줄어요</li>
+  <li>🚕 택시·주차·간이영수증처럼 <b>짧은 게 많으면</b> 4장씩: 숫자가 더 크게 보여요</li>
+</ul>
+
+<h2>📱 앱 영수증은 캡처를 잘라서 넣어요</h2>
+
+<p>기차표나 택시 앱 영수증은 캡처해서 종이 사진과 함께 올리면 돼요. 도구는 JPG, PNG, WebP, 아이폰 HEIC 사진을 받아요.</p>
+
+<p>다만 캡처는 자동으로 잘리지 않았어요. 이 도구는 어두운 책상 위의 밝은 종이를 찾아 잘라요. 캡처에는 그런 책상이 없으니 화면 전체가 들어가요.</p>
+
+<p>시계, 앱 제목, 아래쪽 단추까지 한 칸을 나눠 쓰는 거예요. 그래서 캡처 3장을 사진 앱에서 영수증 부분만 잘라 다시 넣어 봤어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">캡처 속 영수증 폭</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">화면 그대로</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">잘라서</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">4장씩</td><td style="padding:10px;border:1px solid #e5e7eb;">약 55mm</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>92mm</b></td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">6장씩</td><td style="padding:10px;border:1px solid #e5e7eb;">약 54mm</td><td style="padding:10px;border:1px solid #e5e7eb;">60mm</td></tr>
+</table>
+
+<p>4장씩이면 1.7배 가까이 커졌어요. 용량은 4장씩 기준 635.6KB에서 657.8KB로 조금 늘었을 뿐이에요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/rcptpdf-ts-shot-ko.jpg" alt="앱 영수증 캡처를 그대로 넣은 칸과 영수증 부분만 잘라 넣은 칸 비교 - 4장씩에서 폭 55mm가 92mm로" width="760"></p>
+
+<p>💡 앱에서 영수증을 PDF 파일로 내려받았다면 이 도구에는 들어가지 않아요. 사진만 받거든요. 캡처를 쓰거나, 만든 PDF와 그 PDF를 PDF 합치기로 이어 붙이세요.</p>
+
+<h2>📦 회사 제출 용량: 1MB도, 300KB도 통과</h2>
+
+<p>정산 시스템이나 메일에 첨부 한도가 있다면 'PDF 용량 제한'에서 골라요. 6장씩에 표지까지 넣은 파일로 두 번 해 봤어요.</p>
+
+<ul>
+  <li>✅ <b>1MB 이하</b>: 594.0KB 그대로. 화면에 "이미 1MB 안에 들어가요 — 원래 화질 그대로예요."가 떴어요</li>
+  <li>✅ <b>직접 입력 300KB</b>: 287.5KB. "300KB에 맞추려고 페이지를 150dpi, JPG 화질 55%로 저장했어요."라고 나왔어요</li>
+</ul>
+
+<p>300KB 파일에서 제일 작은 글씨인 승인번호와 카드 끝자리를 확대해 봤어요. 글자 테두리가 조금 거칠어졌을 뿐 잘 읽혔어요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/rcptpdf-ts-limit-ko.jpg" alt="영수증 PDF를 300KB로 만든 결과 화면과 승인번호를 원래 화질과 300KB에서 확대한 비교" width="760"></p>
+
+<p>사진 12장을 그대로 메일에 붙이면 26.6MB예요. 메일 서비스마다 일반 첨부 한도가 달라서, 넘으면 대용량 첨부로 바뀌기도 해요.</p>
+
+<p>서비스별 숫자는 사이트에 정리한 <a href="https://pdfslimio.com/ko/guides/mail-attachment-size-limit.html">메일 첨부파일 용량 제한</a>에서 볼 수 있어요. 영수증은 PDF 하나로 묶어 보내는 쪽이 받는 사람도 편해요.</p>
+
+<h2>⚖️ 3만원 넘는 간이영수증, 받아 줄까</h2>
+
+<p>정산 담당자가 "3만원 넘는 건 카드 전표로 주세요"라고 하는 데는 법령 근거가 있어요.</p>
+
+<p>법인세법 제116조는 법인이 사업자에게 물건이나 서비스를 사고 돈을 낼 때 받아 둘 증명서류를 정해 두었어요.</p>
+
+<ul>
+  <li>💳 신용카드 매출전표 (직불카드 등 포함)</li>
+  <li>🧾 현금영수증</li>
+  <li>📄 세금계산서</li>
+  <li>📄 계산서</li>
+</ul>
+
+<p>예외는 시행령 제158조에 있어요. 건당 거래금액이 부가세를 포함해 <b>3만원 이하</b>면 이 서류가 아니어도 돼요.</p>
+
+<p>법인이 3만원 넘는 거래에서 이 서류를 받지 않으면 법인세법 제75조의5에 따라 그 금액의 2%를 가산세로 내야 해요. 회사가 내는 돈이라 정산 때 까다롭게 보는 거예요.</p>
+
+<p>개인사업자에게도 소득세법 시행령 제208조의2에 같은 3만원 기준이 있어요.</p>
+
+<p>💡 그러니 회사 돈으로 3만원 넘게 쓸 때는 카드로 내거나, 현금이면 현금영수증을 받아 두세요. 이번 예시의 간이영수증은 25,000원이라 기준 안쪽이에요.</p>
+
+<h2>🗃️ 종이 영수증, PDF 만들고 버려도 될까</h2>
+
+<p>PDF를 만들고 나면 종이 뭉치를 버리고 싶어지죠. 법령에 적힌 것부터 볼게요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">법령</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">내용</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">국세기본법 제85조의3</td><td style="padding:10px;border:1px solid #e5e7eb;">장부와 증거서류는 법정신고기한이 지난 날부터 <b>5년</b> 보존</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">법인세법 시행령 제158조</td><td style="padding:10px;border:1px solid #e5e7eb;">법인이 받은 현금영수증·신용카드 매출전표는 따로 보관하지 않아도 됨</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">소득세법 시행령 제208조의2</td><td style="padding:10px;border:1px solid #e5e7eb;">개인사업자는 현금영수증, 국세청 현금영수증 홈페이지에 사업용으로 등록한 카드의 매출전표를 보관하지 않아도 됨</td></tr>
+</table>
+
+<p>카드 전표와 현금영수증은 법령이 따로 보관하지 않아도 된다고 정해 둔 쪽이에요. 간이영수증처럼 그 밖의 종이는 5년 보존 대상이고요.</p>
+
+<p>📂 내 컴퓨터의 PDF가 종이를 대신하는지는 법령이 따로 정해 두었어요. 국세기본법 제85조의3은 전자화문서로 바꿔 공인전자문서센터에 보관한 경우를 갖춘 것으로 봐요.</p>
+
+<p>직원이라면 판단은 회사 몫이에요. 원본을 내라고 하면 그대로 내세요. 내 쪽에 PDF를 남겨 두면 "그 영수증 어디 있죠?"에 바로 답할 수 있어요.</p>
+
+<h2>🙋 자주 묻는 질문</h2>
+
+<p><b>Q. 종이 카드 전표를 잃어버렸어요.</b><br>👉 법인세법 시행령 제158조에 관련 조항이 있어요. 카드사에서 받은 월별 이용대금명세서를 보관하면 매출전표를 보관한 것으로 본다고 해요. 그걸로 대신해도 되는지 회사에 먼저 물어보세요.</p>
+
+<p><b>Q. 영수증 순서를 날짜대로 맞추고 싶어요.</b><br>👉 목록 위 '파일 날짜순 정렬'을 누르면 파일 날짜 순서로 한 번에 정렬돼요. 캡처와 사진이 섞여 있으면 마지막에 ▲ ▼로 한 번 더 확인하세요.</p>
+
+<p><b>Q. 표지 금액은 자동으로 읽히나요?</b><br>👉 아니요, 직접 적어요. 대신 표의 번호가 영수증 모서리 번호와 같아서 맞춰 보기 쉬워요.</p>
+
+<p>정리하면 사진과 캡처는 섞어서 한 번에 올리면 돼요. 긴 영수증이 많으면 6장씩, 3만원 넘는 건 카드 전표부터 챙기세요. 바로 해 보려면 <a href="https://pdfslimio.com/ko/receipt-to-pdf.html?target=1MB">영수증 PDF 만들기 (1MB 이하로 열기)</a>를 눌러 보세요. 올해 정산은 한 파일로 깔끔하게 끝내세요! 📨</p>
+
+<p style="color:#888;font-size:13px;">출처: 국가법령정보센터 법인세법 제75조의5·제116조, 법인세법 시행령 제158조, 소득세법 제160조의2, 소득세법 시행령 제208조의2, 국세기본법 제85조의3(모두 2026년 12월 9일 시행 중인 조문을 읽음). 회사마다 정산 규정이 다르니 사내 안내가 먼저예요. 글의 영수증·캡처·가게 이름·금액은 모두 실험용으로 만든 가상 예시이고, 결과는 사진에 따라 달라질 수 있어요. 이번에 쓴 SlimIO는 제가 혼자 만들어 무료로 운영하는 도구예요. 정산하다 막히는 곳이 있으면 댓글로 알려 주세요! 🛠</p>

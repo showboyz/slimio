@@ -27,6 +27,7 @@ TOOLS = {   # page → (headline, button); wording follows each page's own h1/ti
     'ko/organize.html': ('🗂️ PDF 페이지 순서, 보면서 바꾸기', 'PDF 순서 바꾸러 가기 →'),
     'ko/split.html': ('✂️ PDF에서 필요한 페이지만 나누기', 'PDF 나누러 가기 →'),
     'ko/stamp-image.html': ('🔴 도장 이미지, 배경 없이 깔끔하게', '도장 이미지 만들기 →'),
+    'ko/neis-byte-counter.html': ('🧮 나이스 바이트 계산기, 엔터 1바이트', '생기부 바이트 세러 가기 →'),
 }
 
 def box(url, eyebrow, headline, button):

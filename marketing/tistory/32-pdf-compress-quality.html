@@ -1,0 +1,203 @@
+<!--
+티스토리 글 #32 — PDF 화질 안 깨지게 용량 줄이는 원리 (글자형/그림형 구별·A4 픽셀 계산·10pt 글자 픽셀·JPEG 품질·글꼴 서브셋·목표 KB를 한 쪽 몫으로)
+제목: 🔬 PDF 용량 줄이는 방법, 글자 화질 안 깨지는 원리 (dpi·JPEG 품질·목표 KB별로 다른 점)
+태그: PDF 용량 줄이기, PDF 용량 줄이는 방법, PDF파일 용량 줄이는 방법, PDF파일 크기 줄이기, PDF 크기 줄이기, PDF 압축하기, PDF 압축, PDF파일 압축, PDF 용량 줄이기 사이트
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-09 확인, 원문 텍스트: scratchpad r1209/ts/32/src/, 라이브 페이지: r1209/ts/32/live/)
+  ① Ghostscript 공식 문서 「High Level Devices」 https://ghostscript.readthedocs.io/en/latest/VectorDevices.html — -dPDFSETTINGS "/screen selects low-resolution output … /ebook selects medium-resolution output … /printer selects output similar to the Acrobat Distiller "Print Optimized"", 표(default·screen·ebook·printer·prepress) ColorImageResolution 72·72·150·300·300, GrayImageResolution 같음, SubsetFonts true(모두 =). 참고: 같은 표에서 DownsampleColorImages는 printer·prepress가 false — 글에는 '해상도 값'만 씀
+  ② Adobe Acrobat 도움말 「Reduce PDF file size with advanced options」 https://helpx.adobe.com/acrobat/desktop/create-documents/optimize-pdfs/advance-size-reduction.html (Last updated Oct 28, 2026) — "Images: Reduce file size by downsampling and compressing images." "Fonts: Reduce file size by unembedding or subsetting the fonts."
+  ③ jpeg.org 「Overview of JPEG 1」 https://jpeg.org/jpeg/ — "the well-known Huffman-coded DCT based lossy image format", "many options for encoding photographic images"
+  ④ SlimIO 사이트 공개 측정값(서버 압축 새 실험 없음, 가이드에서 인용):
+     - ko/guides/iphone-mac-pdf-size.html(2026-10-11): 글자 위주 보고서 4쪽 101KB → SlimIO 선명하게 균형 58KB(−43%), 맥 미리보기 '파일 크기 줄이기' 667KB(6.6배, "한글 글자가 전부 선으로 그린 도형"), 서류 사진 3쪽 7.1MB. 필터 설정 "이미지를 1인치당 144픽셀로 … JPEG 품질 0.7", "미리보기로 줄인 쪽은 글자 가장자리에 사각형 모양의 압축 자국이 조금 생겼어요"
+     - ko/guides/mail-attachment-size-limit.html(2026-10-16): 재직증명서 아랫부분 약 7pt 글씨, 2MB(150dpi) "살짝 뭉개지지만 읽는 데 지장이 없어요", 1MB(쪽 전체 약 108dpi 이미지) "흐릿해지기 시작해요"
+     - ko/guides/pdf-size-test.html(2026-10-30·11-01): 3쪽 가상 스캔 3.61MB — 50KB 46.5KB(한 쪽 15.5KB, 약 40dpi 이미지, 본문 뭉개짐) / 100KB 95.6KB(31.9KB, 약 50dpi, 읽을 수 있지만 조금 흐림) / 200KB 186.3KB(62.1KB, 약 72dpi, 선명) / 500KB 477.8KB(159.3KB, 쪽 유지·그림 100dpi, 아주 선명), "그림 속 글씨는 영어예요"
+  ⑤ 도구 화면·동작(라이브 https://pdfslimio.com/ko/?notrack 와 /i18n/ko.js?v=6390bf08·/target.js?v=0e2c5c50 를 curl, 저장소 public/과 같음): '선명하게' 압축 정도 "가장 작게 — 이미지 72dpi"·"균형 (추천) — 이미지 150dpi"·"고화질 — 이미지 300dpi". 용량별 페이지 결과 문구 "페이지는 그대로 두고 안의 이미지만 줄였어요. 문서에 글자가 있다면 선명하고 복사도 그대로 돼요." / "{size}에 맞추려고 페이지를 약 {dpi}dpi 이미지로 바꿨어요. 글자는 더 이상 선택·복사되지 않아요." target.js 주석 "At each one we take the highest JPEG quality that fits, but not below that scale's floor — below it a smaller resolution at better quality looks cleaner than blocky JPEG."
+  ⑥ 계산(직접): A4 210×297mm = 8.27×11.69in → 300dpi 2480×3508(8,699,840), 150dpi 1240×1754(2,174,960, 25%), 100dpi 827×1169(966,763, 11.1%), 72dpi 595×842(500,990, 5.8%). 휴대폰 4032×3024를 A4 너비에: 3024÷8.27 ≈ 366dpi. 10pt = 10/72in → 300dpi 41.7px, 150 20.8, 100 13.9, 72 10.0. 7pt → 150dpi 14.6px, 108dpi 10.5px. '를' 가로획 7개(ㄹ3·ㅡ1·ㄹ3)+틈 6 = 13px
+수요: 다음(Daum) 자동완성 2026-12-09 — 'pdf 용량' → pdf 용량 줄이기·pdf 용량 줄이는 방법·pdf 용량 줄이기 사이트·pdf파일 용량 줄이는 방법·pdf 용량 줄이는 프로그램·한pdf/알pdf/어도비 pdf 용량 줄이기·무료 pdf 용량 줄이기·pdf파일 용량 줄이기 / 'pdf 압축' → pdf 압축·pdf 압축 프로그램·pdf 압축하기·pdf파일 압축·pdf 파일 압축하기 / 'pdf 파일 크기' → pdf파일 크기 줄이기·pdf파일 크기 줄이는 방법 / 'pdf 크기 줄이기' → pdf 크기 줄이기. 'pdf 화질'·'pdf 압축 화질'·'pdf 해상도'·'pdf 압축 원리'·'pdf dpi'·'스캔 pdf 용량'·'pdf 글자 깨짐'은 자동완성 없음(원리는 본문으로, 제목 앞쪽은 '용량 줄이는 방법')
+이 글만의 쓸모: 티스토리 #03(따라 하기)·가이드 pdf-compression-explained(두 방식·dpi 설정표)·pdf-size-test(목표별 결과)와 달리, '왜'를 숫자로 계산 — 글자형/그림형 구별법(끌어 보기·한 쪽당 용량), A4 픽셀 수, 10pt 한글 '를'에 남는 픽셀(13픽셀 선), JPEG 품질을 dpi와 다른 손잡이로 분리, 글꼴 서브셋, 목표 KB를 '한 쪽 몫'으로 나눠 읽는 법
+겹침 점검: 티스토리 #03, 가이드 pdf-compression-explained·pdf-size-test·iphone-mac-pdf-size·mail-attachment-size-limit 읽고 제목·순서·예시·문장·그림 새로 씀(네이버 #07 아이폰·맥 PDF·#25 갤럭시·윈도우 PDF 압축 등 나머지 원고와 이번 원고들은 overlap_wt.py로 견줌, 0%). 링크: 도구 ko/ 글자 링크 2개 + 가이드 2개(pdf-compression-explained, pdf-size-test) + 버튼 1개. 우리 티스토리 옛 글 링크 없음(머리말에 주소 적힌 글 없음)
+실험: 하지 않음(서버 압축 /api/compress 금지). 그림 속 픽셀 글자·JPEG 예시는 원리 설명용으로 카드 HTML 안에서 Chrome canvas로 그린 것(SlimIO 결과 아님, 본문·그림에 표기). 용량 수치는 모두 사이트 가이드의 기존 측정값 인용
+이미지: pdfwhy-ts-hero.jpg(새 1200×630 87.8KB — 남색 바탕, 'PDF 용량 줄이기, 글자가 깨지는 진짜 이유', 오른쪽 '를' 150dpi 21픽셀 vs 72dpi 10픽셀 확대 타일), pdfwhy-ts-pixels-ko.jpg(새 1200×805 96.5KB — 'dpi 절반 → 픽셀은 4분의 1' A4 픽셀 막대 300/150/100/72dpi + 휴대폰 사진 약 366dpi), pdfwhy-ts-glyph-ko.jpg(새 1200×819 100.1KB — 10pt '를' 42/21/14/10픽셀 4칸, '13개보다 적으면 획끼리 붙기 시작'), pdfwhy-ts-jpeg-ko.jpg(새 1200×903 128.1KB — '번호 1209' 21픽셀을 JPEG 품질 0.9/0.5/0.1로 저장해 6배 확대), pdfwhy-ts-budget-ko.jpg(새 1200×649 96.3KB — '목표 KB ÷ 쪽수 = 한 쪽 몫' 15/30/60KB 띠 + 예시 2줄, SlimIO 측정 출처 표기). 그림 HTML: scratchpad r1209/ts/32/img/
+버튼: cta.py(2026-12-09) — ko/ 상자 1개, 첫 도구 링크가 있는 'dpi' 구간 끝(픽셀 그림 아래, '🔠 글자 하나에' 소제목 바로 위)
+겹침 수치: overlap_wt.py(2026-12-09, 버튼 넣은 뒤) 12단어 최대 0.7% 티스토리 #03(cta.py 버튼 상자 문구뿐 — 같은 ko/ 버튼) — 그 밖 0%(사이트 가이드 pdf-compression-explained·pdf-size-test·iphone-mac-pdf-size 포함) / 8단어 최대 1.0% #03(버튼 상자 문구뿐), 그 밖 0%
+예약: 제안 2026-12-16(수) 08:00 — 미예약
+대표이미지: pdfwhy-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/pdfwhy-ts-hero.jpg" alt="PDF 용량 줄이는 원리 - 10pt 글자 '를'을 150dpi 21픽셀과 72dpi 10픽셀로 그려 확대한 비교" width="760"></p>
+
+<p>PDF를 줄였더니 어떤 파일은 멀쩡하고, 어떤 파일은 글씨가 번져 버리죠. 🤔</p>
+
+<p>같은 '용량 줄이기'인데 결과가 갈리는 데는 까닭이 있어요. 줄이는 동안 무엇이 바뀌는지 알면 미리 피할 수 있어요.</p>
+
+<p>그래서 이번엔 버튼 누르는 순서 대신 원리를 숫자로 풀었어요. dpi, JPEG 품질, 글꼴, 그리고 목표 KB예요.</p>
+
+<p>계산은 제가 직접 했어요. 용량 수치는 SlimIO가 사이트에 공개한 측정값(2026년 10~11월)을 옮겼어요.</p>
+
+<div style="background:#f5f3ff;border-left:4px solid #6d28d9;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 무게는 거의 다 PDF 속 그림(사진·스캔)에서 와요. 타이핑한 글자는 그림으로 바뀌지 않는 한 <b>깨지지 않아요</b><br>
+2️⃣ 스캔 글씨의 선명도는 dpi와 JPEG 품질이 정해요. dpi를 절반으로 내리면 픽셀은 <b>4분의 1</b>이에요<br>
+3️⃣ 목표 KB를 쪽수로 나눠 보세요. SlimIO 측정에선 한 쪽에 <b>60KB</b> 넘게 남을 때 스캔 글씨가 선명했어요
+</div>
+
+<h2>🔍 내 PDF는 '글자형'일까 '그림형'일까</h2>
+
+<p>먼저 내 파일이 어느 쪽인지 알아야 해요. PDF 속 글자는 두 가지 모습으로 들어 있거든요.</p>
+
+<ul>
+  <li>✍️ <b>글자형</b>: 한글·워드·엑셀에서 'PDF로 저장'한 파일이에요. 글자가 글꼴 정보로 들어 있어요</li>
+  <li>📷 <b>그림형</b>: 휴대폰으로 찍거나 스캐너로 뜬 파일이에요. 쪽 하나가 통째로 사진 한 장이에요</li>
+</ul>
+
+<p>구별은 간단해요. PDF를 열고 본문 글자를 마우스로 끌어 보세요. 한 글자씩 파랗게 잡히면 글자형이에요.</p>
+
+<p>쪽 전체가 한 덩어리로 잡히거나 아무것도 안 잡히면 그림형이에요. 이때는 글씨도 결국 픽셀이에요.</p>
+
+<p>예외도 있어요. 스캔 앱이 글자 인식(OCR)을 덧붙인 PDF는 끌면 잡히지만, 눈에 보이는 글씨는 여전히 그림이에요. 크게 확대해서 글자 가장자리가 네모 픽셀로 깨지면 그림형이라고 보면 돼요.</p>
+
+<p>용량을 쪽수로 나눠 봐도 감이 와요. SlimIO가 시험용으로 만든 파일 두 개를 견주면 차이가 뚜렷해요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">시험용 PDF</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">전체</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">한 쪽당</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">글자 위주 보고서 4쪽 (브라우저에서 저장)</td><td style="padding:10px;border:1px solid #e5e7eb;">101KB</td><td style="padding:10px;border:1px solid #e5e7eb;">약 25KB</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">휴대폰으로 찍은 서류 사진 3쪽</td><td style="padding:10px;border:1px solid #e5e7eb;">7.1MB</td><td style="padding:10px;border:1px solid #e5e7eb;">약 2.4MB</td></tr>
+</table>
+
+<p>한 쪽이 수백 KB에서 MB 단위라면 안에 그림이 들었다는 뜻이에요. 줄일 거리가 많은 파일이죠.</p>
+
+<h2>📐 dpi를 반으로 줄이면 왜 4분의 1이 될까</h2>
+
+<p>그림형 PDF의 용량은 픽셀 수가 좌우해요. dpi는 종이 1인치(2.54cm)에 픽셀을 몇 개 늘어놓느냐는 뜻이에요.</p>
+
+<p>A4 한 장(210×297mm)에 들어가는 픽셀을 계산해 봤어요. 가로와 세로가 같이 줄어서 dpi가 절반이면 픽셀은 4분의 1이에요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">dpi</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">A4 한 장 픽셀</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">300dpi와 견주면</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">300</td><td style="padding:10px;border:1px solid #e5e7eb;">2480×3508, 약 870만</td><td style="padding:10px;border:1px solid #e5e7eb;">100%</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">150</td><td style="padding:10px;border:1px solid #e5e7eb;">1240×1754, 약 217만</td><td style="padding:10px;border:1px solid #e5e7eb;">25%</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">100</td><td style="padding:10px;border:1px solid #e5e7eb;">827×1169, 약 97만</td><td style="padding:10px;border:1px solid #e5e7eb;">11%</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">72</td><td style="padding:10px;border:1px solid #e5e7eb;">595×842, 약 50만</td><td style="padding:10px;border:1px solid #e5e7eb;">6%</td></tr>
+</table>
+
+<p>요즘 휴대폰 사진은 약 1,200만 화소(4032×3024)예요. 이걸 A4 너비에 꽉 채우면 <b>약 366dpi</b>가 돼요.</p>
+
+<p>인쇄용으로 흔히 쓰는 300dpi보다도 촘촘해요. 화면에서 서류를 읽기엔 남아도는 픽셀이 많은 셈이에요.</p>
+
+<p>파일 크기가 픽셀 수에 딱 비례하지는 않아요. 그래도 방향은 같아서, 해상도를 한 단계 내리는 게 가장 큰 손잡이예요.</p>
+
+<p><a href="https://pdfslimio.com/ko/">SlimIO PDF 용량 줄이기</a>의 '선명하게' 방식도 이 숫자로 단계를 나눠요. 가장 작게 72dpi, 균형 150dpi, 고화질 300dpi예요.</p>
+
+<p>이 방식이 쓰는 Ghostscript의 공식 문서 표에도 같은 해상도 값이 있어요. 화면용 /screen 72, 전자책용 /ebook 150, 인쇄용 /printer 300이에요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/pdfwhy-ts-pixels-ko.jpg" alt="dpi 절반이면 픽셀은 4분의 1 - A4 한 장 픽셀 수 300dpi 약 870만, 150dpi 약 217만, 100dpi 약 97만, 72dpi 약 50만" width="760"></p>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">📄 PDF 용량 줄이기, 글자는 선명하게</p>
+<a href="https://pdfslimio.com/ko/" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">PDF 용량 줄이러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>🔠 글자 하나에 픽셀이 몇 개 남을까</h2>
+
+<p>그럼 스캔 속 글씨는 몇 dpi까지 버틸까요? 서류 본문에 흔한 10pt 글자로 계산해 봤어요.</p>
+
+<p>1pt는 1/72인치라서 10pt는 약 3.5mm예요. 여기에 dpi를 곱하면 글자 한 자의 세로 픽셀이 나와요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">dpi</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">10pt 글자 세로 픽셀</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">300</td><td style="padding:10px;border:1px solid #e5e7eb;">약 42</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">150</td><td style="padding:10px;border:1px solid #e5e7eb;">약 21</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">100</td><td style="padding:10px;border:1px solid #e5e7eb;">약 14</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">72</td><td style="padding:10px;border:1px solid #e5e7eb;">약 10</td></tr>
+</table>
+
+<p>한글은 이 픽셀이 특히 빠듯해요. '를'을 보면 가로획이 위에서 아래로 7개 쌓여 있어요(ㄹ 3개, ㅡ 1개, 받침 ㄹ 3개).</p>
+
+<p>획 7개와 그 사이 틈 6개에 1픽셀씩만 줘도 <b>13픽셀</b>이 필요해요. 72dpi의 10픽셀로는 획이 서로 붙을 수밖에 없어요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/pdfwhy-ts-glyph-ko.jpg" alt="10pt 글자 '를'을 300dpi 42픽셀, 150dpi 21픽셀, 100dpi 14픽셀, 72dpi 10픽셀로 그려 같은 크기로 확대한 원리 예시" width="760"></p>
+
+<p>그림은 원리를 보이려고 브라우저로 글자를 각 픽셀 높이에 맞춰 그린 예시예요. SlimIO로 줄인 결과는 아니에요.</p>
+
+<p>실제 측정도 이 계산과 맞았어요. SlimIO가 10월 16일 메일 첨부 실험에서 약 7pt 글씨를 견줘 봤거든요.</p>
+
+<p>150dpi에서는 살짝 부드러워도 읽혔어요.</p>
+
+<p>쪽 전체가 약 108dpi 그림이 된 결과에서는 흐려지기 시작했어요. 7pt면 150dpi에서 약 15픽셀, 108dpi에서 약 <b>10픽셀</b>이에요.</p>
+
+<p>그러니 내 서류에서 가장 작은 글씨를 기준으로 잡으세요. 발급번호나 금액처럼 작게 찍힌 숫자 칸이 보통 먼저 무너져요.</p>
+
+<h2>🎨 JPEG 품질은 또 하나의 손잡이</h2>
+
+<p>dpi가 픽셀의 '개수'라면, JPEG 품질은 픽셀 하나하나를 얼마나 '꼼꼼히' 적어 두느냐예요.</p>
+
+<p>JPEG은 사진을 담으려고 만든 손실 압축이에요. 품질을 낮출수록 원래 색과 조금씩 다른 값으로 저장해요.</p>
+
+<p>사진에서는 티가 잘 안 나요. 하지만 흰 종이에 검은 글씨처럼 경계가 또렷한 곳엔 <b>얼룩과 네모 자국</b>이 번져요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/pdfwhy-ts-jpeg-ko.jpg" alt="같은 픽셀 수의 글씨 '번호 1209'를 JPEG 품질 0.9, 0.5, 0.1로 저장해 6배 확대한 원리 예시 - 낮을수록 글자 주변 얼룩" width="760"></p>
+
+<p>이것도 브라우저의 JPEG 저장으로 만든 예시예요. 픽셀 수는 셋 다 같고 품질만 달라요.</p>
+
+<p>SlimIO가 10월에 맥 미리보기의 '파일 크기 줄이기'를 시험했을 때도 비슷했어요. 이 필터는 사진을 144ppi·JPEG 품질 0.7로 다시 저장해요. 그 결과 글자 가장자리에 네모난 압축 자국이 조금 생겼어요.</p>
+
+<p>그래서 SlimIO의 용량별 페이지는 쪽을 그림으로 바꿔야 할 때 품질을 바닥까지 내리지 않아요. 해상도마다 하한을 두고, 더 내려야 하면 해상도를 한 단계 낮춰요.</p>
+
+<p>네모 자국이 낀 글씨보다 조금 작아도 깨끗한 글씨가 읽기 편하다고 보고 정한 순서예요.</p>
+
+<h2>🔤 글자형 PDF가 무거울 땐 글꼴</h2>
+
+<p>글자형 PDF에도 숨은 무게가 있어요. 다른 컴퓨터에서도 모양이 똑같도록 글꼴을 파일 안에 싣고 다니거든요.</p>
+
+<p>한글 글꼴은 글자 수가 많아서 통째로 넣으면 커져요. 그래서 문서에 실제로 쓰인 글자만 남기는 '서브셋'을 써요.</p>
+
+<p>Adobe도 공식 도움말에서 글꼴을 빼거나 서브셋으로 줄이는 것을 용량 줄이는 방법으로 꼽아요. Ghostscript 문서 표에선 서브셋(SubsetFonts)이 기본으로 켜져 있어요.</p>
+
+<p>SlimIO 측정(2026년 10월)에서 글자 위주 4쪽 보고서는 101KB에서 <b>58KB</b>가 됐어요. 사진이 없어도 43% 줄었어요.</p>
+
+<p>반대로 맥 미리보기 필터는 같은 파일을 667KB로 키웠어요. 한글이 선으로 그린 도형으로 바뀌어 복사도 검색도 안 됐어요.</p>
+
+<p>글자가 그림이나 도형이 되면 용량도, 선명함도 손해일 수 있다는 예예요. 두 압축 방식의 차이는 <a href="https://pdfslimio.com/ko/guides/pdf-compression-explained.html">PDF 압축 원리 가이드</a>에 표로 정리해 뒀어요.</p>
+
+<h2>🎯 목표 KB는 '한 쪽 몫'으로 나눠 보기</h2>
+
+<p>원서처럼 '300KB 이하'가 정해져 있다면 계산을 하나 더 해요. 목표를 쪽수로 나누면 한 쪽이 쓸 수 있는 몫이 나와요.</p>
+
+<p>SlimIO는 3쪽짜리 가상 스캔(3.61MB)을 목표마다 줄여 글씨를 비교했어요(2026년 10월 30일·11월 1일). 한 쪽 몫으로 다시 묶으면 이래요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">한 쪽 몫 (목표)</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">그때 한 일</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">글씨</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">약 15KB (50KB)</td><td style="padding:10px;border:1px solid #e5e7eb;">쪽 전체를 약 40dpi 그림으로</td><td style="padding:10px;border:1px solid #e5e7eb;">본문 뭉개짐</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">약 32KB (100KB)</td><td style="padding:10px;border:1px solid #e5e7eb;">약 50dpi 그림으로</td><td style="padding:10px;border:1px solid #e5e7eb;">읽히지만 흐림</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">약 62KB (200KB)</td><td style="padding:10px;border:1px solid #e5e7eb;">약 72dpi 그림으로</td><td style="padding:10px;border:1px solid #e5e7eb;">선명</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">약 159KB (500KB)</td><td style="padding:10px;border:1px solid #e5e7eb;">쪽은 두고 안의 그림만 100dpi</td><td style="padding:10px;border:1px solid #e5e7eb;">아주 선명</td></tr>
+</table>
+
+<p>목표가 작을수록 안의 그림만 줄여서는 안 들어가요. 그러면 쪽 전체가 그림이 되고, 그때부터 글자 선택도 안 돼요.</p>
+
+<p>예를 들어 100KB에 5쪽이면 한 쪽 몫은 20KB예요. 뭉개지는 쪽에 가까우니 필요 없는 쪽을 빼거나 나눠 내는 게 먼저예요.</p>
+
+<p>300KB에 2쪽이면 150KB씩이라 넉넉해요. 다만 이 측정 문서의 글씨는 영어였어요. 작은 한글이 많다면 한 칸쯤 여유를 두세요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/pdfwhy-ts-budget-ko.jpg" alt="목표 KB를 쪽수로 나눈 한 쪽 몫 - 약 15KB 본문 뭉개짐, 약 30KB 읽히지만 흐림, 60KB 이상 선명 (SlimIO 측정)" width="760"></p>
+
+<p>목표마다 실제로 잘라 본 글씨 그림은 <a href="https://pdfslimio.com/ko/guides/pdf-size-test.html">스캔 PDF 용량별 비교</a>에서 크게 볼 수 있어요.</p>
+
+<h2>✅ 줄인 뒤 10초 점검</h2>
+
+<ul>
+  <li>🔎 <b>가장 작은 숫자 키워 보기</b>: 200%로 확대해 날짜·금액·발급번호가 읽히는지 봐요</li>
+  <li>🖱 <b>다시 끌어 보기</b>: 글자형이었다면 여전히 한 글자씩 잡혀야 글자가 그대로 남은 거예요</li>
+  <li>📏 <b>한도에 딱 맞추지 않기</b>: 1KB를 1,024바이트로 세는 곳과 1,000바이트로 세는 곳이 있어요</li>
+</ul>
+
+<p>SlimIO의 용량별 페이지는 결과 아래에 무슨 일이 있었는지 적어 줘요. "페이지는 그대로 두고 안의 이미지만 줄였어요"라면 글자는 그대로예요.</p>
+
+<p>"페이지를 약 ○dpi 이미지로 바꿨어요"가 보이면 쪽이 그림이 된 거예요. 그 dpi를 위의 표와 견줘 보면 글씨 상태를 짐작할 수 있어요.</p>
+
+<p>정해진 목표가 없다면 <a href="https://pdfslimio.com/ko/">PDF 용량 줄이기</a>에서 추천으로 걸린 균형(150dpi)부터 해 보세요. 위 계산으로 10pt 글자에 약 21픽셀이 남는 단계예요.</p>
+
+<p>원리를 알고 나면 "왜 흐려졌지?"가 "몇 픽셀 남았지?"로 바뀌어요. 다음 PDF는 한 번에 맞추시길 바라요. 🍀</p>
+
+<p style="color:#888;font-size:13px;">출처: Ghostscript 공식 문서 「High Level Devices」(PDFSETTINGS 표), Adobe Acrobat 도움말 「Reduce PDF file size with advanced options」, jpeg.org 「Overview of JPEG 1」. 모두 2026년 12월 9일 확인 기준이에요. 용량 수치는 SlimIO 가이드에 공개한 측정값(2026년 10월 11일·16일, 10월 30일·11월 1일)이고 시험 문서는 모두 가상이에요. 픽셀·JPEG 그림은 원리를 보이려고 브라우저로 그린 예시예요. SlimIO는 제가 혼자 만들고 고치는 무료 도구예요. 줄였는데 글씨가 이상하면 댓글로 알려 주세요! 🛠</p>

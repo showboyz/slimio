@@ -1,0 +1,186 @@
+<!--
+티스토리 글 #39 — 정부24 증명서 PDF로 저장하기 (파일로 받는 길 3가지: 전자문서지갑 PDF·PC 인쇄 창 PDF 프린터·새 정부24 발급증명서 뷰어와 '다운로드파일 진본확인', 파일 없이 내는 보내기·1회 열람, 서명 든 가상 서류 합치기 실험)
+제목: 📄 정부24 주민등록등본 pdf 파일발급, 저장되는 길 3가지와 합치면 사라지는 것 (전자문서지갑 출력)
+태그: 정부24 주민등록등본 pdf, 주민등록등본 pdf 파일발급, 주민등록등본 인터넷발급 pdf, 등본 pdf, 정부24 전자문서지갑, 전자문서지갑 출력, 전자증명서 출력, 전자증명서 보내기, 가족관계증명서 pdf 저장, 정부24 pdf
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-09 확인, 원문 HTML·텍스트: ondine scratchpad r1209/ts/39/src/)
+  ① 전자문서지갑 자주묻는 질문 6쪽 https://dpaper.kr/bbs/faq/BbsFaqList.do?pageIndex=6 — "정부24 앱 → (우측 상단) 전체메뉴(≡) → 서비스 바로가기 → 전자증명서·공공마이데이터 → 발급내역 → 해당 증명서 열람 후 PDF 파일로 다운로드하여 출력이 가능합니다", "정부 전자문서지갑(https://dpaper.kr) → 나의 전자문서지갑 → 내증명서 → 해당 증명서 출력 또는 PDF 파일로 다운로드", "특정 증명서의 경우 발급기관의 요청에 따라 열람용으로만 다운로드가 가능하고 출력은 불가능할 수 있으니", 저장공간 권한 "휴대폰 설정 → 애플리케이션 → '정부24' 앱 검색 → 권한(저장공간) 허용", 지연 시 "카카오톡 > 더보기 > 지갑 > +발급 > 전자증명서 > 내증명서 > 증명서 선택 > 저장하기"·"네이버 앱 > 마이 > 신분증·신원인증 > 전자증명서 > 내보관함 > 증명서 선택 > 저장하기", 보관 위치 "안드로이드폰 : 내파일 폴더 / 아이폰 : 파일 폴더", "다운로드 시 설정한 6자리 숫자는 다운로드 이후 열람할 때 입력해야 하는 암호로 임의로 설정", "비밀번호가 필요하지 않는 경우 미설정 버튼", "설정한 6자리 비밀번호를 분실한 경우에는 기존 비밀번호를 확인할 수 없습니다", "Adobe Acrobat Reader에서만 진본 마크가 정상적으로 표시됩니다"(진본검증 플러그인)
+  ② 전자문서지갑 자주묻는 질문 7쪽 https://dpaper.kr/bbs/faq/BbsFaqList.do?pageIndex=7 — 보내기 "제출처로 등록되어 있는 행정ㆍ공공ㆍ금융기관, 전자문서지갑이 있는 법인 또는 개인", 열람번호 "제출기관의 수취 방식에 따라 다를 수 있습니다", 보내기 취소 "<현재상태 : 미확인 상태>인 경우에만 취소 가능", 1회 열람용 보내기 "열람 링크와 문서열람용번호(6자리)", "1회에 한해 열람", "문서 다운로드·인쇄·저장 기능은 제공되지 않으며", 유료 증명서 "1회 열람은 지원되지 않으며 보내기 하는 경우에는 1회만 제출", "팩스 발송은 지원하지 않습니다"
+  ③ 정부24 '정부24 다운로드파일 진본확인' https://plus.gov.kr/minwon/downloadConfirm/downloadConfirm — "정부24의 발급증명서 뷰어를 통해 다운로드한 파일의 진본을 검증하는 서비스입니다.", "다운로드 받았던 파일의 비밀번호 입력 후, '파일 첨부' 에 해당 파일을 업로드해 주시고 검증하기 버튼을 클릭해 주세요.", "파일 비밀번호 입력 (필수)", "다운로드 받을 시 생성한 비밀번호를 입력해 주세요.", "비밀번호는 2자리 이상 입력해 주세요", 파일 칸 accept=".pdf,application/pdf". 메뉴: 민원서비스 아래 '정부24 다운로드파일 진본확인', MyGOV → 나의 신청내역 → '전자증명서 내역'(/mypage/elPrdoc). gov.kr/portal/ntcItm 목록은 plus.gov.kr/portal/ntcmttr로 넘어감(새 정부24)
+  ④ 정부24 전자증명서 안내 https://plus.gov.kr/portal/custcntr/utztngd/elprdocgd — "주민등록등·초본, 가족관계증명서 등 민원서류 480여종을 전자증명서로 발급하고 있으며, 민간앱(네이버, 카카오, KB국민은행 등)에서도 90여종의 전자증명서를 발급 신청할 수 있습니다."
+  ⑤ 정부24 공지 2023.12.11 「Microsoft Edge 최신버전에서 정부24 증명서의 PDF 저장 방법 안내」 https://www.gov.kr/portal/ntcItm/99067 — "정상 PDF 저장 방법 인쇄 > 프린터 선택 > Microsoft Print to PDF 또는 인쇄 > 프린터 선택 > Hancom PDF", "사용불가(오류발생 PDF 저장 방법) 인쇄 > 프린터 선택 > PDF로 저장", "오류발생 버전 : Microsoft Edge 120.0.2210.61 버전", "'Microsoft Edge 자체 문제'"
+  ⑥ 정부24 공지 2021.09.15 「'민원발급불가' 또는 '발급불가' 프린터로 확인되는 경우 조치방법」 https://www.gov.kr/portal/ntcItm/79667 — "발급불가(공유) : 공유 프린터의 경우 발급이 불가능합니다.", "발급불가(포트오류) : 프린터의 포트가 'File'이나 'COM', 'PDF' 등으로 설정되어 있으면 불가로 확인됨.", "발급불가(토너로우)", "'발급불가(가상프린터)'… 보안 부분과 위변조 방지로 인해 파일로 저장하는 방법은 없기 때문에 발급불가로 확인되는 것임"
+  ⑦ 정부24 인터넷 발급문서 진위확인 https://www.gov.kr/mw/EgovPageLink.do?link=confirm/AA040_confirm_id — "온라인으로 발급받은 민원증명서를 수령한 기관/개인이 문서의 진위여부를 확인하는 서비스입니다.", "발급문서는 접수일 이후 90일까지 조회가 가능합니다.", 문서확인번호 입력
+  확인 못 한 것(글에 그렇게 씀): 발급증명서 뷰어 안의 다운로드 버튼 위치·대상 서류·비밀번호 규칙(로그인 화면이라 못 봄, 이 기능을 알리는 공지도 못 찾음 — 새 정부24 공지 목록은 화면이 스크립트로 그려져 1쪽만 봄), 2023년 엣지 공지 이후 바뀐 내용, 실제 전자증명서 PDF의 진본 구조(실험은 표준 PDF 전자서명으로만 함), 실제 증명서 PDF 용량
+수요: 다음(Daum) 자동완성 2026-12-09 (suggest.search.daum.net) — '정부24 pdf' → 정부24 pdf·정부24 주민등록등본 pdf / '주민등록등본 pdf' → 주민등록등본 pdf 파일발급·정부24 주민등록등본 pdf·민원24시 주민등록등본 pdf·주민등록등본 인터넷발급 pdf / '등본 pdf' → 등기부등본 pdf·등본 인터넷발급 pdf / '전자문서지갑' → 전자문서지갑 이란·출력·발급·정부24 전자문서지갑·주민등록등본 전자문서지갑·가족관계증명서 전자문서지갑·홈택스 전자문서지갑 / '전자증명서' → 전자증명서 보내기·발급·카카오 전자증명서·네이버 전자증명서·전자증명서 출력 / '가족관계증명서 pdf' → 가족관계증명서 pdf 저장·전자 가족관계증명서 pdf 모바일 저장 / '정부24' → 정부24 전자문서지갑·정부24 전자지갑. '정부24 pdf 저장'·'정부24 pdf 합치기'·'정부24 pdf 비밀번호'·'전자증명서 pdf'·'정부24 인쇄'는 자동완성 없음
+겹침 점검: 네이버 #29 정부24 PDF(두 길·6자리·미검증·서류별 표·합치기 주의 — 이 글은 세 번째 길(새 정부24 발급증명서 뷰어·다운로드파일 진본확인), 앱 다운로드 안 될 때(권한·카카오톡·네이버 앱), 파일 없이 내는 보내기·1회 열람·유료 증명서 1회, 서명 PDF 합치기 실험, 발급불가 프린터 4가지를 새로 다룸. 서류별 비용 표·졸업증명서 가격은 뺌), 티스토리 #14(PDF 비밀번호 해제·서명 실험은 '풀기' — 이 글은 '합치기'), #17(합치기 일반), #20~#25(서류별 발급), 가이드 gov24-pdf-save(두 길 비교·6자리·진본/미검증·프린터·합치기 원칙 — 글자 링크 1번으로 넘김, 같은 문장 안 씀). 제목·순서·예시·문장·그림 모두 새로 씀
+실험: 2026-12-09 17:49 KST, 실제 https://pdfslimio.com/ko/merge.html?notrack, playwright-core + Chrome headless, 화면 400×860(휴대폰 폭), 1번 실행(남은 횟수 20/20 → 19/20), 페이지 오류 0, /api/compress 호출 없음(/api/check·/api/consume만) (scratchpad r1209/ts/39/exp/run.mjs·results.json). 가짜 문서 2개(이름 '김예시', 문서확인번호 0000-0000-0000-0000(예시), 'SAMPLE · 가상 예시' 워터마크, 정부 상징 없음, docs/*.html → Chrome PDF) 각각에 테스트 인증서(자체 서명 'SlimIO TEST signer (sample only)')로 pyHanko 전자서명(exp/sign39.py): 등본(가상) 1쪽 118,368바이트(115.6KB), 졸업증명서(가상) 1쪽 83,181바이트(81.2KB), pyHanko 검사(exp/verify39.py, 테스트 인증서를 신뢰 루트로) 두 파일 모두 intact=True·valid=True·coverage ENTIRE_FILE·modification NONE. 합치기 결과(화면) "합친 파일 2 · 전체 페이지 2 · 합친 파일 크기 96.3 KB", 받은 slimio_merged.pdf 98,601바이트 → pyHanko signatures=0, AcroForm 없음, 1쪽 글자에 '문서확인번호0000-0000-0000-0000(예시)' 그대로 추출됨
+이미지: gov24pdf-ts-hero.jpg(새, 1200×630 62.7KB — 연한 세이지 #e2efe5·짙은 초록 #14532d·주황 '3가지', 왼쪽 제목 '정부24 증명서'/'PDF로 받는 길 3가지'/'합치기 전에 꼭 볼 것까지', 오른쪽 세 길 카드 세로로 ① 전자문서지갑 ② PC 인쇄 창 ③ 발급증명서 뷰어 — 같은 날 쓴 #38 mailcap(복숭아색·가로 세 칸)과 색·배치 다르게), gov24pdf-ts-routes-ko.jpg(새, 1200×560 93.7KB — 세 길별 카드: 6자리 선택·'미설정' / MS Print to PDF ○·엣지 'PDF로 저장' ✕ / 받을 때 비밀번호·다운로드파일 진본확인, 공식 안내 정리 그림·실제 화면 아님), gov24pdf-ts-send-ko.jpg(새, 1200×496 78.0KB — 짙은 초록 바탕, 보내기 vs 1회 열람용 보내기, 유료 증명서 1회), gov24pdf-ts-merge-ko.jpg(새, 1200×713 102.3KB — 가상 등본·졸업증명서 썸네일 '서명 ✓' → 실제 합치기 결과 화면 96.3KB → '서명 2개 → 0개'·'문서확인번호는 남음'). 중요 글자 44~86px(보조 줄 22~38px), 얼굴 없음, 정부 로고·실제 정부24 화면 캡처 없음(도구 화면만 실제 캡처). 모두 Read로 열어 확인. 그림 HTML: scratchpad r1209/ts/39/cards/
+겹침 수치: (2026-12-09, scratchpad r1209/ts/overlap_wt.py — 네이버·티스토리 원고 전체·사이트 가이드·이번 워크트리 원고 30~41 비교) 버튼 상자 포함 12단어 최대 0.7% tistory/17-pdf-merge(겹친 건 버튼 상자 문구), 0.6% #25, 0.4% #14(출처 줄 끝 'SlimIO는 제가 직접 만든…'), 0.3% 네이버 #29(공지 제목) / 8단어 최대 1.5% #17(버튼 상자), 1.0% #25, 0.9% #14, 0.7% 네이버 #29, 가이드 gov24-pdf-save 0.6%. 버튼 상자 빼면 12단어 0.4%(#14)·8단어 0.9%(#14)
+예약: 제안 2027-01-01(금) 08:00 — 미예약
+대표이미지: gov24pdf-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/gov24pdf-ts-hero.jpg" alt="정부24 증명서를 PDF로 받는 길 3가지 - 전자문서지갑, PC 인쇄 창의 PDF 프린터, 발급증명서 뷰어 다운로드" width="760"></p>
+
+<p>새해 첫 주, 입사 서류나 장학금 안내문에 <b>"등본은 PDF로 올려 주세요"</b> 같은 줄이 꼭 보여요. 🗂️</p>
+
+<p>그런데 정부24에서 발급을 누르면 인쇄 창부터 떠요. 프린터도 없고, 파일은 어떻게 남기는지 막막하죠.</p>
+
+<p>2026년 12월 9일에 정부24 화면과 전자문서지갑 자주 묻는 질문을 다시 읽었어요. 파일로 남기는 길은 세 갈래였어요.</p>
+
+<p>서명이 든 가상 서류 두 장을 실제로 합쳐서, 무엇이 남고 무엇이 사라지는지도 확인했어요. 📝</p>
+
+<div style="background:#ecfdf5;border-left:4px solid #047857;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 파일로 받는 길은 <b>3가지</b>: 전자문서지갑 PDF, PC 인쇄 창의 PDF 프린터, 정부24 발급증명서 뷰어<br>
+2️⃣ 제출처가 전자문서지갑으로 받는 곳이면 <b>보내기</b>로 끝나요. 파일을 만들 필요가 없어요<br>
+3️⃣ 서명 든 가상 PDF 두 개를 합치니 <b>서명이 2개 → 0개</b>가 됐어요. 따로 낼 수 있으면 따로 내요
+</div>
+
+<h2>🧭 먼저, 어느 길로 받을까</h2>
+
+<p>세 길은 손에 쥐는 파일이 달라요. 제출처가 원하는 모양부터 정하면 헛걸음이 줄어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">길</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">받는 파일</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">이럴 때</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">① 전자문서지갑</td><td style="padding:10px;border:1px solid #e5e7eb;">전자증명서 PDF (6자리 암호는 선택)</td><td style="padding:10px;border:1px solid #e5e7eb;">휴대폰으로 받아 바로 올릴 때</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">② PC 인쇄 창</td><td style="padding:10px;border:1px solid #e5e7eb;">인쇄본을 PDF 프린터로 저장한 파일</td><td style="padding:10px;border:1px solid #e5e7eb;">전자증명서로 안 나오는 서류</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">③ 발급증명서 뷰어</td><td style="padding:10px;border:1px solid #e5e7eb;">비밀번호를 만들어 받는 PDF</td><td style="padding:10px;border:1px solid #e5e7eb;">받은 파일을 정부24에서 검증하고 싶을 때</td></tr>
+</table>
+
+<p>정부24 전자증명서 안내를 보면 등·초본과 가족관계증명서를 비롯해 <b>480여 종</b>이 전자증명서로 나와요.</p>
+
+<p>네이버·카카오·KB국민은행 같은 민간 앱에서도 90여 종을 신청할 수 있다고 해요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/gov24pdf-ts-routes-ko.jpg" alt="정부24 서류를 PDF로 받는 세 길 - 전자문서지갑 PDF는 6자리 암호 선택, PC 인쇄 창은 Microsoft Print to PDF·Hancom PDF, 발급증명서 뷰어는 비밀번호와 다운로드파일 진본확인" width="700"></p>
+
+<h2>📱 ① 전자문서지갑에서 PDF 꺼내기</h2>
+
+<p>전자증명서로 발급했다면 PDF는 발급 내역 안에 있어요. 전자문서지갑 FAQ가 알려 주는 경로예요.</p>
+
+<ul>
+  <li><b>휴대폰</b>: 정부24 앱 → 전체메뉴(≡) → 서비스 바로가기 → 전자증명서·공공마이데이터 → 발급내역 → 열람 → PDF 다운로드</li>
+  <li><b>PC</b>: dpaper.kr → 나의 전자문서지갑 → 내증명서 → 출력 또는 PDF 다운로드</li>
+</ul>
+
+<p>정부24 PC 화면에는 MyGOV 아래 '전자증명서 내역' 메뉴도 보여요. 안쪽은 로그인 뒤라 직접 보지는 못했어요.</p>
+
+<p>내려받을 때 숫자 6자리를 넣는 창이 떠요. 열 때마다 묻는 암호이고, <b>아무 숫자나 직접</b> 정하면 돼요.</p>
+
+<p>필요 없으면 '미설정'을 눌러요. 정한 숫자를 잊으면 알아낼 방법이 없어서 새로 받아야 해요.</p>
+
+<p>앱에서 내려받기가 안 될 때 FAQ가 짚는 곳은 두 군데예요.</p>
+
+<ul>
+  <li>🔧 <b>저장공간 권한</b>을 막아 둔 경우: 휴대폰 설정 → 애플리케이션 → '정부24' → 권한에서 허용</li>
+  <li>⏳ 정부24 앱이 한참 걸리면 카카오톡: 더보기 → 지갑 → 전자증명서 → 내증명서 → '저장하기'</li>
+  <li>⏳ 또는 네이버 앱: 마이 → 신분증·신원인증 → 전자증명서 → 내보관함 → '저장하기'</li>
+</ul>
+
+<p>받은 파일은 안드로이드 '내 파일', 아이폰 '파일' 앱에 있어요. 일부 증명서는 발급기관 요청으로 <b>열람용</b>으로만 받아져요.</p>
+
+<h2>🖨️ ② PC 인쇄 창에서 PDF 프린터 고르기</h2>
+
+<p>전자증명서가 없는 서류는 PC에서 발급한 뒤 인쇄 창에서 파일로 저장해요. 여기는 정부24 공지 두 개를 함께 봐야 해요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">인쇄 창에서 고른 것</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">공지</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">결과</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">Microsoft Print to PDF</td><td style="padding:10px;border:1px solid #e5e7eb;">2023.12.11 (엣지)</td><td style="padding:10px;border:1px solid #e5e7eb;">정상 저장</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">Hancom PDF</td><td style="padding:10px;border:1px solid #e5e7eb;">2023.12.11 (엣지)</td><td style="padding:10px;border:1px solid #e5e7eb;">정상 저장</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">PDF로 저장</td><td style="padding:10px;border:1px solid #e5e7eb;">2023.12.11 (엣지 120 버전)</td><td style="padding:10px;border:1px solid #e5e7eb;">오류</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">가상 프린터, 포트가 'PDF'인 프린터</td><td style="padding:10px;border:1px solid #e5e7eb;">2021.09.15</td><td style="padding:10px;border:1px solid #e5e7eb;">발급불가</td></tr>
+</table>
+
+<p>2021년 공지는 위·변조 방지 때문에 가상 프린터를 막는다고 설명해요. 2023년 공지는 엣지에서 두 PDF 프린터가 된다고 하고요.</p>
+
+<p>두 공지가 엇갈리니 <b>서류와 브라우저마다 결과가 다를 수 있어요</b>. 발급불가가 뜨면 같은 서류가 전자증명서로 나오는지부터 찾아보세요.</p>
+
+<p>인터넷으로 발급한 등본에는 왼쪽 위에 문서확인번호가 있어요. 받는 쪽은 정부24 '인터넷 발급문서 진위확인'에서 <b>접수일 이후 90일</b>까지 조회해요.</p>
+
+<h2>🔑 ③ 발급증명서 뷰어로 받고 진본확인까지</h2>
+
+<p>지금 정부24 화면의 민원서비스 메뉴를 펼치면 <b>'정부24 다운로드파일 진본확인'</b>이 있어요.</p>
+
+<p>안내에 따르면 정부24 발급증명서 뷰어로 내려받은 파일이 진짜인지 검증하는 곳이에요. 확인 화면에서 본 조건은 이래요.</p>
+
+<ul>
+  <li>📎 올리는 파일: PDF (파일 칸이 PDF만 받아요)</li>
+  <li>🔑 비밀번호: '다운로드 받을 시 생성한 비밀번호'를 꼭 넣어야 해요. 2자리 이상이에요</li>
+</ul>
+
+<p>뷰어에서 받을 때 만든 비밀번호를 잊으면 이 검증도 못 해요. 받는 순간 <b>메모</b>해 두세요.</p>
+
+<p>뷰어 안의 다운로드 버튼 위치와 대상 서류는 로그인 뒤 화면이라 보지 못했어요. 이 기능을 알리는 공지도 찾지 못했어요.</p>
+
+<h2>📤 파일 없이 내는 길도 있어요</h2>
+
+<p>제출처가 전자문서지갑으로 받는 곳이라면 PDF를 만들 필요가 없어요. 전자문서지갑 FAQ 기준으로 정리했어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">방법</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">누구에게</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">알아 둘 점</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">보내기</td><td style="padding:10px;border:1px solid #e5e7eb;">제출처로 등록된 행정·공공·금융기관, 전자문서지갑이 있는 법인·개인</td><td style="padding:10px;border:1px solid #e5e7eb;">열람번호를 알려야 하는지는 받는 곳마다 달라요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">1회 열람용 보내기</td><td style="padding:10px;border:1px solid #e5e7eb;">지갑이 없는 개인·담당자</td><td style="padding:10px;border:1px solid #e5e7eb;">링크와 6자리 번호 전달, 한 번만 열람, 저장·인쇄 안 됨</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">유료 증명서</td><td style="padding:10px;border:1px solid #e5e7eb;">-</td><td style="padding:10px;border:1px solid #e5e7eb;">1회 열람 안 됨, 보내기도 한 번만</td></tr>
+</table>
+
+<p>잘못 보냈다면 보낸내역에서 취소할 수 있어요. 받는 쪽이 아직 <b>미확인</b> 상태일 때만 돼요. 팩스 발송은 지원하지 않는대요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/gov24pdf-ts-send-ko.jpg" alt="전자증명서를 파일 없이 내는 두 방법 - 보내기와 1회 열람용 보내기의 차이" width="700"></p>
+
+<h2>🧪 서명 든 PDF 두 장, 합치면 어떻게 될까</h2>
+
+<p>업로드 칸이 하나뿐이면 등본과 졸업증명서를 한 파일로 묶고 싶어져요. 그때 무엇이 남는지 직접 봤어요.</p>
+
+<p>실제 서류 대신 <b>가상 '등본'과 '졸업증명서'</b>를 만들었어요. 이름과 번호는 지어냈고, 테스트 인증서로 전자서명을 하나씩 넣었어요.</p>
+
+<p>둘을 실제 <a href="https://pdfslimio.com/ko/merge.html">SlimIO PDF 합치기</a>에 휴대폰 화면 폭으로 넣었어요. 파일은 서버로 가지 않고 브라우저에서 합쳐져요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">살펴본 것</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">합치기 전</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">합친 뒤</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">파일</td><td style="padding:10px;border:1px solid #e5e7eb;">2개 (115.6KB, 81.2KB)</td><td style="padding:10px;border:1px solid #e5e7eb;">1개, 2쪽, 96.3KB</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">전자서명</td><td style="padding:10px;border:1px solid #e5e7eb;">2개, 둘 다 '서명 뒤 바뀐 곳 없음'</td><td style="padding:10px;border:1px solid #e5e7eb;">0개</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">문서확인번호 글자</td><td style="padding:10px;border:1px solid #e5e7eb;">있음</td><td style="padding:10px;border:1px solid #e5e7eb;">그대로 있음</td></tr>
+</table>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/gov24pdf-ts-merge-ko.jpg" alt="서명이 든 가상 등본과 졸업증명서를 SlimIO PDF 합치기로 합친 결과 - 2쪽 96.3KB, 서명은 0개가 되고 문서확인번호 글자는 남음" width="700"></p>
+
+<p>서명 검사는 오픈소스 도구 pyHanko로 했어요. 합치기는 페이지만 새 문서로 옮겨서 <b>서명 자체가 남지 않았어요</b>.</p>
+
+<p>반면 종이에 찍힌 글자는 그대로예요. 그래서 문서확인번호로 진위를 조회하는 길은 남아요.</p>
+
+<p>전자증명서의 '진본' 표시는 Acrobat Reader의 진본검증 플러그인이 확인해요. 실제 전자증명서로는 시험하지 못했으니 같은 구조라고 단정하지는 않을게요.</p>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">📎 여러 PDF를 하나로 합치기</p>
+<a href="https://pdfslimio.com/ko/merge.html" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">PDF 합치러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>✅ 합치기 전 체크리스트</h2>
+
+<ul>
+  <li>📌 업로드 칸이 서류마다 있으면 합치지 말고 <b>따로</b> 올려요</li>
+  <li>🔐 6자리 암호를 걸었다면 '미설정'으로 다시 받아요. 잠긴 파일은 합치기 도구에서 막히는 경우가 많아요</li>
+  <li>📎 꼭 한 파일이어야 하면 암호 없는 파일만 <a href="https://pdfslimio.com/ko/merge.html">PDF 합치기</a>에 순서대로 넣어요</li>
+  <li>🗂️ 처음 받은 파일은 지우지 말고 따로 둬요</li>
+  <li>❓ 진본을 확인하는 곳이라면 합친 파일도 받아 주는지 먼저 물어봐요</li>
+</ul>
+
+<p>숫자를 기억한다면 <a href="https://pdfslimio.com/ko/unlock-pdf.html">PDF 비밀번호 해제</a>로 암호 없는 사본을 만들 수도 있어요. 다만 이것도 새 파일이라 진본 확인용으로는 다시 받는 쪽이 나아요.</p>
+
+<p>6자리를 걸지 말지, '진본'과 '미검증'이 왜 갈리는지는 <a href="https://pdfslimio.com/ko/guides/gov24-pdf-save.html">정부24 서류 PDF 저장 가이드</a>에 있어요.</p>
+
+<h2>🙋 자주 묻는 질문</h2>
+
+<p><b>Q. 인쇄 창에 '발급불가'라고 떠요.</b><br>👉 2021년 공지에 나온 경우는 공유 프린터, 포트가 File·COM·PDF인 프린터, 토너 부족, 가상 프린터예요. 실제 프린터를 쓰거나 전자증명서로 받으세요.</p>
+
+<p><b>Q. 휴대폰으로 연 PDF에 '미검증'이라고 나와요.</b><br>👉 전자문서지갑 FAQ에 따르면 진본 마크는 진본검증 플러그인을 깐 Adobe Acrobat Reader에서만 제대로 보여요. 다른 뷰어에서 미검증이 뜨는 건 그 때문이에요.</p>
+
+<p><b>Q. 받는 사람에게 파일 대신 링크만 보내도 되나요?</b><br>👉 1회 열람용 보내기가 그 방법이에요. 다만 받는 사람이 저장도 인쇄도 못 하니, 서류를 보관해야 하는 곳이면 미리 물어보세요.</p>
+
+<hr>
+
+<p>정리하면 <b>제출 방식 확인 → 세 길 중 하나로 받기 → 합치기는 맨 마지막</b>이에요. 새해 서류, 한 번에 통과하길 바라요! 🙌</p>
+
+<p style="color:#888;font-size:13px;">출처: 정부 전자문서지갑(dpaper.kr) 자주묻는 질문, 정부24 '정부24 다운로드파일 진본확인'·'전자증명서 안내'·'인터넷 발급문서 진위확인', 정부24 공지(2023.12.11 「Microsoft Edge 최신버전에서 정부24 증명서의 PDF 저장 방법 안내」, 2021.09.15 「'민원발급불가' 또는 '발급불가' 프린터로 확인되는 경우 조치방법」). 2026년 12월 9일 확인 기준이고 메뉴 이름과 화면은 바뀔 수 있어요. 실험 서류와 서명은 모두 가상·테스트용이에요. SlimIO는 제가 직접 만든 무료 도구예요. 필요한 기능이 있으면 댓글로 알려 주세요! 🛠</p>
