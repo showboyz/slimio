@@ -24,6 +24,10 @@ imgs = re.findall(r'<!--IMG:(.*?)-->', src)
 last = tf.plain(re.findall(r'<p>(.*?)</p>', src, flags=re.S)[-1])[:40]
 EMPTY = '글감과 함께 나의 일상을'   # the empty body's placeholder
 
+# the title shows as '텍스트, Value: X' in older Orca trees and as '텍스트 X' since 12/2026 (12/10: 'post did not load'
+# although the post had opened)
+def title_lines(t): return re.findall(rf'^\s*\d+ 텍스트(?:, Value:)? {re.escape(title)}$', t, re.M)
+def has_title(t): return bool(title_lines(t))
 def fail(why):   # the tree at the moment of failure goes to $TMPDIR/repaste_<NN>.txt
     log(n, 'FAIL', why); open(os.path.join(os.environ.get('TMPDIR', '/tmp'), f'repaste_{n}.txt'), 'w').write(tf.tree())
     leave_unsaved(); tf.done(); sys.exit(1)
@@ -95,21 +99,21 @@ else:
     if len(item) != 1: fail(f'list item {len(item)}')
     if re.match(rf'\s*\d+ 버튼 (.*) {re.escape(when)}$', item[0]).group(1).strip() != title: fail('the post at that time is not draft ' + draft)
     tf.press(rf'^버튼 .* {re.escape(when)}$'); time.sleep(5)
-    if not wait_for(rf'텍스트, Value: {re.escape(title)}', 20): fail('post did not load')
+    if not wait_for(rf'(?m)텍스트(, Value:)? {re.escape(title)}$', 20): fail('post did not load')
 
 if not tf.guard(): log(n, 'STOP owner busy for 3 h (post left open, not saved)'); leave_unsaved(); sys.exit(2)
 caret_at_end()
 t0 = time.time()
 if not clear_body(): fail('body not empty after 10 rounds')
 t = tf.tree().replace('\xa0', ' ')
-if f'Value: {title}' not in t: fail('title changed while emptying the body')
+if not has_title(t): fail('title changed while emptying the body')
 log(n, f'body emptied in {time.time() - t0:.0f}s')
 plain_caret()
 r = tf.sh('bash', f'{tf.T}/post.sh', W, nb, '-', '-', *imgs); tf.done()   # the title stays as it is
 print(r.stdout[-600:], r.stderr[-300:], flush=True)
 t = tf.tree().replace('\xa0', ' ')
 missing = [i for i in imgs if f'이미지 {i}' not in t]
-if t.count(f'Value: {title}') != 1: fail(f'title {t.count(f"Value: {title}")} times')
+if len(title_lines(t)) != 1: fail(f'title {len(title_lines(t))} times')
 if missing: fail(f'images missing {missing}')
 if last not in t and last not in copied_body(): fail(f'last paragraph missing {last!r}')
 if not bold_kept(): fail('bold text lost in the paste')
