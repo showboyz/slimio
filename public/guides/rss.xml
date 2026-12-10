@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>SlimIO guides</title>
+  <link>https://pdfslimio.com/guides/</link>
+  <description>Guides to photo, signature and PDF size requirements for exam and job applications, with the official numbers and how to meet them.</description>
+  <language>en</language>
+  <lastBuildDate>Sun, 08 Nov 2026 00:00:00 +0900</lastBuildDate>
+  <atom:link href="https://pdfslimio.com/guides/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>IRCC document upload size limit: 4 MB per file, 5 MB in the IRCC Portal, 2 MB in some forms</title>
+    <link>https://pdfslimio.com/guides/ircc-document-upload-size-limit.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/ircc-document-upload-size-limit.html</guid>
+    <description>IRCC takes 4 MB per file in the secure account, PR Portal and citizenship application, 5 MB in the IRCC Portal, and 2 MB in the web form and interest to sponsor form, one file per field. The official limits, how many scanned pages we fit in 4 MB, and how to shrink phone scans.</description>
+    <pubDate>Sun, 08 Nov 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>OCI photo and signature size: JPG under 200KB, a 200–900 px square photo and a 1:3 signature</title>
+    <link>https://pdfslimio.com/guides/oci-photo-signature-size.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/oci-photo-signature-size.html</guid>
+    <description>OCI uploads: photo and signature as JPG, 200KB each at most; the photo square, 200×200 to 900×900 px, on a light background that is not white; the signature three times wider than tall. Why many pages still say 500KB, what a child who can't sign uploads, and how to size the document PDFs.</description>
+    <pubDate>Sun, 08 Nov 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>Pakistan online passport photo: 35×45 mm, white background, under 20KB, and how to keep it sharp</title>
+    <link>https://pdfslimio.com/guides/pakistan-passport-photo-20kb.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/pakistan-passport-photo-20kb.html</guid>
+    <description>20KB maximum, 35 × 45 mm, plain white background, JPG or PNG: the photo rules of Pakistan's online passport portal (onlinemrp.dgip.gov.pk), why some official PDFs still say 5MB, which pixel size to use, and how to make a 20KB photo that doesn't look blurry.</description>
+    <pubDate>Sun, 08 Nov 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>UPSC photo and signature size 2027: a 20–200KB photo and three signatures in one 20–100KB image</title>
+    <link>https://pdfslimio.com/guides/upsc-photo-signature-size.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/upsc-photo-signature-size.html</guid>
+    <description>On upsconline.nic.in the UPSC photo is a colour JPG of 20–200KB named photo, with your face covering at least 75% of it, and the signature is one JPG of 20–100KB and 350–500 px holding three signatures. The current rules, the old ones many sites still show, the portal's error messages and the 2027 dates.</description>
+    <pubDate>Sun, 08 Nov 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>Photo and signature size for Indian exams: RRB, SSC, UPSC, NEET, UGC NET and IBPS (2026)</title>
+    <link>https://pdfslimio.com/guides/india-exam-photo-signature-size.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/india-exam-photo-signature-size.html</guid>
+    <description>The official photo and signature upload rules for RRB NTPC, SSC, UPSC, NEET, UGC NET and IBPS/SBI in one table — KB range, pixels and the mistakes that get forms rejected — with a free tool preset for each.</description>
+    <pubDate>Sun, 08 Nov 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>How to make a clean signature image for online forms (JPG 10–20KB or transparent PNG)</title>
+    <link>https://pdfslimio.com/guides/signature-image-for-online-forms.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/signature-image-for-online-forms.html</guid>
+    <description>Turn a signature on paper into a clean JPG that passes exam and job portals (10–20KB, 140 × 60 px and similar) or a transparent PNG for signing documents — how to photograph it, clean it and size it.</description>
+    <pubDate>Sun, 08 Nov 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>We compressed one scanned PDF to 50KB, 100KB, 200KB, 300KB, 500KB, 1MB and 2MB: what each size does</title>
+    <link>https://pdfslimio.com/guides/pdf-size-test.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/pdf-size-test.html</guid>
+    <description>One 3-page phone-scan PDF (3.61 MB) run through seven size limits with the same tool. The result size, how the pages were rebuilt, and how readable the text stayed at 50KB, 100KB, 200KB, 300KB, 500KB, 1MB and 2MB.</description>
+    <pubDate>Sun, 01 Nov 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>Indian e-Visa photo requirements: a square JPEG of 10KB–1MB, and the passport page as a PDF under 300KB</title>
+    <link>https://pdfslimio.com/guides/india-e-visa-photo-requirements.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/india-e-visa-photo-requirements.html</guid>
+    <description>The Indian e-Visa form takes two uploads: a square JPEG photo of 10KB–1MB (at least 350 × 350 pixels) and your passport bio page as a PDF of 10KB–300KB. The official rules in one place, what the three upload error messages mean, why 1MB means 1,000,000 bytes, and how to make both files from phone photos.</description>
+    <pubDate>Thu, 29 Oct 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>SSC signature and photo upload 2026: the 10–20KB rule, the 80% rule and why forms get rejected</title>
+    <link>https://pdfslimio.com/guides/ssc-signature-photo-size.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/ssc-signature-photo-size.html</guid>
+    <description>SSC asks for a 10–20KB JPEG signature of about 6.0 × 2.0 cm and a live photograph. What the 2026 notices say, what SSC's own instruction sheet lists as rejection reasons, and how to make a signature that passes.</description>
+    <pubDate>Wed, 28 Oct 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>UGC NET December 2026 photo and signature size: what the bulletin asks for</title>
+    <link>https://pdfslimio.com/guides/ugc-net-photo-signature-size.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/ugc-net-photo-signature-size.html</guid>
+    <description>The UGC-NET December 2026 bulletin asks for a live photograph, a 10–200KB photo with 80% face and ears visible, and a 10–50KB signature — not the old 4–30KB. Dates, rejection reasons and a free tool for each file.</description>
+    <pubDate>Tue, 13 Oct 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>How to reduce PDF size on iPhone and Mac: the built-in options, tested</title>
+    <link>https://pdfslimio.com/guides/reduce-pdf-size-iphone-mac.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/reduce-pdf-size-iphone-mac.html</guid>
+    <description>We ran Preview's Reduce File Size, the Shortcuts PDF action and SlimIO on the same three PDFs. What each one did to the file size, to the text and to the picture quality, and which to use.</description>
+    <pubDate>Sun, 11 Oct 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>How to compress a PDF without losing quality (and hit an exact size like 100KB)</title>
+    <link>https://pdfslimio.com/guides/compress-pdf-without-losing-quality.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/compress-pdf-without-losing-quality.html</guid>
+    <description>Why PDFs get big, what compression actually changes, which settings keep text sharp, and how to get a PDF under a fixed limit like 100KB, 200KB or 1MB without making it unreadable.</description>
+    <pubDate>Fri, 09 Oct 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>KB, pixels, cm and DPI: photo size rules on application forms, explained</title>
+    <link>https://pdfslimio.com/guides/kb-pixels-cm-dpi-explained.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/kb-pixels-cm-dpi-explained.html</guid>
+    <description>What "3.5 × 4.5 cm", "200 × 230 pixels", "200 DPI" and "20–50KB" each mean on an application form, how to convert between them, and why a photo can be the right size in pixels but the wrong size in KB.</description>
+    <pubDate>Fri, 09 Oct 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+    <title>US visa photo requirements for the DS-160: 600×600, 240KB and why uploads fail</title>
+    <link>https://pdfslimio.com/guides/us-visa-photo-requirements.html</link>
+    <guid isPermaLink="true">https://pdfslimio.com/guides/us-visa-photo-requirements.html</guid>
+    <description>The official DS-160 digital photo rules in one place — pixels, 240KB, the 20:1 compression limit, head size and eye height in pixels — plus the reasons uploads fail and what to do when they do.</description>
+    <pubDate>Fri, 09 Oct 2026 00:00:00 +0900</pubDate>
+  </item>
+</channel>
+</rss>

@@ -1876,6 +1876,8 @@ def set_meta(s, d, page):
                            ("property", "og:url", url), ("property", "og:locale", "ko_KR")]:
         s = sub1(rf'(<meta {attr}="{re.escape(key)}" content=")[^"]*(")', lambda m: m.group(1) + html.escape(val, quote=True) + m.group(2), s, f"{page} {key}")
     s = sub1(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), s, page)
+    # the English card says "Compress PDF"; Korean pages get the Korean one (KakaoTalk and Naver link previews)
+    s = s.replace(f'content="{SITE}/og-cover.png"', f'content="{SITE}/og-cover-ko.jpg"')
     return s
 
 
@@ -1886,6 +1888,7 @@ def set_ld(s, d, page):
         if obj.get("@type") == "WebApplication":
             obj.update(name=d["app_name"], url=SITE + ko_path(page), description=d["app_desc"],
                        featureList=d["features"], inLanguage="ko", browserRequirements="최신 웹 브라우저")
+            if isinstance(obj.get("offers"), dict): obj["offers"]["priceCurrency"] = "KRW"   # free, priced in won
             out = ld_script(obj)
             if add_faq:
                 out += "\n" + ld_script(faq_ld(d["faq"]))

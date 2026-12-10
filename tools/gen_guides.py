@@ -34,6 +34,7 @@ UMAMI = "ab53f00a-b92a-4d4d-aaf0-6b5329869de7"
 # id: passport, licence and visa photos; pdf: making and shrinking PDFs.
 TOPICS = {"exam": "photo", "id": "photo", "pdf": "pdf"}
 TOOL_START, TOOL_END = "<!-- guide-tool:start -->", "<!-- guide-tool:end -->"
+COVER = {"en": "/og-cover.png", "ko": "/og-cover-ko.jpg"}   # share cards (link previews in KakaoTalk, Naver, X)
 
 T = {
     "en": dict(guides="Guides", home="SlimIO", compress="Compress", all_tools="All tools", by="By SlimIO",
@@ -41,7 +42,10 @@ T = {
                hub_title="Guides — Photo, Signature and PDF Size Help | SlimIO",
                hub_h1="Guides", hub_lead="Practical, sourced answers for the size rules on application forms: photos, signatures and PDFs.",
                hub_desc="Guides to photo, signature and PDF size requirements for exam and job applications, with the official numbers and how to meet them.",
-               other_lang="한국어 가이드", other_flag="/img/flag-kr.svg",
+               other_lang="한국어 가이드", other_flag="/img/flag-kr.svg", rss="SlimIO guides",
+               groups={"exam": ("Exam and job application photos and signatures", "Photo and signature rules on exam and job application portals."),
+                       "id": ("Passport, visa and ID photos", "Photo rules for passports, visas and ID cards."),
+                       "pdf": ("Making and shrinking PDFs", "Making, signing and shrinking PDFs to fit upload and email limits.")},
                foot=('<a href="/about.html">About</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/contact.html">Contact</a>'),
                foot2="© 2026 SlimIO · Free PDF tools", foot3="Runs in your browser · No signup",
                months=["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]),
@@ -50,7 +54,10 @@ T = {
                hub_title="가이드 — 사진·서명·PDF 용량 규격 정리 | SlimIO",
                hub_h1="가이드", hub_lead="원서·서류 제출에서 막히는 사진, 서명, PDF 규격을 공식 기준과 함께 정리했어요.",
                hub_desc="시험 원서 사진 규격, PDF 용량 줄이기 원리 등 서류 제출에 필요한 사진·서명·PDF 규격을 공식 기준과 함께 정리한 가이드.",
-               other_lang="English guides", other_flag="/img/flag-us.svg",
+               other_lang="English guides", other_flag="/img/flag-us.svg", rss="SlimIO 가이드",
+               groups={"exam": ("시험·원서·취업 사진", "큐넷·공무원·토익·대입 원서처럼 시험과 지원서에 올리는 사진·서명 규격이에요."),
+                       "id": ("여권·신분증·비자 사진", "여권, 주민등록증, 운전면허, 해외 비자 신청에 쓰는 사진 규격이에요."),
+                       "pdf": ("PDF·서류 제출", "PDF 만들기·줄이기, 서명·도장, 정부24·연말정산·장학금 서류를 내는 방법이에요.")},
                foot=('<a href="/ko/about.html">서비스 소개</a> · <a href="/ko/terms.html">이용약관</a> · <a href="/ko/privacy.html">개인정보처리방침</a> · <a href="/ko/contact.html">문의하기</a>'),
                foot2="© 2026 SlimIO · 무료 PDF 도구", foot3="브라우저에서 처리 · 회원가입 없음",
                months=None),
@@ -87,7 +94,9 @@ def head(lang, title, desc, path, og_type="article", image=None, alternates=None
     alt = ""
     if alternates:
         alt = "".join(f'<link rel="alternate" hreflang="{hl}" href="{SITE}{p}" />\n' for hl, p in alternates)
-    img = f'<meta property="og:image" content="{SITE}{image}" />\n' if image else ""
+    image = image or COVER[lang]   # hubs have no picture of their own: the site's share card in that language
+    img = f'<meta property="og:image" content="{SITE}{image}" />\n'
+    rss = f'<link rel="alternate" type="application/rss+xml" title="{t["rss"]}" href="{SITE}{hub_path(lang)}rss.xml" />\n'
     js = "".join(f'<script defer src="{x}?v=0"></script>\n' for x in scripts)
     lds = "".join(f'<script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False, indent=2)}\n</script>\n' for x in ld)
     return f"""<!DOCTYPE html>
@@ -101,7 +110,7 @@ def head(lang, title, desc, path, og_type="article", image=None, alternates=None
 <meta name="theme-color" content="#0b0d12" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="canonical" href="{SITE}{path}" />
-{alt}<meta property="og:type" content="{og_type}" />
+{alt}{rss}<meta property="og:type" content="{og_type}" />
 <meta property="og:title" content="{html.escape(title)}" />
 <meta property="og:description" content="{html.escape(desc)}" />
 <meta property="og:url" content="{SITE}{path}" />
@@ -252,12 +261,50 @@ def hub_page(lang, arts):
 <main class="content article">
       <h1>{t['hub_h1']}</h1>
       <p class="lead">{t['hub_lead']}</p>
-      <div class="guide-list">
 """
-    out += "".join(f'          <a class="guide-card" href="{art_path(lang, a["slug"])}"><b>{a["title"]}</b><small>{a["desc"]}</small>'
-                   f'<span class="meta">{t["updated"]} {fmt_date(a["updated"], lang)} · {a["minutes"]} {t["read"]}</span></a>\n' for a in arts)
-    out += "      </div>\n</main>\n"
+    for topic, (name, intro) in t["groups"].items():   # grouped by topic, newest first inside each group
+        group = [a for a in arts if a["topic"] == topic]
+        if not group: continue
+        out += f'      <h2 id="{topic}">{name}</h2>\n      <p>{intro}</p>\n      <div class="guide-list">\n'
+        out += "".join(f'          <a class="guide-card" href="{art_path(lang, a["slug"])}"><b>{a["title"]}</b><small>{a["desc"]}</small>'
+                       f'<span class="meta">{t["updated"]} {fmt_date(a["updated"], lang)} · {a["minutes"]} {t["read"]}</span></a>\n' for a in group)
+        out += "      </div>\n"
+    out += "</main>\n"
     return out + foot(lang)
+
+
+def rss_feed(lang, arts):
+    """RSS 2.0 of the guides, newest change first, for Naver Search Advisor (요청 > RSS 제출) and feed readers.
+    pubDate is the article's 'updated' date, so a guide whose facts were updated shows up again; lastBuildDate is the
+    newest of those, so the file only changes when a guide does."""
+    t = T[lang]
+    def rfc822(iso):
+        d = datetime.date.fromisoformat(iso)
+        return f"{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][d.weekday()]}, {d.day:02d} " \
+               f"{['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.month - 1]} {d.year} 00:00:00 +0900"
+    arts = sorted(arts, key=lambda a: (a["updated"], a["published"]), reverse=True)
+    e = lambda x: html.escape(x, quote=False)
+    feed = SITE + hub_path(lang) + "rss.xml"
+    items = "".join(f"""  <item>
+    <title>{e(a["title"])}</title>
+    <link>{SITE}{art_path(lang, a["slug"])}</link>
+    <guid isPermaLink="true">{SITE}{art_path(lang, a["slug"])}</guid>
+    <description>{e(a["desc"])}</description>
+    <pubDate>{rfc822(a["updated"])}</pubDate>
+  </item>
+""" for a in arts)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{e(t["rss"])}</title>
+  <link>{SITE}{hub_path(lang)}</link>
+  <description>{e(t["hub_desc"])}</description>
+  <language>{lang}</language>
+  <lastBuildDate>{rfc822(arts[0]["updated"])}</lastBuildDate>
+  <atom:link href="{feed}" rel="self" type="application/rss+xml" />
+{items}</channel>
+</rss>
+"""
 
 
 def footer_links():
@@ -282,6 +329,7 @@ def build():
         mine = sorted([a for a in arts if a["lang"] == lang], key=lambda a: a["published"], reverse=True)
         os.makedirs(os.path.join(ROOT, hub_path(lang).strip("/")), exist_ok=True)
         open(os.path.join(ROOT, hub_path(lang).strip("/"), "index.html"), "w").write(hub_page(lang, mine))
+        open(os.path.join(ROOT, hub_path(lang).strip("/"), "rss.xml"), "w").write(rss_feed(lang, mine))
         for a in mine:
             open(os.path.join(ROOT, art_path(lang, a["slug"]).lstrip("/")), "w").write(article_page(a, related(a, [s for s in mine if s is not a])))
             print(f"  {art_path(lang, a['slug'])}  {a['words']} words, {a['minutes']} min")
