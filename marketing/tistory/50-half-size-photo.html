@@ -1,0 +1,132 @@
+<!--
+티스토리 글 #50 — 여권사진과 반명함 사진 크기: 숫자 비교(3×4 vs 3.5×4.5, 354×472 vs 413×531, 3:4 vs 7:9, 넓이 12 vs 15.75㎠, 억지로 줄이면 가로 14%·세로 11%), 인화한 여권 사진을 가위로 3×4에 맞출 때와 파일로 다시 만들 때 머리 비율 실험(85.0% vs 75.6%), 2026년 12월 공고 속 반명함(장수·3개월·두 크기 다 받는 양식·지방직 FAQ), 집에서 만들고 인쇄하기(100%·10×15 인화지 9장)
+제목: ✂️ 여권사진과 반명함 사진 크기 차이: 반명함 3×4cm(354×472), 인화한 여권 사진 잘라 써도 될까?
+태그: 반명함 사진 크기, 여권사진과 반명함 사진 크기, 반명함사진 사이즈, 반명함판 사진 규격, 반명함판 사진 크기, 반명함 사진 규격, 반명함 사진 만들기, 반명함 사이즈, 증명사진 3x4 사이즈, 증명사진 사이즈 픽셀
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-10 확인, curl로 받아 읽음, 원문 텍스트: ondine scratchpad r1210/ts/50/src/)
+  ① 외교부 여권안내 '여권 사진'(https://www.passport.go.kr/home/kor/contents.do?menuPos=32, src/passport32.txt) — "여권사진의 크기는 가로 3.5cm X 세로 4.5cm, 머리 길이 는 정수리(머리카락을 제외한 머리 최상부)부터 턱까지 3.2~3.6cm 사이 인 사진을 제출해야 함", "온라인 신청용 여권사진은 가로 413 X 세로 531 pixel 규격을 권장"
+  ② 법무부 김포공항출입국·외국인사무소 「2026년 제2회 공무직근로자(청소원) 채용 최종합격자 발표 및 채용후보자 등록 일정 공고」(2026년 12월 1일, https://www.immigration.go.kr/bbs/immigration/213/502596/download.do, PDF, src/gimpo.txt) — "⑥ 사진[반명함판(3×4㎝)] 2매(최근 3개월 이내 촬영)", 등록기간 2026. 12. 1.~12. 4.
+  ③ 공주교도소 공고 제2026-40호 「2026년도 제3회 공무직근로자(조리원) 채용시험 최종합격자 발표 및 채용후보자 등록 공고」(2026년 12월 2일, https://www.corrections.go.kr/bbs/moj/186/502665/download.do, PDF 13쪽, src/corr.txt) — "○사진:최근 3개월이내 촬영, 반명함판(3cm × 4cm) 3매", 붙임1 신원진술서(약식) 사진 칸 "사진파일 가능 (3cm×4cm)ㆍ(3.5cm×4.5cm)"
+  ④ 지방자치단체 인터넷원서접수센터 FAQ(https://local.gosi.go.kr/klid/qa/faq.do, chk.py OK) — "증명사진 또는 반명함판 사진 모두 사용 가능", 얼굴 크기 "1/3 이상"
+  ⑤ 청소년복지 지원법 시행규칙 별지 제1호서식 「청소년증 (재)발급신청서」 <개정 2023. 11. 22.>(https://www.law.go.kr/LSW/flDownload.do?flSeq=159014929) — 사진 칸 "3.5㎝×4.5㎝"
+  ⑥ 도구 화면 문구: 실제 https://pdfslimio.com/ko/compress-id-photo.html?notrack (12/10 curl, 워크트리 public/ko/compress-id-photo.html과 같음) — 칸 '3×4cm 반명함 · 이력서', 크기 조절 '증명사진 3×4cm (354×472px)', 목표 용량 기본 '100KB 이하'(?resize=id-3x4로 열었을 때)
+  계산: 넓이 3×4=12㎠, 3.5×4.5=15.75㎠(31.25% 넓음) / 413→354 = 14.3% 감소, 531→472 = 11.1% 감소 / 10×15cm 인화지에 3×4cm를 3mm 틈 두고 3칸(3×3+0.3×2=9.6cm)×3줄(4×3+0.3×2=12.6cm) = 9장
+  확인 못 한 것: 반명함 크기를 정한 법령(없음 — 가이드 근거, 이번엔 다시 찾지 않음), 진학어플라이 FAQ('반명함판(3X4)' 문장, 이번 curl은 자바스크립트로 그려져 본문 없음 → 이 글에서는 안 씀), 반명함 머리 크기 기준(읽은 공고에 없음, 지방직 FAQ의 1/3만), 사진관 가격(공식 자료 없음 → 안 씀), 고성군 도서관 공고(3.5×4.5 반명함) HWP는 열지 못해 안 씀
+수요: 다음(Daum) 자동완성 2026-12-10 (suggest.search.daum.net) — '반명함' → 반명함사진 사이즈·반명함판 사진 규격·반명함 사진 가격·반명함 사이즈·반명함 사진 만들기·반명함판 사진 사이즈·반명함판 사진 크기·반명함 사진·반명함판 사진 가격·반명함판 사진·반명함 사진 규격·여권사진과 반명함 사진 크기 / '반명함 사진 크기' → 여권사진과 반명함 사진 크기 / '반명함판' → 사진 규격·사이즈·크기·가격·사진 / '증명사진 사이즈' → 증명사진 사이즈 픽셀·사이즈 조절·운전면허증 증명사진 사이즈·증명사진 3x4 사이즈 / '증명사진 크기' → 증명사진 크기 조절·병무용 진단서 증명사진 크기. '반명함 픽셀'·'반명함 여권사진'·'여권사진 반명함'·'반명함 사진 집에서'·'반명함 사진 출력'·'3x4 사진'·'354x472'는 자동완성 없음 → 제목 앞을 '여권사진과 반명함 사진 크기'로
+겹침 점검: 사이트 가이드 half-size-photo(뜻·사전, 모집요강·기관 공고 표, 3.5×4.5를 반명함이라 쓴 공고, 354×472 계산, 여권과 차이 표·겹친 그림, 여권 파일→반명함 자르는 순서, 출력, 1분 만들기), 네이버 #02 반명함(비교 표·여권 파일 바꾸기 3단계·대입 원서·편입), 티스토리 #01 증명사진(규격 표·따라 하기), #08 이력서 사진, 네이버 #18·#44, 그리고 같은 에이전트의 #45 청소년증을 읽고 제목·순서·예시·문장·그림을 새로 씀. 이 글만의 것: '인화한 여권 사진을 가위로 3×4에 맞추면?' 실험(머리 85.0%·턱 아래 3.7mm vs 파일로 75.6%), 넓이·축소율 숫자, 2026년 12월 새 공고 2개(장수 2매·3매, 3개월, 두 크기 다 받는 신원진술서), 10×15cm 인화지 9장 배치. 가이드의 사전 뜻·대입 원서·'3.5×4.5 반명함' 공고 예시는 다루지 않고 가이드로 넘김. 링크: 도구 글자 링크 2개(compress-id-photo.html?resize=id-3x4) + 가이드 1개 + 버튼 1개(cta.py), 티스토리 옛 글 링크 없음(#01·#08 머리말에 주소 없음)
+실험: (2026-12-10 18:48 KST, 실제 https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4&notrack, playwright-core + Chrome headless, 화면 400×860·배율 2, scratchpad r1210/ts/50/exp/gen.mjs·measure.mjs + r1210/ts/45/exp/run.mjs, 결과 out/halfsz_from_passport.json·.jpg·measure.json, 페이지 오류 0, /api/ 호출은 GET /api/check 2회·POST /api/consume 1회뿐 — /api/compress 없음, '오늘 남은 횟수' 20/20 → 19/20) 가짜 '사진관 여권 파일'을 canvas로 직접 그림: 얼굴 없는 인물(눈·코·입 없음, 긴 갈색 머리, 청록 터틀넥), 흰 배경, 413×531 JPG 35,026바이트(도구 표시 34.2 KB), 정수리 y=52·턱 y=454 → 머리 402px = 75.7% = 인쇄 시 3.40cm(외교부 3.2~3.6cm 안). ① 가위(계산으로 재현, scissors.jpg): 같은 배율에서 양옆 29px(2.5mm)·위 25px(2.1mm)·아래 34px(2.9mm)를 잘라 354×472 → 머리 401px = 85.0%(3.40cm 그대로), 정수리 위 27px(2.3mm), 턱 아래 44px(3.7mm) ② 도구: 열자마자 '증명사진 3×4cm (354×472px)'·100KB 이하, 확대 100(기본) → '34.2 KB → 24.2 KB · 354×472 · 300dpi', 파일 24,730바이트, JFIF 밀도 300×300 dpi, 머리 357px = 75.6% = 3.02cm, 정수리 위 46px(3.9mm), 턱 아래 69px(5.8mm) — 양옆만 잘라 3:4로 만든 뒤 줄임. 측정은 가운데 세로줄에서 첫 머리 픽셀과 첫 청록 픽셀(measure.mjs)
+이미지: (모두 새로 그림, 그림 HTML: scratchpad r1210/ts/50/cards/*.html) halfsz-ts-hero.jpg(1200×630 106.7KB — 짙은 남색, 분홍 '여권사진과 반명함 사진 크기', '여권 사진, 반명함으로 잘라도 될까?'(민트), 칩 '반명함 3×4cm'·'여권 3.5×4.5cm', 오른쪽 실험용 가상 여권 사진 인화본에 3×4cm 빨간 점선과 가위, 가이드 초록 그림·네이버 #02 그림과 다른 색·구성), halfsz-ts-size-ko.jpg(1200×610 77.3KB — 크림 바탕, 같은 배율로 가운데 겹친 여권(주황 빗금)·반명함(민트) 틀 '사방 2.5mm', '넓이 12㎠ vs 15.75㎠ 약 31%', '비율 3:4 vs 7:9 억지로 줄이면 가로 14%, 세로 11%'), halfsz-ts-cut-ko.jpg(1200×689 99.6KB — 실험 결과 3장을 인쇄 크기 비율대로: 원본 75.7% / ① 가위로 3×4 85.0%·턱 아래 3.7mm / ② 파일로 354×472 75.6%·24.2KB). 얼굴 없음, 공식 화면 캡처 없음
+버튼: cta.py(2026-12-10) — 증명사진 페이지 상자 1개(버튼 주소 ?resize=id-3x4), 가위 실험 구간 끝('🗂 반명함은 어디에 내나요' 소제목 바로 위). 글자 링크 3개: 도구 ?resize=id-3x4 2개, 가이드 half-size-photo 1개
+겹침 수치: overlap_wt.py(2026-12-10, 원래 저장소 naver·tistory·content/guides + 워크트리 ts1210 tistory 초안 전체) 12단어 최대 1.2%(#45·#43·#35·#34·#31·#30·#26·#16·#15·#11·#10·#09·#08·#07 등 — 모두 cta.py 버튼 상자 문구뿐, 글이 짧아 grams 733이라 비율이 조금 큼) / 8단어 최대 1.8%(같은 글들, 버튼 상자 문구). 버튼 상자를 뺀 본문(r1210/ts/45/ovl_nobox.py, 워크트리 public/ko/guides 포함): 12단어 0%·8단어 0%, 6단어에서 가이드 half-size-photo 0.1%(표 머리 '반명함 여권 크기 3×4cm 3.5×4.5cm 300dpi'). 네이버 초안 blog1221 #154~#168과는 12·8단어 0%. 고쳐 쓴 곳: 출처 끝 문장(#34·#45), '숫자가 적혀 있으면 반명함이라는 말보다'(가이드)
+예약: 제안 2027-01-27(수) 08:00 — 미예약
+대표이미지: halfsz-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/halfsz-ts-hero.jpg" alt="여권사진과 반명함 사진 크기 비교, 3.5×4.5cm 여권 사진 인화본 위에 3×4cm 반명함 점선을 그린 그림" width="760"></p>
+
+<p>여권 만들 때 사진관에서 받은 사진, 서랍에 몇 장 남아 있지 않나요? ✂️ 입사 서류나 원서가 '반명함판'을 달라고 하면 그 사진부터 떠올라요.</p>
+
+<p>그런데 두 사진은 크기도 비율도 달라요. 그래서 여권 사진을 반명함 칸에 맞춰 자르면 어떻게 되는지 직접 재 봤어요. 📏</p>
+
+<div style="background:#eef6ff;border-left:4px solid #1b2440;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 반명함은 가로 3cm × 세로 4cm, 300dpi 파일로는 <b>354×472픽셀</b>이에요<br>
+2️⃣ 여권 사진(3.5×4.5cm)은 가로·세로가 5mm씩 크고, 비율도 7:9로 달라요<br>
+3️⃣ 인화한 여권 사진을 가위로 3×4에 맞추면 머리가 세로의 <b>85%</b>를 채워요. 파일로 다시 만들면 76%로 여유가 남아요
+</div>
+
+<h2>📐 반명함 vs 여권, 숫자로 나란히</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">구분</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">반명함</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">여권</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">크기</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>3×4cm</b></td><td style="padding:10px;border:1px solid #e5e7eb;">3.5×4.5cm</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">300dpi 픽셀</td><td style="padding:10px;border:1px solid #e5e7eb;">354×472</td><td style="padding:10px;border:1px solid #e5e7eb;">413×531</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">가로:세로</td><td style="padding:10px;border:1px solid #e5e7eb;">3:4</td><td style="padding:10px;border:1px solid #e5e7eb;">7:9</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">넓이</td><td style="padding:10px;border:1px solid #e5e7eb;">12㎠</td><td style="padding:10px;border:1px solid #e5e7eb;">15.75㎠</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">머리 길이</td><td style="padding:10px;border:1px solid #e5e7eb;">공고마다 (없는 곳도)</td><td style="padding:10px;border:1px solid #e5e7eb;">정수리~턱 3.2~3.6cm</td></tr>
+</table>
+
+<p>넓이로 따지면 여권 사진이 <b>약 31%</b> 더 넓어요. 같은 배율로 한가운데를 겹쳐 보면 사방으로 2.5mm씩 남아요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/halfsz-ts-size-ko.jpg" alt="같은 배율로 가운데를 겹친 여권 사진 3.5×4.5cm와 반명함 3×4cm, 사방 2.5mm 차이와 넓이 12제곱센티미터 대 15.75제곱센티미터" width="700"></p>
+
+<p>비율이 달라서 파일을 그냥 줄여도 맞지 않아요. 413×531을 354×472로 밀어 넣으면 가로는 14%, 세로는 11% 줄어요. 얼굴이 옆으로 살짝 눌려 보이는 이유예요.</p>
+
+<h2>✂️ 인화한 여권 사진, 가위로 잘라 쓰면?</h2>
+
+<p>이번에 연 반명함 공고들에 '여권 사진을 잘라 쓰지 말라'는 문장은 없었어요. 걸리는 건 자른 뒤의 모양이에요.</p>
+
+<p>그래서 얼굴 없는 가상 인물로 여권 규격 파일(413×531)을 하나 그렸어요. 정수리부터 턱까지 3.40cm라 외교부 기준 3.2~3.6cm 안에 들어요.</p>
+
+<ul>
+  <li>① <b>가위로 자를 때</b>: 인화본에서 양옆 2.5mm씩, 위 2.1mm·아래 2.9mm를 잘라 3×4cm만 남겼어요. 같은 배율로 계산해서 재현했어요.</li>
+  <li>② <b>파일로 다시 만들 때</b>: 같은 파일을 도구의 '3×4cm 반명함 · 이력서' 규격에 넣었어요. 확대는 처음 값(100%) 그대로 뒀어요.</li>
+</ul>
+
+<p>②에 쓴 도구는 제가 직접 만들어 무료로 연 <a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4">SlimIO 증명사진 용량 줄이기(반명함 3×4)</a>예요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/halfsz-ts-cut-ko.jpg" alt="여권 규격 가상 사진의 머리 비율 75.7퍼센트, 가위로 3×4에 맞추면 85.0퍼센트, 파일로 354×472를 만들면 75.6퍼센트라는 실험 결과" width="700"></p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">사진</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">머리가 세로에서 차지</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">정수리 위 / 턱 아래</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">원본 3.5×4.5</td><td style="padding:10px;border:1px solid #e5e7eb;">75.7% (3.40cm)</td><td style="padding:10px;border:1px solid #e5e7eb;">4.4mm / 6.5mm</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">① 가위로 3×4</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>85.0%</b> (3.40cm)</td><td style="padding:10px;border:1px solid #e5e7eb;">2.3mm / 3.7mm</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">② 파일로 354×472</td><td style="padding:10px;border:1px solid #e5e7eb;">75.6% (3.02cm)</td><td style="padding:10px;border:1px solid #e5e7eb;">3.9mm / 5.8mm</td></tr>
+</table>
+
+<p>가위로 자르면 머리 크기는 그대로인데 종이만 작아져요. 그래서 머리가 세로의 85%를 채우고, 어깨는 거의 남지 않았어요.</p>
+
+<p>도구는 양옆만 조금 잘라 3:4를 만든 다음 사진 전체를 줄였어요. 머리 비율이 원본과 거의 같은 <b>75.6%</b>로 남았어요. 결과 파일은 354×472, 300dpi, 24.2KB JPG였어요.</p>
+
+<p>💡 인화본밖에 없다면 가위로도 칸에는 맞출 수 있어요. 하지만 여권 사진 파일이 있다면 반명함 파일을 새로 만들어 뽑는 쪽이 덜 답답해 보여요.</p>
+
+<p>⚠️ 찍은 날짜는 따로 챙기세요. 아래 공고 두 곳은 모두 '최근 3개월 이내'를 요구해요. 여권 만든 지 오래됐다면 자르든 다시 만들든 소용이 없어요.</p>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">📷 사진 규격 맞추고 용량까지 한 번에</p>
+<a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">사진 용량 줄이러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>🗂 반명함은 어디에 내나요 (2026년 12월 공고)</h2>
+
+<p>'반명함판'이 몇 cm인지는 받는 곳이 정해요. 이번 달 관공서에 올라온 공고 몇 개를 열어 사진 줄만 옮겼어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">문서</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">적힌 사진</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">김포공항출입국·외국인사무소 공무직 채용 등록 (12.1.)</td><td style="padding:10px;border:1px solid #e5e7eb;">반명함판(3×4㎝) <b>2매</b>, 최근 3개월 이내</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">공주교도소 공무직 채용 등록 (12.2.)</td><td style="padding:10px;border:1px solid #e5e7eb;">반명함판(3cm×4cm) <b>3매</b>, 최근 3개월 이내</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">같은 공고의 신원진술서 양식</td><td style="padding:10px;border:1px solid #e5e7eb;">사진 칸에 3cm×4cm, 3.5cm×4.5cm 둘 다</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">지방자치단체 인터넷원서접수센터 FAQ</td><td style="padding:10px;border:1px solid #e5e7eb;">증명사진·반명함판 모두 가능, 얼굴은 화면의 1/3 이상</td></tr>
+</table>
+
+<p>같은 '반명함판'이라도 장수는 2매, 3매로 달랐어요. 인화할 때는 공고의 장수보다 넉넉히 뽑아 두면 다음 서류 때 편해요.</p>
+
+<p>반대로 3.5×4.5cm를 정한 서류도 있어요. 여권이 그렇고, 청소년증 신청서 사진 칸도 3.5×4.5cm예요. 공고에 cm 숫자가 있으면 그 숫자가 기준이에요.</p>
+
+<p>반명함판의 사전 뜻, 3.5×4.5cm를 반명함이라 부른 공고는 <a href="https://pdfslimio.com/ko/guides/half-size-photo.html">반명함 사진 크기 가이드</a>에 모아 두었어요.</p>
+
+<h2>🏠 집에서 반명함 만들고 뽑기</h2>
+
+<ol>
+  <li>무늬 없는 밝은 벽 앞에서 정면 상반신을 찍어요. 휴대폰을 얼굴에 너무 바짝 대지 않아요.</li>
+  <li><a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4">반명함 3×4 규격</a>으로 열고 사진을 넣은 뒤, 틀을 끌어 얼굴에 맞춰요.</li>
+  <li>결과 줄에 '354×472 · 300dpi'가 보이면 내려받아요.</li>
+  <li>인쇄 창에서 배율을 '실제 크기(100%)'로 두면 3×4cm로 나와요.</li>
+</ol>
+
+<p>📄 여러 장이 필요하면 한글·워드 문서에 그림을 넣고 크기를 가로 3cm, 세로 4cm로 정해 복사해요. 10×15cm 인화지 한 장이면 자를 틈 3mm를 두고도 3줄×3칸, <b>9장</b>이 들어가요.</p>
+
+<h2>❓ 자주 묻는 질문</h2>
+
+<p><b>Q. 반명함 파일은 몇 KB로 저장하나요?</b><br>👉 파일로 올리는 원서는 그 사이트가 정한 KB가 먼저예요. 이번 실험 파일은 24.2KB였어요. 도구는 반명함 규격으로 열면 처음에 '100KB 이하'로 맞춰져 있어요.</p>
+
+<p><b>Q. 3.5×4.5cm라고 적힌 곳에 반명함을 내도 되나요?</b><br>👉 위 신원진술서처럼 두 크기를 다 적어 둔 양식이 아니라면, 적힌 숫자에 맞추는 게 안전해요. 헷갈리면 사진 칸을 자로 재 보세요.</p>
+
+<p><b>Q. 반명함 사진 가격은 얼마인가요?</b><br>👉 사진관마다 달라서 공식 자료로 확인할 수 없었어요. 이 글은 크기와 만드는 법만 다뤘어요.</p>
+
+<hr>
+
+<p>정리하면 <b>반명함 3×4(354×472) · 여권 3.5×4.5(413×531) · 자르기보다 파일로 다시 · 3개월 확인</b>이에요. 서류 준비, 한 번에 끝내세요! 📎</p>
+
+<p style="color:#888;font-size:13px;">출처: 외교부 여권안내 '여권 사진', 법무부 김포공항출입국·외국인사무소 공무직근로자(청소원) 최종합격자 발표 및 채용후보자 등록 공고(2026-12-01), 공주교도소 공고 제2026-40호(2026-12-02, 신원진술서 양식 포함), 지방자치단체 인터넷원서접수센터 자주 묻는 질문, 청소년복지 지원법 시행규칙 별지 제1호서식. 2026년 12월 10일 기준이에요. 실험 사진은 얼굴 없이 그린 가상 인물이고, '가위로 자른 사진'은 같은 배율로 계산해 만든 그림이에요. SlimIO는 제가 혼자 운영하는 무료 사이트예요. 궁금한 점은 댓글로 남겨 주세요! 🛠</p>

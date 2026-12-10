@@ -1,0 +1,169 @@
+<!--
+티스토리 글 #51 — 토익 접수 사진 2027 (YBM FAQ 사진 기준 JPG·6MB·3×4·6개월, 시험 날 응시가 막힐 수 있는 사진 4가지, 수험표엔 사진이 안 나오고 감독관이 사진 자료를 가져감, 불량 사진 → 성적표 출력 불가·재등록 메일, '확장자만 바꾼 JPG'·HEIC·48MP 원본을 실제 도구로 재현, 머리 크기 31%→75%, 2027년 2~3월 시험일 기준 '6개월' 날짜 계산)
+제목: 📷 토익 접수 사진 2027: JPG 6MB인데 막히는 파일 3가지와 2~3월 시험 '6개월' 계산
+태그: 토익 접수, 토익 시험 접수, ybm 토익 접수, 토익 접수일정, 토익 시험일정, 토익 사진 규격, 증명사진 규격, 증명사진 파일 만들기, 아이폰 heic사진 jpg변환, 2027 토익
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-10 확인. curl로 받아 읽음, 원문 텍스트: scratchpad r1210/ts/51/src/)
+  ① YBM 어학시험 고객센터 FAQ https://www.toeic.co.kr/customer/csFaq.php (검색어 '사진', 2~3쪽: ?searchText=사진&mClass=0&examType=&currentPage=2·3) — 「[어학시험] 인터넷 접수 시 첨부하는 사진파일은 어떻게 올려야 하나요?」 "첨부하신 사진이 추후에 성적표에 나오는 사진이 됩니다.", "jpg(jpeg) 파일만 가능하며 파일의 크기는 6MB 이하이어야 합니다.", "* jpg(jpeg) 파일 사이즈 : 3X4 cm", "1. 최근 6개월 이내 촬영한 천연색 상반신 정면 탈모사진으로 머리의 길이(정수리부터 턱까지)가 3.2~3.6cm이어야 합니다. 2. 두 귀가 노출되어 얼굴 윤곽이 뚜렷이 드러나야 합니다. 3. 상반신은 어깨까지만 나와야 합니다. 4. 사진의 바탕색은 흰색이어야 합니다.", "■ 아래와 같이 잘못된 사진을 등록할 경우 시험당일 응시가 불가능 할 수 있습니다. 1. 본인이 아닌 사진 2. 선글라스, 목도리, 모자 등으로 얼굴을 심하게 가린 사진 3. 두 명 이상이 함께 있는 사진 4. 기타 본인 신분확인이 어려운 사진"
+     「[어학시험] 인터넷으로 접수 중 인데 사진파일만 올리면 오류가 나요.」 "스캔 받으셨을 때는 bmp처럼 다른 확장자였는데 이름 바꾸기 하셔서 jpg로 만들었다면 속성이 변경되지 않아서 jpg파일이 아닙니다.", "그림판이나 포토샵 프로그램을 사용하셔서 변환해주셔야 됩니다.", "파일을 불러오기 → 다른 이름으로 저장에서 확장자명을 jpg(jpeg)로 선택"
+     「[어학시험] 접수확인서/수험표에 등록한 사진이 나오지 않습니다.」 "접수확인서/수험표에는 원서접수 시 등록한 사진이 나오지 않습니다.", "어학시험 접수 시 등록한 사진 파일은 시험 당일 시험 감독관님이 사진 파일 자료를 가지고 들어갑니다."
+     「[TOEIC SW] 인터넷으로 접수를 했는데 사진이 불량하다고 다시 보내라고 하는데..」 "인터넷 접수의 경우 사진이 불량할 때는 성적표의 출력이 불가합니다.", "image@ybm.co.kr", "메일제목: 사진오류로 인한 등록 신청(이름)", "변경기간은 3~4일(주말제외)"
+  ② TOEIC 공식 사이트 FAQ https://m.exam.toeic.co.kr/customer/csFaq.php — 「[TOEIC] 이전 접수 사진파일을 변경하고 싶습니다.」 "이전 회차 또는 접수기간이 지난 시험의 사진을 변경하시려면 image@ybm.co.kr", "메일제목: 사진변경 신청(이름)", "변경할 사진 파일 이름: 생년월일+이름.jpg", "변경기간은 3~4일(주말제외)"
+  ③ TOEIC 시험일정 https://exam.toeic.co.kr/receipt/examSchList.php — 제588회 "2027.01.31 (일) … 특별추가 : 2027.01.20 (수) 10:00~2027.01.28 (목) 13:00", 제589회 "2027.02.14 (일) 09:20 / 2027.02.25 (목) 12:00 / 정기접수 : 2026.12.28 (월) 10:00~2027.02.01 (월) 10:00 특별추가 : 2027.02.03 (수) 10:00~2027.02.11 (목) 13:00", 제590회 2.21 정기 ~2027.02.08 (월) 10:00, 제591회 2.28 정기 ~2027.02.15 (월) 10:00, 제592회 3.14 정기 2027.01.25~2027.03.01 (월) 10:00, 제593회 3.28 정기 "2027.02.08 (월) 10:00~2027.03.15 (월) 10:00", 표 아래 "ㆍ상기 일정은 주관사 사정에 따라 변경될 수 있습니다."
+  ④ 사이트 가이드 language-test-photo(2026-10-15 토익 사진 등록 창 직접 확인 — JPG만·6MB, 3:4로 잘라 300×400 저장, 얼굴 크기·위치 검사, 머리가 사진 높이의 4분의 3쯤일 때 통과) — 등록 창은 로그인해야 열려서 이번에 다시 열지 않음(글에 '10월 가이드 확인'으로 적음). 검색 결과에 등록 창 주소(photoUpload.php?encParam=…)가 보였지만 로그인 우회가 될 수 있어 열지 않음
+  ⑤ 도구 화면 문구: 실제 https://pdfslimio.com/ko/compress-id-photo.html?notrack (12/10 curl, 워크트리 public/ko/compress-id-photo.html과 같음) — 크기 조절 '토익·토익스피킹 300×400px', 목표 용량 '500KB 이하', 저장 형식 'JPG — 어디서나 호환', "사진은 내 기기 밖으로 나가지 않아요. 위치정보(EXIF)도 지워져요.", "틀을 끌어서 얼굴이 점선 안에 들어오게 하세요."
+  계산(공식 날짜로만): '이날 이후 찍은 사진' = 시험일 − 6개월(2/14→2026. 8. 14., 2/21→8. 21., 2/28→8. 28., 3/14→9. 14., 3/28→9. 28.). FAQ에 6개월 기준일(접수일/시험일)이 없어 늦은 쪽인 시험일로 셈 — 접수일 기준이어도 함께 맞음
+  확인 못 한 것: 6개월을 세는 기준일, 토익 정기시험 FAQ에 '불량 사진' 항목(토익스피킹 항목만 있어 그렇게 밝힘), 등록 창의 지금(12월) 검사 기준(로그인 필요), 2027년 일정 변경 여부(표 아래 변경 가능 문구). 글의 '1월 말' 표현은 예약일 1/29 기준 — 예약일이 바뀌면 '🗓️' 구간 첫 문단을 고칠 것
+수요: 다음(Daum) 자동완성 2026-12-10 — '토익 접수' → 토익 접수·접수 비용·접수 취소·접수일정·접수비·시험 접수 비용·시험 접수방법·시험 접수·ybm 토익 접수 등 / '토익 시험일정' → 2026 토익 시험일정·토익 시험일정 장소 등 / '토익 시험' → 시험일정·시험시간·시험 준비물·시험 응시료 등 / 'ybm 토익' → ybm 토익 접수·성적확인 등 / '증명사진' → 증명사진 파일 만들기·증명사진 규격·증명사진 픽셀 조정 등 / '사진 jpg 변환' → 아이폰 heic사진 jpg변환 / 'heic jpg' → heic jpg 변환. '토익 사진'·'토익 사진 규격'·'토익 접수 사진'·'토익 사진 6개월'·'2027 토익'은 자동완성 없음 → 제목 앞을 '토익 접수 사진 2027'로
+겹침 점검: 네이버 #03 토익·텝스 사진(등록 창 검사 기준 숫자·문구, 바꾸는 법, 텝스), #110 2027 토익 일정(26회 전체 표·환불), #85 수험표·당일, #86 신분증, 사이트 가이드 language-test-photo 읽고 제목·순서·예시·문장·그림 새로 씀. 이 글만의 것: YBM FAQ의 사진 기준을 표로(머리 3.2~3.6cm·두 귀·어깨까지 포함), '시험 날 응시가 막힐 수 있는 사진 4가지', 수험표에 사진이 안 나오고 감독관이 사진 자료를 가져간다는 FAQ, 불량 사진 → 성적표 출력 불가·'사진오류로 인한 등록 신청' 메일, FAQ의 '확장자만 바꾼 JPG'·HEIC·48MP 원본을 실제 도구로 재현한 새 실험, 머리 31%→75%, 2~3월 시험 5회만 골라 '6개월' 날짜 계산. 등록 창 경고 문구별 해결법·텝스·오픽은 가이드로 넘김. 링크: 도구 글자 링크 2개(?resize=kr-toeic) + 가이드 1개 + 버튼, 블로그 옛 글 링크 없음(머리말에 주소 적힌 글 없음)
+실험: (2026-12-10 18:51~18:54 KST, 스크립트 scratchpad r1210/ts/51/exp/mk.mjs·run.mjs·run_zoom.mjs, 결과 results.json·zoom.json·out_*.jpg) 실험용 가짜 사진을 canvas로 직접 그림(얼굴 없는 마네킹 — 눈·코·입 없음, 흰 벽·남색 상의·짧은 검은 머리·두 귀 보임): ① toeic_photo.jpg = 1200×1600 그림을 macOS sips로 BMP 저장 후 이름만 .jpg로 바꿈(5,760,054바이트, 첫 바이트 'BM') ② IMG_0127.HEIC = 3024×4032 그림을 sips로 HEIC 저장(1,635,018바이트) ③ big48mp.jpg = 6048×8064 JPEG(10,475,352바이트). 실제 https://pdfslimio.com/ko/compress-id-photo.html?resize=kr-toeic&notrack, playwright-core Chrome headless 1200×1000, 파일마다 새 컨텍스트, 프리셋 '토익·토익스피킹 300×400px'·'500KB 이하'·'JPG — 어디서나 호환' 그대로, 페이지 오류 0, 서버 요청은 매번 GET /api/check 2회·POST /api/consume 1회뿐(/api/compress 없음, 남은 횟수 19 / 20), HEIC 때만 cdn.jsdelivr.net heic-to@1.5.2 내려받음
+  결과(도구 표시): ① "5.49 MB → 8.0 KB · 300×400 · 300dpi"(8,238바이트) ② "1.56 MB → 7.2 KB · 300×400 · 300dpi"(7,410바이트) ③ "9.99 MB → 7.2 KB · 300×400 · 300dpi"(7,416바이트) — 세 파일 모두 첫 3바이트 FF D8 FF(진짜 JPEG), file 명령 'JPEG image data, JFIF … density 300x300 … 300x400'
+  ④ 같은 HEIC에서 확대 243%·틀을 머리 쪽으로 올림(점선 타원을 머리가 채우게) → "1.56 MB → 11.0 KB · 300×400 · 300dpi"(11,305바이트). 머리(머리카락 위~턱) 높이: 처음 틀 약 31%(위 96px~턱 약 220px/400) → 확대 후 약 75%(41px~약 340px/400), 확대 후에도 어깨선이 아래에 조금 보임. 앞서 다른 마네킹으로 한 시험 실행 4회(18:52~18:53)는 목이 길어 버리고 다시 그림
+이미지: (모두 새로 그림, 그림 HTML: scratchpad r1210/ts/51/cards, 사진은 실험 결과 파일) toeic-ts-hero.jpg(1200×630 82.2KB — 코럴 #ff6b4a 바탕·짙은 갈색 강조, '토익 접수 사진 2027'·'JPG만 · 6MB 이하 · 최근 6개월'·'막히는 파일 3개, 직접 재현'·칩 BMP·HEIC·10MB, 오른쪽 실험 결과 300×400 마네킹 카드), toeic-ts-files-ko.jpg(1200×768 101.6KB — 이름만 .jpg(속은 BMP 5.49MB)·아이폰 HEIC 1.56MB·48MP 원본 9.99MB → 각 결과 사진과 8.0/7.2/7.2KB·300×400), toeic-ts-oval-ko.jpg(1200×708 61.0KB — 확대 100% 머리 약 31% vs 확대 243% 머리 약 75%, 높이 괄호), toeic-ts-sixmonth-ko.jpg(1200×635 100.9KB — 2/14·2/21·2/28·3/14·3/28 시험 ← 2026. 8. 14.·8. 21.·8. 28.·9. 14.·9. 28. 이후). 얼굴 없음, 공식 사이트 화면 캡처 없음
+겹침 수치: overlap_wt.py(2026-12-10, 원래 저장소 naver·tistory·content/guides 전체 + 워크트리 tistory 초안 42~53) 12단어 최대 1.0% — 증명사진 버튼 상자를 쓰는 티스토리 글 22개(#01·#04·#07~#11·#15·#16·#26·#30·#31·#34·#35·이번 #42·#43·#45·#47·#49·#50·#52·#53) 모두 cta.py 버튼 상자 문구뿐 / 8단어 최대 1.5% 같은 글들(버튼 상자), #21 0.3%(상자 첫 줄). 버튼 상자를 뺀 사본(scratchpad r1210/ts/51/nobox-51.html): 12단어 0% · 8단어 0% · 6단어 최대 0.6% 네이버 #03
+버튼: cta.py(2026-12-10) — ko/compress-id-photo.html 상자 1개(버튼 주소 ?resize=kr-toeic, '📷 사진 규격 맞추고 용량까지 한 번에'), 실험 구간 끝(머리 크기 그림 아래, '🗓️ 2027년 2~3월 시험' 소제목 바로 위). 글자 링크 3개: 도구 ?resize=kr-toeic 2(실험 구간·FAQ), 가이드 language-test-photo 1
+예약: 제안 2027-01-29(금) 08:00 — 미예약
+대표이미지: toeic-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/toeic-ts-hero.jpg" alt="토익 접수 사진 2027 - JPG만, 6MB 이하, 최근 6개월, 막히는 파일 BMP·HEIC·10MB를 300×400 JPG로" width="760"></p>
+
+<p>토익 접수하다가 사진 단계에서 멈췄다면, 생각보다 파일 문제인 경우가 많아요. 📷</p>
+
+<p>YBM 어학시험 고객센터 FAQ를 12월 10일에 다시 읽었어요. 사진 기준과 함께, 시험 날 응시가 막힐 수 있는 사진 목록이 있었어요.</p>
+
+<p>FAQ에 나온 파일 오류는 실험용 가짜 사진으로 직접 재현해 봤어요. 2027년 2~3월 시험 날짜에 맞춘 '6개월' 계산도 넣었어요.</p>
+
+<div style="background:#fff1ec;border-left:4px solid #ff6b4a;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 토익 사진은 <b>jpg(jpeg)만, 6MB 이하</b>예요. 이름만 .jpg로 바꾼 파일은 JPG가 아니에요<br>
+2️⃣ '최근 6개월'은 시험일로 세면 안전해요. 2월 14일 시험이면 <b>2026년 8월 14일</b> 이후 사진이에요<br>
+3️⃣ 수험표엔 사진이 안 나와요. 등록한 사진은 시험 날 <b>감독관</b>이 들고 들어가요
+</div>
+
+<h2>📋 FAQ에 적힌 토익 사진 기준</h2>
+
+<p>YBM 어학시험 FAQ의 '[어학시험] 인터넷 접수 시 첨부하는 사진파일' 답이에요. 2026년 12월 10일 기준이에요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">항목</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">기준</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">파일</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>jpg(jpeg)만, 6MB 이하</b></td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">크기</td><td style="padding:10px;border:1px solid #e5e7eb;">3×4cm</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">찍은 때</td><td style="padding:10px;border:1px solid #e5e7eb;">최근 6개월 이내</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">모습</td><td style="padding:10px;border:1px solid #e5e7eb;">천연색, 상반신 정면, 모자 벗은 사진</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">머리 길이</td><td style="padding:10px;border:1px solid #e5e7eb;">정수리부터 턱까지 3.2~3.6cm</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">귀·어깨</td><td style="padding:10px;border:1px solid #e5e7eb;">두 귀가 보이게, 상반신은 어깨까지</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">배경</td><td style="padding:10px;border:1px solid #e5e7eb;">흰색</td></tr>
+</table>
+
+<p>FAQ는 첨부한 사진이 나중에 성적표에 나오는 사진이 된다고 적어 둬요. 대충 고른 사진이 성적표에 그대로 남는 셈이에요.</p>
+
+<p>6개월을 접수일로 세는지 시험일로 세는지는 FAQ에 없어요. 이 부분은 아래 날짜표에서 안전한 쪽으로 계산했어요.</p>
+
+<p>사진 등록 창은 로그인해야 열려서 이번엔 다시 열지 않았어요. 사이트 가이드가 10월 15일에 확인했을 땐 고른 사진을 3:4로 잘라 300×400픽셀로 저장했어요.</p>
+
+<h2>🚫 시험 날 응시가 막힐 수 있는 사진 4가지</h2>
+
+<p>FAQ는 아래 사진을 등록하면 <b>시험 당일 응시가 불가능할 수 있다</b>고 해요.</p>
+
+<ul>
+  <li>🙅 본인이 아닌 사진</li>
+  <li>🕶️ 선글라스, 목도리, 모자 등으로 얼굴을 심하게 가린 사진</li>
+  <li>👥 두 명 이상이 함께 있는 사진</li>
+  <li>❓ 그 밖에 본인 신분 확인이 어려운 사진</li>
+</ul>
+
+<p>왜 하필 '시험 날'일까요? 다른 FAQ 답에 힌트가 있어요.</p>
+
+<p>접수확인서와 수험표에는 등록한 사진이 나오지 않는대요. 대신 시험 당일 감독관이 사진 파일 자료를 가지고 들어간다고 해요.</p>
+
+<p>그러니 수험표에 사진이 없다고 놀라지 않아도 돼요. 등록한 사진은 시험장에서 쓰이고 있어요.</p>
+
+<p>토익스피킹 FAQ에는 사진이 불량하면 성적표 출력이 안 된다는 답도 있어요. 이때는 메일로 다시 등록을 신청해요.</p>
+
+<ul>
+  <li>📮 받는 곳: image@ybm.co.kr</li>
+  <li>✉️ 제목: 사진오류로 인한 등록 신청(이름)</li>
+  <li>📎 첨부: 신분증 앞면 스캔(주민번호 뒷자리 가림), 새 사진 JPG</li>
+  <li>⏳ 처리: 주말 빼고 3~4일</li>
+</ul>
+
+<p>토익 정기시험에서 지난 회차 사진을 바꿀 때도 같은 주소예요. 제목만 '사진변경 신청(이름)'으로 달라요(토익 FAQ).</p>
+
+<h2>🧪 '이름만 jpg'인 파일, 직접 재현해 봤어요</h2>
+
+<p>FAQ의 오류 사례가 재미있어요. 스캔한 bmp 파일 이름만 .jpg로 바꾸면 속성이 그대로라 JPG가 아니래요.</p>
+
+<p>FAQ는 그림판 같은 프로그램에서 '다른 이름으로 저장'으로 jpg를 고르라고 안내해요. 프로그램을 따로 깔기 어렵다면 어떻게 할까요?</p>
+
+<p>얼굴 없는 마네킹을 그린 실험용 사진으로 문제 파일 3개를 만들었어요.</p>
+
+<ul>
+  <li>🗂️ <b>이름만 .jpg</b>: 속은 BMP, 1200×1600, 5.49MB</li>
+  <li>📱 <b>아이폰 HEIC</b>: 3024×4032, 1.56MB</li>
+  <li>📸 <b>48MP 원본 JPG</b>: 6048×8064, 9.99MB로 6MB 초과</li>
+</ul>
+
+<p>이 파일들을 제가 만든 무료 도구 <a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=kr-toeic">SlimIO 증명사진 (토익 규격)</a>에 하나씩 넣었어요. 사진은 브라우저 안에서만 처리돼요.</p>
+
+<p>이 주소로 열면 크기·용량·형식이 미리 골라져 있어요. '토익·토익스피킹 300×400px', '500KB 이하', JPG예요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">넣은 파일</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">결과</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">이름만 jpg인 BMP 5.49MB</td><td style="padding:10px;border:1px solid #e5e7eb;">8.0KB · 300×400</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">아이폰 HEIC 1.56MB</td><td style="padding:10px;border:1px solid #e5e7eb;">7.2KB · 300×400</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">48MP JPG 9.99MB</td><td style="padding:10px;border:1px solid #e5e7eb;">7.2KB · 300×400</td></tr>
+</table>
+
+<p>결과 세 개 모두 파일 첫 바이트가 진짜 JPEG 표시(FF D8 FF)로 시작했어요. 용량은 <b>6MB 한도의 0.2%도 안 돼요</b>.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/toeic-ts-files-ko.jpg" alt="토익 사진 업로드에서 막히는 파일 3개 - 이름만 jpg인 BMP, 아이폰 HEIC, 48MP 원본을 300×400 진짜 JPG 7~8KB로 바꾼 실험" width="760"></p>
+
+<p>⚠️ 그런데 크기와 형식만 맞춘 걸로는 부족했어요. 처음 틀 그대로 두니 마네킹 머리가 사진 높이의 약 31%였어요.</p>
+
+<p>도구 화면의 점선 타원을 머리가 채우도록 확대를 243%로 올렸어요. 머리가 높이의 약 75%가 됐고, 어깨선도 아래에 조금 남았어요(11.0KB).</p>
+
+<p>가이드의 10월 등록 창 실험에서도 머리가 높이의 4분의 3쯤일 때 통과했어요. 등록 창 경고 문구별 해결법은 <a href="https://pdfslimio.com/ko/guides/language-test-photo.html">토익·텝스 사진 규격 가이드</a>에 있어요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/toeic-ts-oval-ko.jpg" alt="토익 사진 머리 크기 비교 - 확대 100%면 머리 약 31%, 확대 243%로 점선 타원을 채우면 머리 약 75%" width="760"></p>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">📷 사진 규격 맞추고 용량까지 한 번에</p>
+<a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=kr-toeic" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">사진 용량 줄이러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>🗓️ 2027년 2~3월 시험, 사진은 언제 찍은 것까지?</h2>
+
+<p>공식 시험일정에서 2~3월 시험 5회를 골랐어요. 1월 31일 시험은 특별추가 접수까지 1월 28일(목) 13시에 끝났어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">시험일</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">정기접수 마감</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">이날 이후 찍은 사진</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">2/14(일)</td><td style="padding:10px;border:1px solid #e5e7eb;">2/1(월) 10시</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>2026. 8. 14.</b></td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">2/21(일)</td><td style="padding:10px;border:1px solid #e5e7eb;">2/8(월) 10시</td><td style="padding:10px;border:1px solid #e5e7eb;">2026. 8. 21.</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">2/28(일)</td><td style="padding:10px;border:1px solid #e5e7eb;">2/15(월) 10시</td><td style="padding:10px;border:1px solid #e5e7eb;">2026. 8. 28.</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">3/14(일)</td><td style="padding:10px;border:1px solid #e5e7eb;">3/1(월) 10시</td><td style="padding:10px;border:1px solid #e5e7eb;">2026. 9. 14.</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">3/28(일)</td><td style="padding:10px;border:1px solid #e5e7eb;">3/15(월) 10시</td><td style="padding:10px;border:1px solid #e5e7eb;">2026. 9. 28.</td></tr>
+</table>
+
+<p>마지막 칸은 시험일에서 6개월을 거꾸로 센 날이에요. 기준이 접수일이라면 더 넉넉해지니, 시험일로 세면 어느 쪽이든 맞아요.</p>
+
+<p>시험일로 세면, 2026년 7월이나 그 전에 찍은 사진은 2월 이후 시험에서 모두 6개월을 넘겨요. 새로 찍어 두는 게 마음 편해요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/toeic-ts-sixmonth-ko.jpg" alt="2027 토익 시험일별 사진 촬영일 기준 - 2월 14일 시험은 2026년 8월 14일 이후, 3월 28일 시험은 2026년 9월 28일 이후 사진" width="760"></p>
+
+<p>정기접수를 놓쳤다면 특별추가가 있어요. 2월 14일 시험은 2월 3일(수) 10시부터 11일(목) 13시까지예요.</p>
+
+<p>3월 28일 시험 정기접수는 2월 8일(월) 10시에 열려요. 공식 표 아래에는 일정이 주관사 사정에 따라 바뀔 수 있다고 적혀 있어요.</p>
+
+<h2>🙋 자주 묻는 질문</h2>
+
+<p><b>Q. 사진관에서 받은 3×4 반명함 파일이 있어요.</b><br>👉 3×4는 토익과 같은 3:4 비율이에요. 다만 머리가 작게 찍혔다면 <a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=kr-toeic">토익 규격으로 열기</a>에서 확대해 타원을 채우세요.</p>
+
+<p><b>Q. 파일 속성에 2.54×3.39cm로 나와요. 3×4cm가 아니라서 걱정돼요.</b><br>👉 cm는 파일에 적힌 dpi로 계산한 표시라 dpi가 바뀌면 같이 바뀌어요. 300×400픽셀을 300dpi로 저장하면 그렇게 보여요. 가이드가 확인한 등록 창도 픽셀 기준인 300×400으로 저장했어요.</p>
+
+<p><b>Q. 작년에 등록한 사진을 그대로 써도 되나요?</b><br>👉 찍은 날이 위 표의 날짜보다 앞이면 6개월을 넘겨요. 새로 찍은 사진으로 바꿔서 접수하세요.</p>
+
+<p>정리하면 진짜 JPG, 6MB 이하, 머리가 사진의 4분의 3, 그리고 시험일 기준 6개월 안의 사진이에요. 2027년 첫 점수, 사진 걱정 없이 받으세요! 🍀</p>
+
+<p style="color:#888;font-size:13px;">출처: YBM 어학시험 고객센터 FAQ('[어학시험] 인터넷 접수 시 첨부하는 사진파일은 어떻게 올려야 하나요?', '[어학시험] 인터넷으로 접수 중 인데 사진파일만 올리면 오류가 나요.', '[어학시험] 접수확인서/수험표에 등록한 사진이 나오지 않습니다.', '[TOEIC SW] 인터넷으로 접수를 했는데 사진이 불량하다고…'), TOEIC 공식 사이트 FAQ('[TOEIC] 이전 접수 사진파일을 변경하고 싶습니다.')·시험일정. 모두 2026년 12월 10일에 확인했어요. 사진 등록 창 내용은 사이트 가이드의 2026년 10월 15일 확인이에요. 접수 화면 안내가 이 글과 다르면 접수 화면이 우선이에요. 실험에 쓴 사진은 제가 그린 얼굴 없는 마네킹이에요. 도구에서 막히는 곳이 있으면 댓글로 알려 주세요! 🛠</p>
