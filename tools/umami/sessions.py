@@ -4,7 +4,8 @@
 # filter reads the raw event table, umami src/queries/sql/sessions/getWebsiteSessions.ts), so with tool-used the
 # column is how many tool uses that visitor made that day (SlimIO.consume() fires tool-used once per counted use).
 # Pages hold 20 sessions (?page=N); the page's 'N records' / 'Page x of y' drive the paging and the row check. Parse the saved trees with sessions_count.py. Run: WK=sessions.py bash wk_away.sh
-# <outdir> 2026-11-01 2026-12-09. Written 2026-12-10 for the owner's question about daily heavy users (HANDOFF 2-113).
+# <outdir> 2026-11-01 2026-12-09 [event] [days-per-bucket, e.g. tool-used 7 for weeks; a Umami session is one
+# browser+IP for a calendar month, so a week across two months splits a visitor in two]. Written 2026-12-10 for the owner's question about daily heavy users (HANDOFF 2-113).
 import sys, os, time, re, json, datetime as dt
 sys.path.insert(0, '/Users/home/orca/projects/slimio/marketing/naver/editor')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,6 +15,7 @@ from sessions_count import row_tuples
 tf.W = sys.argv[1]; out = sys.argv[2]; os.makedirs(out, exist_ok=True)
 first, last = (dt.date.fromisoformat(x) for x in sys.argv[3:5])
 event = sys.argv[5] if len(sys.argv) > 5 else 'tool-used'
+step = int(sys.argv[6]) if len(sys.argv) > 6 else 1   # days per bucket: 7 counts each visitor's uses over a week
 U = 'https://cloud.umami.is/analytics/us/websites/ab53f00a-b92a-4d4d-aaf0-6b5329869de7/sessions'
 K = dt.timezone(dt.timedelta(hours=9))
 ms = lambda d: int(dt.datetime(d.year, d.month, d.day, tzinfo=K).timestamp() * 1000)
@@ -53,7 +55,7 @@ def load(url):
 
 d = first
 while d <= last:
-    rng = f'date=range:{ms(d)}:{ms(d + dt.timedelta(days=1)) - 1}'
+    rng = f'date=range:{ms(d)}:{ms(d + dt.timedelta(days=step)) - 1}'
     got, records, pages, notes = [], None, 1, []
     p = 1
     while p <= pages:
@@ -70,4 +72,4 @@ while d <= last:
     json.dump({'day': str(d), 'records': records, 'events': got, 'notes': notes}, open(f'{out}/{d}.json', 'w'))
     ok = 'OK' if records is None or len(got) == records else f'MISSING {records - len(got)}'
     print(f'{d} sessions={len(got)} records={records} pages={pages} 10+={sum(x >= 10 for x in got)} max={max(got, default=0)} {ok} {" ".join(notes)}', flush=True)
-    d += dt.timedelta(days=1)
+    d += dt.timedelta(days=step)
