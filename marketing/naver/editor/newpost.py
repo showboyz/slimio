@@ -65,5 +65,8 @@ if not tf.guard(): log(n, 'STOP owner busy for 3 h (post left open, not saved)')
 r = tf.sh('bash', f'{tf.T}/finish.sh', W, date, hh, *tags); tf.done()
 print(r.stdout[-800:], r.stderr[-300:], flush=True)
 if 'CHECK OK' not in r.stdout: fail('finish.sh panel check')
-home = re.search(r'주소창 및 검색창, Value: blog\.naver\.com/todayz777(,|$)', tf.tree(), re.M)
+t = tf.tree()
+# the blog home can be too long for the tree to reach the address bar (2026-12-10); its window title says it too
+home = re.search(r'주소창 및 검색창, Value: blog\.naver\.com/todayz777(,|$)', t, re.M) or \
+    (not re.search(r'주소창', t) and re.search(r'^\s*0 \S+ 윈도우 문서·사진 생활 꿀팁 : 네이버 블로그 - Chrome$', t, re.M))
 log(n, f'SCHEDULED {date} {hh}:00' if home else 'CHECK: 발행 clicked but did not return to the blog home')

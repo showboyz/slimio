@@ -1,8 +1,9 @@
-import json,subprocess,sys,re,time
-W=sys.argv[1]; url=sys.argv[2]
-def run(*a): return json.loads(subprocess.run(["orca","computer",*a,"--app","com.google.Chrome","--window-id",W,"--json","--no-screenshot"],capture_output=True,text=True).stdout)
-t=run("get-app-state")["result"]["snapshot"]["treeText"]
-i=re.search(r"(\d+) 텍스트 필드 \(settable\) 주소창",t).group(1)
-print(run("set-value","--element-index",i,"--value",url).get("ok"))
-print(run("click","--element-index",i).get("ok"))
-print(run("press-key","--key","Return").get("ok"))
+# nav.py <win> <url> : point my own window at a URL through its address bar. Uses tblfix_sched.go(), which also
+# handles a page too long for the tree to reach the address bar (2026-12-10: Chrome's toolbar now comes after the page
+# in the tree; on the blog home it fell past Orca's 1200-element limit, so it clicks the blog's 프롤로그 link first).
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tblfix as tf
+from tblfix_sched import go
+tf.W = sys.argv[1]
+go(sys.argv[2]); print(True)

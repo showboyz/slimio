@@ -9,10 +9,20 @@ wins() { orca computer list-windows --app com.google.Chrome --json | python3 -c 
 until bash $E/guard.sh >/dev/null; do sleep 30; done
 echo "owner away $(date +%H:%M:%S)"
 osascript -l JavaScript $E/clipsave.js $B || { echo "FAIL clipboard backup"; exit 1; }
-before=" $(wins) "
-open -na "Google Chrome" --args --new-window https://blog.naver.com/todayz777
-sleep 8
-W=""; for w in $(wins); do case "$before" in *" $w "*) ;; *) W=$w;; esac; done
+# 2026-12-10: the new-window call also brought up a 115-px-high Chrome window with an empty tree, and the old pick
+# (last new id) took it -> "no address bar". Take the tallest new window instead; SCHED_WIN=<id> reuses a window of
+# mine that is already open on the blog.
+tallest() { orca computer list-windows --app com.google.Chrome --json | python3 -c "
+import sys,json; d=json.load(sys.stdin); r=d.get('result',d); old=set(sys.argv[1].split())
+new=[w for w in r.get('windows',[]) if str(w['id']) not in old and w.get('height',0)>=400]
+print(max(new,key=lambda w:w['height'])['id'] if new else '')" "$1"; }
+if [ -n "$SCHED_WIN" ]; then W=$SCHED_WIN
+else
+  before=" $(wins) "
+  open -na "Google Chrome" --args --new-window https://blog.naver.com/todayz777
+  sleep 8
+  W=$(tallest "$before")
+fi
 [ -n "$W" ] || { echo "FAIL no new window"; osascript -l JavaScript $E/cliprestore.js $B; exit 1; }
 echo "window $W"
 bash $E/guard.sh done

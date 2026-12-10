@@ -18,6 +18,14 @@ def drafts():
 def go(url):
     tf.own_tab()   # the address bar belongs to the tab in front, which must be mine
     t = tf.tree(); i = tf.idx(t, r'^텍스트 필드 \(settable\) 주소창')
+    j = None if i else tf.idx(t, r'^link 프롤로그$')
+    if j:
+        # 2026-12-10: Chrome's toolbar comes after the page in the tree, so on a long page (the blog home showing a
+        # long newest post, where 발행 also lands) it falls past Orca's 1200-element limit. The blog's own 프롤로그
+        # link leads to a short page in the same tab; then the address bar (and the tab strip) are back.
+        tf.sh('orca', 'computer', 'click', '--app', 'com.google.Chrome', '--window-id', tf.W, '--element-index', j,
+              '--no-screenshot'); time.sleep(5)
+        tf.own_tab(); t = tf.tree(); i = tf.idx(t, r'^텍스트 필드 \(settable\) 주소창')
     if not i: raise SystemExit('no address bar in the tree (a find bar or dialog open?)')
     tf.sh('orca', 'computer', 'set-value', '--app', 'com.google.Chrome', '--window-id', tf.W, '--element-index', i, '--value', url)
     tf.k('click', '--element-index', i); tf.k('press-key', '--key', 'Return')
