@@ -7,7 +7,8 @@ tree() { orca computer get-app-state --app com.google.Chrome --window-id "$1" 2>
 case " $(wins) " in *" $W "*) ;; *) echo "window $W already gone"; exit 0;; esac
 # a tab opened elsewhere that landed in my window (tblfix.own_tab) is not mine to close: then close only my 네이버 블로그
 # tab(s) with Cmd+W and leave the window (2026-11-15: closing the window took a 'LiveTrans 소개 페이지' tab with it)
-others=$(cd $E && python3 -c "import sys; sys.argv=['x']; import tblfix as tf; tf.W='$W'; print(' | '.join(tf.own_tab()))")
+# (about:blank is what my own scripts leave a tab on before closing, so it doesn't count as someone else's tab)
+others=$(cd $E && python3 -c "import sys; sys.argv=['x']; import tblfix as tf; tf.W='$W'; print(' | '.join(x for x in tf.own_tab() if not x.startswith('about:blank')))")
 if [ -n "$others" ]; then
   (cd $E && python3 -c "
 import sys, time; sys.argv = ['x']; import tblfix as tf; tf.W = '$W'
@@ -25,7 +26,8 @@ fi
 pre=$(bash $E/leavedlg.sh)
 T=$(tree "$W")
 c=$(echo "$T" | grep -E '^[[:space:]]*[0-9]+ .*닫기 버튼$' | head -1 | sed -E 's/^[[:space:]]*([0-9]+).*/\1/')
-[ -n "$c" ] || { echo "FAIL no 닫기 버튼 in $W"; exit 1; }
+# Chrome's 2026-12 update (vertical tabs) took the window's close button out of the tree: close my tabs one by one
+if [ -z "$c" ]; then r=$(cd $E && python3 tabclose.py "$W"); echo "$r"; case "$r" in *closed) exit 0;; *) exit 1;; esac; fi
 orca computer click --app com.google.Chrome --window-id "$W" --element-index "$c" --no-screenshot >/dev/null 2>&1
 sleep 2
 case " $(wins) " in *" $W "*)

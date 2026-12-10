@@ -9,5 +9,15 @@ IFS=: ; for d in $PATH; do
   [ -x "$d/orca" ] && [ "$(cd "$d" 2>/dev/null && pwd)" != "$here" ] && { real="$d/orca"; break; }
 done; unset IFS
 [ -n "$real" ] || { echo "bin/orca: no real orca in PATH" >&2; exit 127; }
-"$real" "$@" | python3 "$here/../axko.py"
+# 2026-12-10: another tool keeps its own Chrome running (started with --user-data-dir), and once the owner's Chrome had
+# restarted (update), `--app com.google.Chrome` picked that one, which has no windows. Point it at the owner's Chrome:
+# the main Chrome process started without --user-data-dir / --headless (playwright tests) / --type (helpers).
+pid=$(ps -axo pid=,args= | grep -E '^ *[0-9]+ /Applications/Google Chrome\.app/Contents/MacOS/Google Chrome( |$)' \
+      | grep -vE -- '--user-data-dir|--headless|--type=' | awk '{print $1}')
+args=(); prev=""
+for a in "$@"; do
+  if [ "$prev" = "--app" ] && [ "$a" = "com.google.Chrome" ] && [ -n "$pid" ] && [ "$(echo "$pid" | wc -l)" -eq 1 ]; then a="pid:$pid"; fi
+  args+=("$a"); prev=$a
+done
+"$real" "${args[@]}" | python3 "$here/../axko.py"
 exit ${PIPESTATUS[0]}
