@@ -77,11 +77,15 @@ async function remove() {
             if (removed.length === 0) { SlimIO.showError(SlimIO.t("None of those page numbers exist in this PDF.")); return; }
             if (removed.length >= pageCount) { SlimIO.showError(SlimIO.t("You can't remove every page — the result would be empty.")); return; }
 
-            // remove from the back so earlier indices don't shift
-            [...removed].reverse().forEach((p) => src.removePage(p - 1));
-            const out = await src.save();
+            // copy only the kept pages into a new file: removePage() + save() left the removed pages' images, text
+            // and fonts in the file (unreferenced but recoverable, and the size didn't drop) — found 12/10
+            const gone = new Set(removed);
+            const keep = [...Array(pageCount).keys()].filter((i) => !gone.has(i + 1));
+            const doc = await PDFDocument.create();
+            (await doc.copyPages(src, keep)).forEach((page) => doc.addPage(page));
+            const out = await doc.save();
             prog.set(100);
-            showResult(removed.length, src.getPageCount(), out);
+            showResult(removed.length, doc.getPageCount(), out);
      } catch (e) {
             SlimIO.showError(SlimIO.pdfError("Remove failed: {msg}", e));
      } finally {

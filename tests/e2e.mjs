@@ -556,6 +556,15 @@ function toolTests() {
     await p.setInputFiles("#pdf", F("text.pdf")); await p.fill("#pages", "2"); await runTool(p);
     return pdfCheck((await download(p)).bytes, { pages: 2, text: ["Test page 1", "Test page 3"] });
   });
+  both("delete-pages.html", "the removed page's image leaves the file", async (p) => {
+    // removePage() + save() kept a removed page's objects in the file: the size didn't drop and the page could be
+    // recovered (found 12/10). photo.pdf is 2 pages, one image each; removing page 2 must leave one image.
+    await p.setInputFiles("#pdf", F("photo.pdf")); await p.fill("#pages", "2"); await runTool(p);
+    const r = await download(p);
+    const imgs = (Buffer.from(r.bytes).toString("latin1").match(/\/Subtype\s*\/Image/g) || []).length;
+    if (imgs !== 1) return `${imgs} images left in the file, expected 1`;
+    return pdfCheck(r.bytes, { pages: 1 });
+  });
   both("rotate.html", "90°", async (p) => {
     await p.setInputFiles("#pdf", F("text.pdf")); await select(p, "#angle", "90"); await runTool(p);
     return pdfCheck((await download(p)).bytes, { pages: 3, rotate: 90 });
