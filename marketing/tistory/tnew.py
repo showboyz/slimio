@@ -2,7 +2,7 @@
 # New post → category 문서·사진 꿀팁 → HTML mode (confirm) → title → tags (while the editor is empty, so the tag
 # field is on screen) → body → 완료 → 공개 → 예약 date/hour/minute → 대표이미지 (file dialog) → 공개 발행 →
 # check the post list row '[예약] <title>' with the date. Stops on the first thing that doesn't look right.
-import os, sys, re, time, subprocess
+import os, sys, re, time, subprocess, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../naver/editor'))
 import tblfix as tf
 from tblfix_sched import go
@@ -58,11 +58,19 @@ if not FROM_BODY:
   tagbox = next((l for l in t.splitlines() if '태그 수정' in l), '')
   got = sum(1 for g in tags if g in tagbox)
   log('tags typed', len(tags), '(the tree shows', got, '- its text is cut short; check the screenshot)')
+def win_size():
+    r = tf.sh('orca', 'computer', 'list-windows', '--app', 'com.google.Chrome', '--json')
+    try: w = next(x for x in json.loads(r.stdout)['result']['windows'] if str(x['id']) == str(W)); return w['width'], w['height']
+    except Exception: return 1875, 1200
 def open_panel():
-    # pressing the 완료 element doesn't always open the panel; a click at its spot (1875×1200 window) does
-    for _ in range(3):
+    # pressing the 완료 element doesn't always open the panel; a click at its spot does. The spot was fixed for a
+    # 1875×1200 window (1772, 1166); since the owner's Chrome restarted on 2026-12-10 new windows are 1200×1159 and
+    # the click missed, so the element is pressed first and the spot is taken from the window's bottom-right corner.
+    for n in range(4):
         if tf.idx(tf.tree(), r'^라디오 버튼 \(settable\) 공개,'): return True
-        tf.sh('bash', f'{tf.T}/k.sh', W, 'click', '--x', '1772', '--y', '1166'); tf.done(); time.sleep(2.5)
+        if n < 2: tf.press(r'^버튼 완료$'); time.sleep(2.5); continue
+        ww, wh = win_size()
+        tf.sh('bash', f'{tf.T}/k.sh', W, 'click', '--x', str(ww - 103), '--y', str(wh - 34)); tf.done(); time.sleep(2.5)
     return bool(tf.idx(tf.tree(), r'^라디오 버튼 \(settable\) 공개,'))
 if not FROM_PANEL:
     paste_into(r'^텍스트 엔트리 영역 \(settable\)$', body); time.sleep(2)
