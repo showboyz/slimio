@@ -265,6 +265,10 @@ $("target").addEventListener("change", () => { $("krange").hidden = $("target").
 $("krange").hidden = $("target").value !== "custom";
 
 // Pasted form requirements -> exact pixel size, KB range and format (js/specs.js).
+// A print size (cm/mm) the box turned into pixels at some dpi: the saved JPEG says that dpi, so it prints at the size
+// the form asked for. 2026-12-10: 3.5×4.5cm became 276×354 px (200 dpi) but the file said 300 dpi = 2.3×3.0cm printed.
+let pasted = null;   // { w, h, dpi } while the size boxes still hold what the paste box put there
+for (const id of ["cw", "ch"]) $(id).addEventListener("input", () => { pasted = null; });
 function applySpecs() {
      const out = $("specsout");
      const r = SlimSpecs.parse($("specs").value);
@@ -272,6 +276,7 @@ function applySpecs() {
      const found = [];
      if (r.w && r.h) {
              $("resize").value = "custom"; $("cw").value = r.w; $("ch").value = r.h;
+             pasted = r.usedDpi ? { w: r.w, h: r.h, dpi: r.usedDpi } : null;
              $("resize").dispatchEvent(new Event("change"));
              found.push(`${r.w}×${r.h} px`);
      }
@@ -636,8 +641,9 @@ async function make(auto) {
                              const decoded = auto && previewOf === file ? preview : null;
                              const r = await compressOne(file, opts, i === 0 ? cropState() : null, decoded);   // the frame is set on the first photo
                              if (opts.format === "jpeg" && !r.kept && (Array.isArray(resize) || PRESETS[resize])) {
-                                     r.blob = await setJpegDpi(r.blob, 300);
-                                     r.dpi = 300;
+                                     const fromPaste = pasted && Array.isArray(resize) && resize[0] === pasted.w && resize[1] === pasted.h;
+                                     r.dpi = fromPaste ? pasted.dpi : 300;
+                                     r.blob = await setJpegDpi(r.blob, r.dpi);
                              }
                              if (opts.min && opts.format === "jpeg" && r.blob.size < opts.min) {
                                      r.blob = await padJpeg(r.blob, opts.min);

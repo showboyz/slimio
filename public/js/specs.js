@@ -45,9 +45,10 @@ window.SlimSpecs = (() => {
              let m;
              while ((m = re.exec(t))) {
                      const unit = (m[4] || m[2] || "").replace(/s$/, "");
-                     const before = t.slice(Math.max(0, m.index - 30), m.index);
+                     const before = t.slice(Math.max(0, m.index - 30), m.index), after = t.slice(re.lastIndex, re.lastIndex + 8);
+                     // Korean notices put the bound after the size: "해상도 900x1200 이내" (정부24 주민등록증) is a ceiling
                      pairs.push({ a: parseFloat(m[1]), b: parseFloat(m[3]), unit: unit || "px",
-                             role: /max/.test(before) ? "max" : /min/.test(before) ? "min" : "" });
+                             role: /max/.test(before) ? "max" : /min/.test(before) ? "min" : /^\s*\)?\s*(?:이내|이하|까지|미만)/.test(after) ? "cap" : "" });
              }
              // "width 140px, height 110px" / "width: 140 pixels and height: 110 pixels"
              // A range ("가로 115~235픽셀, 세로 150~315픽셀", KPC/ITQ) gives its largest size: the most detail that passes.
@@ -58,12 +59,22 @@ window.SlimSpecs = (() => {
              const w1 = side("width|가로"), h1 = side("height|세로");
              if (w1 && h1) pairs.push({ a: parseFloat(w1[1]), b: parseFloat(h1[1]), unit: (w1[2] || h1[2] || "px").replace(/s$/, ""), role: "" });
 
-             const toPx = (v, unit) => {
+             const toPx = (v, unit, at = dpi || 200) => {
                      if (unit === "px" || unit === "pixel") return Math.round(v);
                      const inches = unit === "cm" ? v / 2.54 : unit === "mm" ? v / 25.4 : v;
-                     return Math.round(inches * (dpi || 200));
+                     return Math.round(inches * at);
              };
              const px = pairs.filter((p) => p.unit === "px" || p.unit === "pixel");
+             const print = pairs.filter((p) => !(p.unit === "px" || p.unit === "pixel"));
+             if (px.length && px.every((p) => p.role === "cap") && print.length) {
+                     // pixels only as a ceiling plus a print size ("해상도 900X1200 이내 … 3.5cm×4.5cm"): the photo is
+                     // the print size, made at 300 dpi like the size presets (or the dpi given), shrunk only to stay
+                     // under the ceiling. Before 2026-12-10 the ceiling itself was used: a 3:4 crop for a 3.5×4.5 photo.
+                     const c = print[0], cap = px[0], at = dpi || 300;
+                     const k = Math.min(1, cap.a / toPx(c.a, c.unit, at), cap.b / toPx(c.b, c.unit, at));
+                     const w = toPx(c.a, c.unit, at * k), h = toPx(c.b, c.unit, at * k);
+                     if (w >= 16 && h >= 16) return { w, h, dpi, usedDpi: Math.round(at * k), fromUnit: c.unit, notes };
+             }
              let pick = null;
              if (px.length) {
                      // a min/max pair ("minimum 250 x 80 and maximum 580 x 180"): use the max, it fits both
@@ -75,7 +86,8 @@ window.SlimSpecs = (() => {
              if (!pick) return { notes };
              const w = toPx(pick.a, pick.unit), h = toPx(pick.b, pick.unit);
              if (w < 16 || h < 16 || w > 4000 || h > 4000) return { notes };
-             return { w, h, dpi, fromUnit: pick.unit, notes };
+             // usedDpi: the dpi the print size was turned into pixels at, so the saved file can say the same
+             return { w, h, dpi, usedDpi: pick.unit === "px" || pick.unit === "pixel" ? null : dpi || 200, fromUnit: pick.unit, notes };
      }
 
      // "aspect ratio of signature (height : width) = 1 : r, where r must be between 2.75 and 3.75"
@@ -106,7 +118,7 @@ window.SlimSpecs = (() => {
                      d.w = Math.round(r >= 1 ? 400 : 400 * r); d.h = Math.round(r >= 1 ? 400 / r : 400);
                      d.fromUnit = "ratio";
              }
-             return { ...s, w: d.w || null, h: d.h || null, dpi: d.dpi || null, fromUnit: d.fromUnit || null, format, notes: d.notes || [] };
+             return { ...s, w: d.w || null, h: d.h || null, dpi: d.dpi || null, usedDpi: d.usedDpi || null, fromUnit: d.fromUnit || null, format, notes: d.notes || [] };
      }
 
      return { parse };

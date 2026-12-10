@@ -1261,6 +1261,23 @@ function toolTests() {
     if (r.bytes.length > want.max * 1000 || r.bytes.length < (want.min || 0) * 1024) return `${KB(r.bytes.length)} is outside ${want.min || 0}–${want.max}KB`;
     return null;
   });
+  // the saved JPEG says the dpi the pasted print size was turned into pixels at, so it prints at that size (before
+  // 12/10 a 3×4cm paste made 236×315 px but the file said 300 dpi = 2.0×2.7cm on paper); a pixel ceiling with a print
+  // size (정부24 주민등록증 "해상도 900X1200 이내 … 3.5cm×4.5cm") makes the print size at 300 dpi, not a 900×1200 3:4 crop
+  for (const [text, w, h, d] of [["사진: 반명함판(3cm✕4cm), 정면 상반신, 100KB 이하 JPG", 236, 315, 200],
+    ["JPG형식 사진만 가능하며 용량은 1M이하(해상도 900X1200 이내) 입니다. 6개월 이내 촬영한 상반신 사진(가로3cm×세로4cm 또는 3.5cm×4.5cm)", 413, 531, 300]])
+    both("compress-id-photo.html", `pasted print size ${w}×${h} saved at ${d} dpi`, async (p) => {
+      const fold = await p.$("details.specs:not([open]) > summary");
+      if (fold) await fold.click();
+      await p.fill("#specs", text);
+      await p.waitForSelector("#specsout:not([hidden])");
+      await p.setInputFiles("#images", F("photo.jpg"));
+      await photoResult(p);
+      const b = (await download(p, "#result a[download]")).bytes, s = imageSize(b);
+      if (!s || s.w !== w || s.h !== h) return `${s ? s.w + "×" + s.h : "not an image"}, expected ${w}×${h}`;
+      const dpi = b[3] === 0xe0 && b[13] === 1 ? [(b[14] << 8) | b[15], (b[16] << 8) | b[17]] : null;
+      return dpi && dpi[0] === d && dpi[1] === d ? null : `saved at ${dpi ? dpi.join("×") : "no"} dpi, expected ${d}`;
+    });
   const live =["/ sharp mode", "/ko/ sharp mode", "/compress-pdf-to-1mb.html", "/compress-pdf-to-500kb.html keeps"];
   return T.filter((t) => (!filters.length || filters.some((f) => t.name.includes(f))) && (!LIVE || live.some((l) => t.name.startsWith(l))));
 }
