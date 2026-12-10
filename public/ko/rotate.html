@@ -193,6 +193,14 @@
       </ul>
       <h3>스캔한 PDF가 옆으로 누워 있다면</h3>
       <p>스캐너나 휴대폰 스캔 앱은 가로로 놓인 문서를 옆으로 누운 채 저장하는 경우가 많아요. 90°나 270°로 돌리면 대부분 바로잡혀요. 거꾸로 뒤집혀 있다면 180°를 고르세요.</p>
+      <h3>직접 해 봤어요: 돌리면 크기가 바뀔까</h3>
+      <p>2026년 12월 10일, 맥북 프로(M4 Pro)의 크롬에서 시험용 예시 파일 두 개를 시계 방향 90°로 돌려 봤어요.</p>
+      <div class="table-wrap"><table>
+          <tr><th>파일</th><th>크기 (전 → 후)</th><th>걸린 시간</th></tr>
+          <tr><td>휴대폰 스캔처럼 A4 300dpi 사진 4장으로 만든 PDF</td><td>3.86MB → 3.86MB</td><td>0.06초</td></tr>
+          <tr><td>크롬에서 PDF로 저장한 10쪽 한글 보고서</td><td>263.2KB → 182.7KB</td><td>0.15초</td></tr>
+      </table></div>
+      <p>두 파일 모두 모든 쪽의 방향 값만 90°로 바뀌었어요. 스캔은 차이가 325바이트뿐이라 사실상 그대로였어요. 보고서가 작아진 건 회전 때문이 아니라, 돌린 파일을 새로 저장하면서 PDF 안의 구조 정보가 압축됐기 때문이에요. 180°로 돌려도 똑같이 182.7KB였어요. 돌린 보고서에서 글자를 뽑아 보니 ‘사업 개요’, ‘신규 고객’ 같은 문장이 빠짐없이 남아 있었어요. 글자를 그림으로 바꾸지 않으니 돌린 뒤에도 검색할 수 있어요.</p>
       <h3>한 페이지만 돌리고 싶다면</h3>
       <p>이 도구는 모든 페이지를 같이 돌려요. 특정 페이지만 돌리려면 미리보기에서 페이지별로 회전할 수 있는 <a href="/ko/organize.html">페이지 순서 변경</a>을 쓰세요. 돌린 뒤 용량을 줄이려면 <a href="/ko/">PDF 압축</a>을 쓰면 돼요.</p>
       <h3>화질 손실 없이 돌려요</h3>
@@ -229,9 +237,9 @@
 <section class="more guide-links">
       <h2 class="more-h">관련 가이드</h2>
       <div class="guide-list">
-      <a class="guide-card" href="/ko/guides/multiple-photos-to-pdf.html" data-umami-event="tool-guide" data-umami-event-guide="multiple-photos-to-pdf" data-umami-event-page="rotate.html"><b>사진 여러 장을 PDF 하나로: 아이폰·갤럭시에서 만들고 200KB·1MB 용량까지 맞추기</b><small>휴대폰 사진 여러 장을 PDF 한 파일로 묶는 방법을 아이폰(미리보기·메모 스캔), 갤럭시(갤러리 어시스턴트·인쇄), 컴퓨터별로 정리했어요. 사진 3장(11.3MB)을 1MB·200KB·100KB로 줄여 글씨가 어디까지 읽히는지 직접 비교했고, 같은 용량에서 더 선명하게 만드는 요령도 담았어요.</small></a>
-      <a class="guide-card" href="/ko/guides/pdf-compression-explained.html" data-umami-event="tool-guide" data-umami-event-guide="pdf-compression-explained" data-umami-event-page="rotate.html"><b>PDF 용량 줄이기 원리: 글자는 선명하게, 용량만 줄이는 법</b><small>PDF가 왜 무거운지, 압축하면 무엇이 바뀌고 무엇이 그대로인지, 글자를 선명하게 두면서 100KB·500KB·1MB 같은 정해진 용량에 맞추는 방법을 원리부터 정리했어요.</small></a>
-      <a class="guide-card" href="/ko/guides/mail-attachment-size-limit.html" data-umami-event="tool-guide" data-umami-event-guide="mail-attachment-size-limit" data-umami-event-page="rotate.html"><b>메일·카톡 첨부파일 용량 제한 총정리: 네이버 10MB·다음 25MB·지메일 25MB, 넘으면 어떻게 될까</b><small>메일 일반 첨부는 네이버 10MB, 다음·지메일 25MB, 카카오톡은 300MB까지예요. 넘으면 30일 뒤 사라지는 대용량 첨부나 드라이브 링크로 바뀌어요. 다음·카카오메일·아웃룩·회사 메일까지 고객센터 기준으로 정리하고, 36MB 서류 PDF를 10MB·5MB·2MB·1MB로 줄여 작은 글씨가 어떻게 남는지도 직접 비교했어요.</small></a>
+      <a class="guide-card" href="/ko/guides/multiple-photos-to-pdf.html" data-umami-event="tool-guide" data-umami-event-guide="multiple-photos-to-pdf" data-umami-event-page="rotate.html"><b>사진 여러 장을 PDF 하나로, 200KB엔 몇 장까지? 아이폰·갤럭시 방법과 용량 실험</b><small>휴대폰 사진 여러 장을 PDF 한 파일로 묶는 방법을 아이폰(미리보기·메모 스캔), 갤럭시(갤러리 어시스턴트·인쇄), 컴퓨터별로 정리했어요. 사진 3장(11.3MB)을 1MB·200KB·100KB로 줄여 글씨가 어디까지 읽히는지 직접 비교했고, 같은 용량에서 더 선명하게 만드는 요령도 담았어요.</small></a>
+      <a class="guide-card" href="/ko/guides/pdf-compression-explained.html" data-umami-event="tool-guide" data-umami-event-guide="pdf-compression-explained" data-umami-event-page="rotate.html"><b>PDF를 압축하면 글자가 흐려질까? 용량이 커지는 이유와 압축 원리</b><small>PDF가 왜 무거운지, 압축하면 무엇이 바뀌고 무엇이 그대로인지, 글자를 선명하게 두면서 100KB·500KB·1MB 같은 정해진 용량에 맞추는 방법을 원리부터 정리했어요.</small></a>
+      <a class="guide-card" href="/ko/guides/mail-attachment-size-limit.html" data-umami-event="tool-guide" data-umami-event-guide="mail-attachment-size-limit" data-umami-event-page="rotate.html"><b>메일 첨부 용량이 넘으면 어떻게 될까? 네이버 10MB·다음·지메일 25MB·카톡 300MB 정리</b><small>메일 일반 첨부는 네이버 10MB, 다음·지메일 25MB, 카카오톡은 300MB까지예요. 넘으면 30일 뒤 사라지는 대용량 첨부나 드라이브 링크로 바뀌어요. 다음·카카오메일·아웃룩·회사 메일까지 고객센터 기준으로 정리하고, 36MB 서류 PDF를 10MB·5MB·2MB·1MB로 줄여 작은 글씨가 어떻게 남는지도 직접 비교했어요.</small></a>
       </div>
 </section>
 <!-- guide-links:end -->

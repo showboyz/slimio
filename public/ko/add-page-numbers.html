@@ -230,6 +230,15 @@
       </ul>
       <h3>표지는 번호 없이</h3>
       <p>보고서나 논문은 보통 표지에 번호를 넣지 않아요. <b>앞 페이지 건너뛰기</b>를 “1페이지”로 두면 둘째 페이지부터 번호가 들어가요. 시작 번호도 바꿀 수 있어요.</p>
+      <h3>직접 해 봤어요: 번호를 넣으면 얼마나 커질까</h3>
+      <p>2026년 12월 10일, 맥북 프로(M4 Pro)의 크롬에서 시험용 예시 파일 두 개에 번호를 넣어 봤어요. 크롬에서 PDF로 저장한 10쪽짜리 한글 보고서(263.2KB)와, 휴대폰 스캔처럼 A4 300dpi 사진 4장으로 만든 PDF(3.86MB)예요.</p>
+      <div class="table-wrap"><table>
+          <tr><th>파일 · 설정</th><th>결과 크기</th><th>번호가 더한 크기</th></tr>
+          <tr><td>보고서, 기본값 (아래 가운데 · 1 · 11pt)</td><td>184.8KB</td><td>약 2.1KB</td></tr>
+          <tr><td>보고서, ‘Page 1 of 10’ 형식 · 표지 건너뛰기</td><td>184.7KB</td><td>약 2.0KB</td></tr>
+          <tr><td>스캔 4쪽, 기본값</td><td>3.86MB</td><td>약 1.0KB</td></tr>
+      </table></div>
+      <p>번호는 숫자와 영어로만 들어가서 한글 글꼴을 따로 넣지 않아요. 그래서 더해지는 크기가 몇 KB에 그쳤어요. 번호도 글자로 들어가서, 표지를 건너뛴 파일에서는 ‘Page 1 of 9’부터 ‘Page 9 of 9’까지 검색됐고 원래 한글 문장도 그대로 검색됐어요. 보고서 전체가 263.2KB보다 작아진 건 번호를 넣은 파일을 새로 저장하면서 PDF 안의 구조 정보가 압축됐기 때문이에요. 번호 없이 새로 저장만 해도 182.7KB라서, 그 차이를 번호가 더한 크기로 적었어요. 10쪽에 번호를 넣는 데 0.15초 걸렸어요.</p>
       <h3>함께 쓰면 좋은 도구</h3>
       <p>번호를 넣기 전에 순서부터 정리하려면 <a href="/ko/organize.html">페이지 순서 변경</a>을, 여러 파일을 먼저 하나로 묶으려면 <a href="/ko/merge.html">PDF 합치기</a>를 쓰세요. 검토용 사본이라면 <a href="/ko/watermark.html">워터마크</a>도 함께 넣을 수 있어요.</p>
       <h3>자주 쓰는 설정</h3>
@@ -269,9 +278,9 @@
 <section class="more guide-links">
       <h2 class="more-h">관련 가이드</h2>
       <div class="guide-list">
-      <a class="guide-card" href="/ko/guides/multiple-photos-to-pdf.html" data-umami-event="tool-guide" data-umami-event-guide="multiple-photos-to-pdf" data-umami-event-page="add-page-numbers.html"><b>사진 여러 장을 PDF 하나로: 아이폰·갤럭시에서 만들고 200KB·1MB 용량까지 맞추기</b><small>휴대폰 사진 여러 장을 PDF 한 파일로 묶는 방법을 아이폰(미리보기·메모 스캔), 갤럭시(갤러리 어시스턴트·인쇄), 컴퓨터별로 정리했어요. 사진 3장(11.3MB)을 1MB·200KB·100KB로 줄여 글씨가 어디까지 읽히는지 직접 비교했고, 같은 용량에서 더 선명하게 만드는 요령도 담았어요.</small></a>
-      <a class="guide-card" href="/ko/guides/pdf-compression-explained.html" data-umami-event="tool-guide" data-umami-event-guide="pdf-compression-explained" data-umami-event-page="add-page-numbers.html"><b>PDF 용량 줄이기 원리: 글자는 선명하게, 용량만 줄이는 법</b><small>PDF가 왜 무거운지, 압축하면 무엇이 바뀌고 무엇이 그대로인지, 글자를 선명하게 두면서 100KB·500KB·1MB 같은 정해진 용량에 맞추는 방법을 원리부터 정리했어요.</small></a>
-      <a class="guide-card" href="/ko/guides/mail-attachment-size-limit.html" data-umami-event="tool-guide" data-umami-event-guide="mail-attachment-size-limit" data-umami-event-page="add-page-numbers.html"><b>메일·카톡 첨부파일 용량 제한 총정리: 네이버 10MB·다음 25MB·지메일 25MB, 넘으면 어떻게 될까</b><small>메일 일반 첨부는 네이버 10MB, 다음·지메일 25MB, 카카오톡은 300MB까지예요. 넘으면 30일 뒤 사라지는 대용량 첨부나 드라이브 링크로 바뀌어요. 다음·카카오메일·아웃룩·회사 메일까지 고객센터 기준으로 정리하고, 36MB 서류 PDF를 10MB·5MB·2MB·1MB로 줄여 작은 글씨가 어떻게 남는지도 직접 비교했어요.</small></a>
+      <a class="guide-card" href="/ko/guides/multiple-photos-to-pdf.html" data-umami-event="tool-guide" data-umami-event-guide="multiple-photos-to-pdf" data-umami-event-page="add-page-numbers.html"><b>사진 여러 장을 PDF 하나로, 200KB엔 몇 장까지? 아이폰·갤럭시 방법과 용량 실험</b><small>휴대폰 사진 여러 장을 PDF 한 파일로 묶는 방법을 아이폰(미리보기·메모 스캔), 갤럭시(갤러리 어시스턴트·인쇄), 컴퓨터별로 정리했어요. 사진 3장(11.3MB)을 1MB·200KB·100KB로 줄여 글씨가 어디까지 읽히는지 직접 비교했고, 같은 용량에서 더 선명하게 만드는 요령도 담았어요.</small></a>
+      <a class="guide-card" href="/ko/guides/pdf-compression-explained.html" data-umami-event="tool-guide" data-umami-event-guide="pdf-compression-explained" data-umami-event-page="add-page-numbers.html"><b>PDF를 압축하면 글자가 흐려질까? 용량이 커지는 이유와 압축 원리</b><small>PDF가 왜 무거운지, 압축하면 무엇이 바뀌고 무엇이 그대로인지, 글자를 선명하게 두면서 100KB·500KB·1MB 같은 정해진 용량에 맞추는 방법을 원리부터 정리했어요.</small></a>
+      <a class="guide-card" href="/ko/guides/mail-attachment-size-limit.html" data-umami-event="tool-guide" data-umami-event-guide="mail-attachment-size-limit" data-umami-event-page="add-page-numbers.html"><b>메일 첨부 용량이 넘으면 어떻게 될까? 네이버 10MB·다음·지메일 25MB·카톡 300MB 정리</b><small>메일 일반 첨부는 네이버 10MB, 다음·지메일 25MB, 카카오톡은 300MB까지예요. 넘으면 30일 뒤 사라지는 대용량 첨부나 드라이브 링크로 바뀌어요. 다음·카카오메일·아웃룩·회사 메일까지 고객센터 기준으로 정리하고, 36MB 서류 PDF를 10MB·5MB·2MB·1MB로 줄여 작은 글씨가 어떻게 남는지도 직접 비교했어요.</small></a>
       </div>
 </section>
 <!-- guide-links:end -->

@@ -212,6 +212,16 @@
       </ul>
       <h3>대외비 · 사본 · 초안 표시</h3>
       <p>외부로 나가면 안 되는 문서, 검토용 초안, 제출용 사본에 워터마크를 넣으면 용도를 분명히 보여 줄 수 있어요. 신분증이나 통장 사본에 “OO 제출용”처럼 적어 두면 다른 곳에 도용되는 걸 막는 데도 도움이 돼요.</p>
+      <h3>직접 해 봤어요: 워터마크가 더하는 크기</h3>
+      <p>2026년 12월 10일, 맥북 프로(M4 Pro)의 크롬에서 시험용 예시 파일 두 개에 워터마크를 넣어 봤어요. 크롬에서 PDF로 저장한 10쪽짜리 한글 보고서(263.2KB)와, 휴대폰 스캔처럼 A4 300dpi 사진 4장으로 만든 PDF(3.86MB)예요.</p>
+      <div class="table-wrap"><table>
+          <tr><th>파일 · 문구 · 배치</th><th>더해진 크기</th></tr>
+          <tr><td>보고서 10쪽, ‘대외비’ 대각선 (기본값)</td><td>약 8.8KB</td></tr>
+          <tr><td>보고서 10쪽, ‘예시은행 제출용 2026.12.10’ 반복</td><td>약 29.2KB</td></tr>
+          <tr><td>보고서 10쪽, ‘COPY’ 대각선</td><td>약 2.8KB</td></tr>
+          <tr><td>스캔 4쪽, ‘대외비’ 대각선</td><td>약 7.3KB</td></tr>
+      </table></div>
+      <p>한글 문구는 이미지 한 장으로 만들어 모든 쪽에 같이 써요. 그래서 10쪽(약 8.8KB)과 4쪽(약 7.3KB)에 넣은 크기가 비슷했어요. 영어 문구는 글자로 들어가서 더 작고 검색도 되지만, 한글 문구는 그림이라 검색되지 않아요. 워터마크를 넣은 뒤에도 원래 한글 문장은 그대로 검색됐고, 10쪽에 넣는 데 0.2초쯤 걸렸어요. 더해진 크기는 워터마크 없이 새로 저장한 파일과 비교한 값이에요. 크롬에서 만든 보고서는 새로 저장하면 PDF 안의 구조 정보가 압축돼 182.7KB가 되기 때문에, 워터마크를 넣은 결과도 원본보다 작았어요.</p>
       <h3>한글 워터마크도 돼요</h3>
       <p>영문은 선명한 글자로, 한글이나 일본어처럼 다른 문자는 고해상도 이미지로 찍혀요. 기기에서 표시할 수 있는 글자라면 모두 쓸 수 있어요. 검토용 사본에는 <a href="/ko/add-page-numbers.html">페이지 번호</a>도 함께 넣어 보세요.</p>
       <h3>스타일 고르는 법</h3>
@@ -248,9 +258,9 @@
 <section class="more guide-links">
       <h2 class="more-h">관련 가이드</h2>
       <div class="guide-list">
-      <a class="guide-card" href="/ko/guides/multiple-photos-to-pdf.html" data-umami-event="tool-guide" data-umami-event-guide="multiple-photos-to-pdf" data-umami-event-page="watermark.html"><b>사진 여러 장을 PDF 하나로: 아이폰·갤럭시에서 만들고 200KB·1MB 용량까지 맞추기</b><small>휴대폰 사진 여러 장을 PDF 한 파일로 묶는 방법을 아이폰(미리보기·메모 스캔), 갤럭시(갤러리 어시스턴트·인쇄), 컴퓨터별로 정리했어요. 사진 3장(11.3MB)을 1MB·200KB·100KB로 줄여 글씨가 어디까지 읽히는지 직접 비교했고, 같은 용량에서 더 선명하게 만드는 요령도 담았어요.</small></a>
-      <a class="guide-card" href="/ko/guides/pdf-compression-explained.html" data-umami-event="tool-guide" data-umami-event-guide="pdf-compression-explained" data-umami-event-page="watermark.html"><b>PDF 용량 줄이기 원리: 글자는 선명하게, 용량만 줄이는 법</b><small>PDF가 왜 무거운지, 압축하면 무엇이 바뀌고 무엇이 그대로인지, 글자를 선명하게 두면서 100KB·500KB·1MB 같은 정해진 용량에 맞추는 방법을 원리부터 정리했어요.</small></a>
-      <a class="guide-card" href="/ko/guides/mail-attachment-size-limit.html" data-umami-event="tool-guide" data-umami-event-guide="mail-attachment-size-limit" data-umami-event-page="watermark.html"><b>메일·카톡 첨부파일 용량 제한 총정리: 네이버 10MB·다음 25MB·지메일 25MB, 넘으면 어떻게 될까</b><small>메일 일반 첨부는 네이버 10MB, 다음·지메일 25MB, 카카오톡은 300MB까지예요. 넘으면 30일 뒤 사라지는 대용량 첨부나 드라이브 링크로 바뀌어요. 다음·카카오메일·아웃룩·회사 메일까지 고객센터 기준으로 정리하고, 36MB 서류 PDF를 10MB·5MB·2MB·1MB로 줄여 작은 글씨가 어떻게 남는지도 직접 비교했어요.</small></a>
+      <a class="guide-card" href="/ko/guides/multiple-photos-to-pdf.html" data-umami-event="tool-guide" data-umami-event-guide="multiple-photos-to-pdf" data-umami-event-page="watermark.html"><b>사진 여러 장을 PDF 하나로, 200KB엔 몇 장까지? 아이폰·갤럭시 방법과 용량 실험</b><small>휴대폰 사진 여러 장을 PDF 한 파일로 묶는 방법을 아이폰(미리보기·메모 스캔), 갤럭시(갤러리 어시스턴트·인쇄), 컴퓨터별로 정리했어요. 사진 3장(11.3MB)을 1MB·200KB·100KB로 줄여 글씨가 어디까지 읽히는지 직접 비교했고, 같은 용량에서 더 선명하게 만드는 요령도 담았어요.</small></a>
+      <a class="guide-card" href="/ko/guides/pdf-compression-explained.html" data-umami-event="tool-guide" data-umami-event-guide="pdf-compression-explained" data-umami-event-page="watermark.html"><b>PDF를 압축하면 글자가 흐려질까? 용량이 커지는 이유와 압축 원리</b><small>PDF가 왜 무거운지, 압축하면 무엇이 바뀌고 무엇이 그대로인지, 글자를 선명하게 두면서 100KB·500KB·1MB 같은 정해진 용량에 맞추는 방법을 원리부터 정리했어요.</small></a>
+      <a class="guide-card" href="/ko/guides/mail-attachment-size-limit.html" data-umami-event="tool-guide" data-umami-event-guide="mail-attachment-size-limit" data-umami-event-page="watermark.html"><b>메일 첨부 용량이 넘으면 어떻게 될까? 네이버 10MB·다음·지메일 25MB·카톡 300MB 정리</b><small>메일 일반 첨부는 네이버 10MB, 다음·지메일 25MB, 카카오톡은 300MB까지예요. 넘으면 30일 뒤 사라지는 대용량 첨부나 드라이브 링크로 바뀌어요. 다음·카카오메일·아웃룩·회사 메일까지 고객센터 기준으로 정리하고, 36MB 서류 PDF를 10MB·5MB·2MB·1MB로 줄여 작은 글씨가 어떻게 남는지도 직접 비교했어요.</small></a>
       </div>
 </section>
 <!-- guide-links:end -->

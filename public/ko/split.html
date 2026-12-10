@@ -195,6 +195,16 @@
       </ul>
       <h3>이럴 때 쓰세요</h3>
       <p>두꺼운 서류에서 제출할 페이지만 떼어 낼 때, 여러 사람의 서류가 한 번에 스캔된 파일을 사람별로 나눌 때, 너무 커서 한 번에 올라가지 않는 PDF를 나눠 올릴 때 편해요.</p>
+      <h3>직접 해 봤어요: 1쪽만 뽑으면 얼마나 작아질까</h3>
+      <p>2026년 12월 10일, 맥북 프로(M4 Pro)의 크롬에서 시험용 예시 파일 두 개를 나눠 봤어요. 크롬에서 PDF로 저장한 10쪽짜리 한글 보고서(263.2KB)와, 휴대폰 스캔처럼 A4 300dpi 사진 4장으로 만든 PDF(3.86MB)예요.</p>
+      <div class="table-wrap"><table>
+          <tr><th>나눈 방식</th><th>결과</th></tr>
+          <tr><td>보고서에서 1쪽만</td><td>137.4KB (원본의 52%)</td></tr>
+          <tr><td>보고서에서 1~3쪽</td><td>150.8KB (원본의 57%)</td></tr>
+          <tr><td>보고서를 한 페이지씩 (ZIP)</td><td>PDF 10개, 하나에 105~137KB, 모두 더하면 1.15MB</td></tr>
+          <tr><td>스캔에서 1쪽만</td><td>997.8KB (원본의 25%)</td></tr>
+      </table></div>
+      <p>스캔은 뽑은 쪽 수만큼 줄었지만, 글자로 된 보고서는 1쪽만 뽑아도 절반 넘게 남았어요. 문서 전체에 쓰인 한글 글꼴 데이터가 나눈 파일마다 통째로 따라가기 때문이에요. 그래서 한 페이지씩 나눈 10개를 더하면 원본의 4배가 넘었어요. 뽑은 쪽의 글자는 그대로 검색됐고, 1쪽 뽑기는 0.1초, 10쪽을 ZIP으로 나누기는 0.8초 걸렸어요. 업로드 용량 때문에 나누는 거라면, 글자 PDF는 쪽 수에 비례해 작아지지 않는다는 점을 알아 두세요.</p>
       <h3>페이지를 빼고 싶다면</h3>
       <p>필요한 페이지를 고르는 대신 필요 없는 페이지를 지우고 싶다면 <a href="/ko/delete-pages.html">페이지 삭제</a>를, 순서까지 바꾸려면 <a href="/ko/organize.html">페이지 순서 변경</a>을 쓰세요.</p>
       <h3>페이지 범위 쓰는 법</h3>
@@ -231,9 +241,9 @@
 <section class="more guide-links">
       <h2 class="more-h">관련 가이드</h2>
       <div class="guide-list">
-      <a class="guide-card" href="/ko/guides/multiple-photos-to-pdf.html" data-umami-event="tool-guide" data-umami-event-guide="multiple-photos-to-pdf" data-umami-event-page="split.html"><b>사진 여러 장을 PDF 하나로: 아이폰·갤럭시에서 만들고 200KB·1MB 용량까지 맞추기</b><small>휴대폰 사진 여러 장을 PDF 한 파일로 묶는 방법을 아이폰(미리보기·메모 스캔), 갤럭시(갤러리 어시스턴트·인쇄), 컴퓨터별로 정리했어요. 사진 3장(11.3MB)을 1MB·200KB·100KB로 줄여 글씨가 어디까지 읽히는지 직접 비교했고, 같은 용량에서 더 선명하게 만드는 요령도 담았어요.</small></a>
-      <a class="guide-card" href="/ko/guides/pdf-compression-explained.html" data-umami-event="tool-guide" data-umami-event-guide="pdf-compression-explained" data-umami-event-page="split.html"><b>PDF 용량 줄이기 원리: 글자는 선명하게, 용량만 줄이는 법</b><small>PDF가 왜 무거운지, 압축하면 무엇이 바뀌고 무엇이 그대로인지, 글자를 선명하게 두면서 100KB·500KB·1MB 같은 정해진 용량에 맞추는 방법을 원리부터 정리했어요.</small></a>
-      <a class="guide-card" href="/ko/guides/mail-attachment-size-limit.html" data-umami-event="tool-guide" data-umami-event-guide="mail-attachment-size-limit" data-umami-event-page="split.html"><b>메일·카톡 첨부파일 용량 제한 총정리: 네이버 10MB·다음 25MB·지메일 25MB, 넘으면 어떻게 될까</b><small>메일 일반 첨부는 네이버 10MB, 다음·지메일 25MB, 카카오톡은 300MB까지예요. 넘으면 30일 뒤 사라지는 대용량 첨부나 드라이브 링크로 바뀌어요. 다음·카카오메일·아웃룩·회사 메일까지 고객센터 기준으로 정리하고, 36MB 서류 PDF를 10MB·5MB·2MB·1MB로 줄여 작은 글씨가 어떻게 남는지도 직접 비교했어요.</small></a>
+      <a class="guide-card" href="/ko/guides/multiple-photos-to-pdf.html" data-umami-event="tool-guide" data-umami-event-guide="multiple-photos-to-pdf" data-umami-event-page="split.html"><b>사진 여러 장을 PDF 하나로, 200KB엔 몇 장까지? 아이폰·갤럭시 방법과 용량 실험</b><small>휴대폰 사진 여러 장을 PDF 한 파일로 묶는 방법을 아이폰(미리보기·메모 스캔), 갤럭시(갤러리 어시스턴트·인쇄), 컴퓨터별로 정리했어요. 사진 3장(11.3MB)을 1MB·200KB·100KB로 줄여 글씨가 어디까지 읽히는지 직접 비교했고, 같은 용량에서 더 선명하게 만드는 요령도 담았어요.</small></a>
+      <a class="guide-card" href="/ko/guides/pdf-compression-explained.html" data-umami-event="tool-guide" data-umami-event-guide="pdf-compression-explained" data-umami-event-page="split.html"><b>PDF를 압축하면 글자가 흐려질까? 용량이 커지는 이유와 압축 원리</b><small>PDF가 왜 무거운지, 압축하면 무엇이 바뀌고 무엇이 그대로인지, 글자를 선명하게 두면서 100KB·500KB·1MB 같은 정해진 용량에 맞추는 방법을 원리부터 정리했어요.</small></a>
+      <a class="guide-card" href="/ko/guides/mail-attachment-size-limit.html" data-umami-event="tool-guide" data-umami-event-guide="mail-attachment-size-limit" data-umami-event-page="split.html"><b>메일 첨부 용량이 넘으면 어떻게 될까? 네이버 10MB·다음·지메일 25MB·카톡 300MB 정리</b><small>메일 일반 첨부는 네이버 10MB, 다음·지메일 25MB, 카카오톡은 300MB까지예요. 넘으면 30일 뒤 사라지는 대용량 첨부나 드라이브 링크로 바뀌어요. 다음·카카오메일·아웃룩·회사 메일까지 고객센터 기준으로 정리하고, 36MB 서류 PDF를 10MB·5MB·2MB·1MB로 줄여 작은 글씨가 어떻게 남는지도 직접 비교했어요.</small></a>
       </div>
 </section>
 <!-- guide-links:end -->
