@@ -52,7 +52,9 @@ function pdfCheck(bytes, { pages, text, rotate } = {}) {
   }
   if (text) {
     const t = spawnSync("gs", ["-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=txtwrite", "-sOutputFile=-", f]);
-    const got = String(t.stdout).replace(/\s+/g, "");
+    // Chrome 159 (Skia/PDF m159, 2026-12) prints the fixtures with spaces that Ghostscript reads as U+0001,
+    // already in the untouched file, so control characters count as spaces here
+    const got = String(t.stdout).replace(/[\s\u0000-\u001f]+/g, "");
     for (const w of text) if (!got.includes(w.replace(/\s+/g, ""))) return `text "${w}" not found after processing`;
   }
   return null;
