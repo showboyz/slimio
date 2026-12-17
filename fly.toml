@@ -10,6 +10,13 @@ swap_size_mb = 512
 [env]
   PORT = "3001"
   HOST = "0.0.0.0"
+  # ID photo pack waitlist (server/server.cjs /api/waitlist, HANDOFF 2-118): e-mails go to /data/waitlist.jsonl
+  WAITLIST_DIR = "/data"
+
+# 1GB volume (owner 2026-12-17 "fly볼륨으로 하자"): the machine's own disk is replaced on every deploy
+[mounts]
+  source = "slimio_data"
+  destination = "/data"
 
 [http_service]
   internal_port = 3001
