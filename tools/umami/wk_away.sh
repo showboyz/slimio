@@ -14,7 +14,12 @@ osascript -l JavaScript $E/clipsave.js $B || { echo "FAIL clipboard backup"; exi
 before=" $(wins) "
 open -na "Google Chrome" --args --new-window https://blog.naver.com/todayz777
 sleep 8
-W=""; for w in $(wins); do case "$before" in *" $w "*) ;; *) W=$w;; esac; done
+# 2026-12-17: take the tallest new window, as sched_run.sh does since 12/10 (the new-window call can also bring up a
+# 115-px-high empty Chrome window that is not mine).
+W=$(orca computer list-windows --app com.google.Chrome --json | python3 -c "
+import sys,json; d=json.load(sys.stdin); r=d.get('result',d); old=set(sys.argv[1].split())
+new=[w for w in r.get('windows',[]) if str(w['id']) not in old and w.get('height',0)>=400]
+print(max(new,key=lambda w:w['height'])['id'] if new else '')" "$before")
 [ -n "$W" ] || { echo "FAIL no new window"; osascript -l JavaScript $E/cliprestore.js $B; exit 1; }
 echo "window $W"
 bash $E/guard.sh done
