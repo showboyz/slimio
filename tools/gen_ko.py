@@ -2104,6 +2104,12 @@ AB_THEME_HEAD = """
 </script>"""
 
 
+# ID photo 'complete pack' demand test (HANDOFF 2-118, owner 2026-12-17): Korean page only. The script shows
+# an offer card after the first download and a waitlist dialog (public/js/id-pack.js); it checks the path itself.
+PACK_PAGES = ["compress-id-photo.html"]
+PACK_SCRIPT = '\n<script defer src="/js/id-pack.js?v=0"></script>'
+
+
 def build(page):
     d = KO[page]
     s = open(os.path.join(ROOT, page)).read()
@@ -2111,6 +2117,8 @@ def build(page):
     s = set_ld(s, d, page)
     if page in AB_THEME_PAGES:
         s = sub1(r'(<link rel="stylesheet" href="/style\.css\?v=[a-z0-9]+" />)', lambda m: m.group(1) + AB_THEME_HEAD, s, f"{page} theme A/B")
+    if page in PACK_PAGES:
+        s = sub1(r'(<script defer src="/lib\.js\?v=[a-z0-9]+"></script>)', lambda m: m.group(1) + PACK_SCRIPT, s, f"{page} id pack")
     s = sub1(r'(<div class="hero">\s*<h1>).*?(</h1>\s*<p>).*?(</p>)', lambda m: m.group(1) + d["h1"] + m.group(2) + d["lead"] + m.group(3), s, f"{page} hero")
     image_page = page.startswith("compress-image") or page in ("compress-id-photo.html", "us-visa-photo.html")   # built from compress-image.html
     ui = (d.get("ui") or (KO["compress-image.html"]["ui"] if image_page else [])) + d.get("ui_extra", []) + (SIZE_UI if page in SIZE_PAGES else [])

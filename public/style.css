@@ -365,6 +365,94 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 30px 0 40
 .next-steps .tcard { background: #121a22; flex-direction: column; gap: 4px; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+/* ID photo 'complete pack' demand test (public/js/id-pack.js, HANDOFF 2-118): offer card + waitlist dialog.
+   A light card in both themes, matched to the AI model photo (Sora, white and pale blue): the photo's left
+   edge fades into the card. Colours here are none of tools/gen_theme_light.py's dark ones, so the light
+   theme leaves them as they are. */
+.pack-offer {
+   position: relative; margin: 16px 0 0; border-radius: 18px; overflow: hidden; text-align: left;
+   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+   background: linear-gradient(115deg, #f8fbff 0%, #eef4fc 55%, #e3edf9 100%);
+   border: 1px solid #d7e4f3; color: #15233a; box-shadow: 0 12px 32px rgba(12, 28, 56, 0.22);
+   animation: rise 0.3s ease-out;
+}
+.pack-offer .pack-tx { grid-column: 1; grid-row: 1; padding: 22px 6px 22px 22px; position: relative; z-index: 1; }
+.pack-offer .pack-pic { grid-column: 2; grid-row: 1; position: relative; margin: 0; min-height: 240px; }
+.pack-offer .pack-pic img {
+   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 30%;
+   -webkit-mask-image: linear-gradient(to right, transparent 0, black 30%); mask-image: linear-gradient(to right, transparent 0, black 30%);
+}
+.pack-eyebrow {
+   display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px;
+   font-size: 11px; font-weight: 700; letter-spacing: 0.03em; color: #2c69ad; background: #dde9f8;
+}
+.pack-offer .pack-h { display: block; font-size: 19px; line-height: 1.35; font-weight: 800; color: #15233a; margin-bottom: 8px; }
+.pack-offer .pack-p { font-size: 13.5px; line-height: 1.6; color: #4a5a70; margin: 0 0 16px; }
+.pack-buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pack-price { display: flex; flex-direction: column; line-height: 1.25; }
+.pack-price small { font-size: 12px; color: #5b6b80; }
+.pack-price b { font-size: 23px; font-weight: 800; color: #15233a; letter-spacing: -0.01em; }
+.pack-go {
+   background: #0a875a; color: #ffffff; border: 0; border-radius: 12px; padding: 12px 18px;
+   font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.15s; box-shadow: 0 6px 14px rgba(10, 135, 90, 0.28);
+}
+.pack-go:hover { background: #0b9a67; transform: translateY(-1px); }
+.pack-go:disabled { background: #9fb3a9; box-shadow: none; cursor: default; transform: none; }
+.pack-ai {
+   position: absolute; right: 10px; bottom: 10px; padding: 2px 8px; border-radius: 999px;
+   font-size: 10.5px; letter-spacing: 0.02em; color: #ffffff; background: rgba(20, 35, 58, 0.55);
+}
+.pack-offer .pack-x {
+   position: absolute; top: 10px; right: 10px; z-index: 2; width: 30px; height: 30px; border: 0; border-radius: 50%;
+   background: rgba(255, 255, 255, 0.88); color: #3a4a60; font-size: 18px; line-height: 1; cursor: pointer;
+   box-shadow: 0 1px 4px rgba(12, 28, 56, 0.2);
+}
+@media (max-width: 560px) {
+   .pack-offer { grid-template-columns: 1fr; }
+   .pack-offer .pack-pic { grid-column: 1; grid-row: 1; min-height: 0; height: 210px; }
+   .pack-offer .pack-pic img {
+      object-position: 50% 30%;
+      -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%); mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+   }
+   .pack-offer .pack-tx { grid-row: 2; padding: 2px 18px 18px; }
+   .pack-offer .pack-h { font-size: 18px; }
+}
+.pack-dlg {
+   width: min(420px, calc(100% - 32px)); margin: auto; padding: 0; border-radius: 18px; overflow: hidden;
+   background: #f8fbff; color: #15233a; border: 1px solid #d7e4f3; box-shadow: 0 24px 60px rgba(8, 16, 32, 0.4);
+}
+.pack-dlg::backdrop { background: rgba(8, 14, 26, 0.6); }
+.pack-dlg .pack-pic { position: relative; margin: 0; height: 128px; }
+.pack-dlg .pack-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 28%; }
+.pack-dlg form { padding: 18px 22px 22px; }
+.pack-dlg h3 { font-size: 19px; font-weight: 800; color: #15233a; margin-bottom: 4px; }
+.pack-dlg p { color: #4a5a70; font-size: 13.5px; margin-bottom: 14px; }
+.pack-dlg fieldset { border: 0; margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pack-dlg legend { font-size: 14px; font-weight: 700; color: #15233a; margin-bottom: 8px; }
+.pack-dlg fieldset label {
+   display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; cursor: pointer;
+   font-size: 14px; color: #15233a; background: #ffffff; border: 1px solid #d7e4f3; transition: 0.15s;
+}
+.pack-dlg fieldset label:has(input:checked) { border-color: #0a875a; background: #e9f7f0; }
+.pack-dlg input[type=radio] { accent-color: #0a875a; }
+.pack-dlg .pack-mail { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #15233a; margin-bottom: 6px; }
+.pack-dlg .pack-mail small { color: #5b6b80; font-weight: 400; }
+.pack-dlg input[type=email] {
+   width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid #cddbec;
+   background: #ffffff; color: #15233a; font-size: 15px;
+}
+.pack-dlg input[type=email]:focus { outline: 2px solid #0a875a; outline-offset: 1px; }
+.pack-dlg .pack-note { font-size: 12px; color: #5b6b80; }
+.pack-dlg .pack-note a { color: #0a875a; text-decoration: underline; }
+.pack-dlg .pack-msg { color: #15233a; font-size: 14.5px; font-weight: 600; }
+.pack-dlg .pack-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.pack-dlg [hidden] { display: none; }
+.pack-btns { display: flex; gap: 10px; align-items: center; }
+.pack-close {
+   background: transparent; border: 1px solid #cddbec; color: #4a5a70; border-radius: 12px;
+   padding: 11px 16px; font-size: 14px; cursor: pointer;
+}
+
 .more { max-width: 920px; margin: 56px auto 0; padding: 0 20px; }
 .feature {
    display: flex; align-items: center; gap: 26px; padding: 24px 28px; border-radius: 20px; color: var(--text);

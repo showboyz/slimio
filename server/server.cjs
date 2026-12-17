@@ -13,6 +13,12 @@ const STATS_KEY = process.env.STATS_KEY || "";                              // /
 const PUBLIC_DIR = process.env.PUBLIC_DIR || path.join(__dirname, "..", "public");
 const MAX_UPLOAD = 50 * 1024 * 1024; // 256MB machine: cap uploads so one request can't OOM it
 const LEVELS = new Set(["screen", "ebook", "printer", "prepress"]);
+// Waitlist of the ID photo 'complete pack' demand test (HANDOFF 2-118): e-mails go to
+// WAITLIST_DIR/waitlist.jsonl, which must be a Fly volume (the machine's own disk is replaced on
+// every deploy). Without WAITLIST_DIR, or if it doesn't exist, nothing is kept and /api/waitlist answers 503.
+const WAITLIST_DIR = process.env.WAITLIST_DIR || "";
+const WAITLIST_FILE = WAITLIST_DIR && fs.existsSync(WAITLIST_DIR) ? path.join(WAITLIST_DIR, "waitlist.jsonl") : "";
+const WAITLIST_USES = new Set(["job", "exam", "id", "etc"]);
 
 // One Ghostscript job at a time: on a 256MB machine a traffic spike with several
 // big PDFs in parallel would run out of memory. Extra requests wait in line; once
@@ -73,12 +79,13 @@ let byKey = new Map();    // "d:<device>" or "i:<ip>" -> uses
 let byIp = new Map();     // ip -> uses
 let ipDevices = new Map(); // ip -> Set of devices seen
 let stats = { uses: 0, limitedByDevice: 0, limitedByIp: 0 };
+let waitlistByIp = new Map();   // ip -> waitlist sign-ups today (at most 5)
 function rollDay() {
    if (day === today()) return;
    console.log("usage-summary", JSON.stringify({ day, ...snapshot() }));
    day = today();
    salt = crypto.randomBytes(16).toString("hex");
-   byKey = new Map(); byIp = new Map(); ipDevices = new Map();
+   byKey = new Map(); byIp = new Map(); ipDevices = new Map(); waitlistByIp = new Map();
    stats = { uses: 0, limitedByDevice: 0, limitedByIp: 0 };
 }
 function who(req) {
@@ -179,6 +186,29 @@ async function handle(req, res) {
         const allowed = remaining(u) > 0;   // decide before counting, so the last use is allowed
         if (allowed) consume(u); else limitHit(u);
         return sendJson(res, 200, { ok: allowed, remaining: remaining(u), limit: DAILY_LIMIT });
+     }
+
+     // ID photo pack waitlist (public/js/id-pack.js): only when the visitor typed an e-mail. Kept: time,
+     // e-mail, the answer to the one question, the tool preset. Not kept: IP, device, anything else.
+     if (req.url === "/api/waitlist" && req.method === "POST") {
+        if (!WAITLIST_FILE) return sendJson(res, 503, { ok: false, error: "waitlist is off" });
+        if ((waitlistByIp.get(u.ip) || 0) >= 5) return sendJson(res, 429, { ok: false, error: "too many" });
+        let body;
+        try { body = JSON.parse(await readSmall(req, 2048)); } catch (e) { return sendJson(res, 400, { ok: false, error: "bad request" }); }
+        if (!body || typeof body !== "object") return sendJson(res, 400, { ok: false, error: "bad request" });
+        if (body.website) return sendJson(res, 200, { ok: true });   // the hidden field is filled: a bot; keep nothing
+        const email = String(body.email || "").trim();
+        if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return sendJson(res, 400, { ok: false, error: "bad email" });
+        const use = WAITLIST_USES.has(body.use) ? body.use : "";
+        const preset = String(body.preset || "").replace(/[^\w-]/g, "").slice(0, 40);
+        try {
+           fs.appendFileSync(WAITLIST_FILE, JSON.stringify({ t: new Date().toISOString(), email, use, preset }) + "\n");
+        } catch (e) {
+           console.error("waitlist write failed:", e.code || e.message);
+           return sendJson(res, 503, { ok: false, error: "storage" });
+        }
+        waitlistByIp.set(u.ip, (waitlistByIp.get(u.ip) || 0) + 1);
+        return sendJson(res, 200, { ok: true });
      }
 
    if (req.url === "/api/compress" && req.method === "POST") {
@@ -359,6 +389,17 @@ const server = http.createServer((req, res) => {
 function redirect(res, location) {
    res.writeHead(301, { Location: location });
    res.end();
+}
+
+// A small request body (JSON from a form), at most max bytes.
+function readSmall(req, max) {
+   return new Promise((resolve, reject) => {
+      let s = "";
+      req.setEncoding("utf8");
+      req.on("data", (d) => { s += d; if (s.length > max) { reject(new Error("too big")); req.destroy(); } });
+      req.on("end", () => resolve(s));
+      req.on("error", reject);
+   });
 }
 
 function sendJson(res, code, body) {
