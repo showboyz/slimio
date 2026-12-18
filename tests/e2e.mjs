@@ -991,25 +991,32 @@ function toolTests() {
     const c = await get();
     return c[0] === "theme-dark" && !c[2] && c[3] === "rgb(11, 13, 18)" ? null : `?theme=dark shows ${c[0]}, background ${c[3]}`;
   } });
-  // ID photo 'complete pack' demand test (HANDOFF 2-118; public/js/id-pack.js): Korean page only, one card after
-  // the first download in a session, a waitlist dialog (no payment screen), Umami events with price and preset,
-  // the e-mail only on our server (never in an Umami event).
-  T.push({ name: "/ko/compress-id-photo.html pack offer: a card after the download, waitlist with e-mail", url: "/ko/compress-id-photo.html", fn: async (p) => {
+  // ID photo 'complete pack' demand test (HANDOFF 2-118, 2-120; public/js/id-pack.js): Korean page only, one card
+  // right under the first result (its download button) in a session, a before/after AI sample, a waitlist dialog
+  // (no payment screen), Umami events with price and preset, the e-mail only on our server (never in an Umami event).
+  T.push({ name: "/ko/compress-id-photo.html pack offer: a card under the result, waitlist with e-mail", url: "/ko/compress-id-photo.html", fn: async (p) => {
     await p.setInputFiles("#images", F("photo.jpg"));
     await photoResult(p);
-    await p.waitForTimeout(800);
-    if (await p.$("#packoffer")) return "the offer card shows before any download";
+    if (!(await p.waitForSelector("#packoffer", { timeout: 5000 }).then(() => true, () => false))) return "no offer card with the result";
+    if (!(await p.$("#result + #packoffer"))) return "the card isn't right under the result box";
+    // the free download is still there, above the card, and works
+    const box = await p.$eval("#result a[download]", (a) => a.getBoundingClientRect().bottom), top = await p.$eval("#packoffer", (e) => e.getBoundingClientRect().top);
+    if (!(box <= top)) return "the card isn't below the download button";
     const first = await download(p, "#result a[download]");
     if (!imageSize(first.bytes)) return "the download didn't give a picture";
-    if (!(await p.waitForSelector("#packoffer", { timeout: 5000 }).then(() => true, () => false))) return "no offer card after the download";
     const preset = await p.$eval("#resize", (e) => e.value);
     const text = (await p.textContent("#packoffer")).replace(/\s+/g, " ");
-    if (!text.includes("4,900원") || !text.includes("얼굴 모양은 바꾸지 않아요") || /여권|신분증|보장/.test(text)) return `card text: ${text}`;
-    if (!(await p.isVisible("#result a[download]"))) return "the download link is gone under the card";
-    // the AI model photo (Sora, from Muse) loads, and says it is an AI sample
+    // what changes (background, clothes by choice, light/skin tone) and what doesn't (face, hair); no passport/ID, no guarantee
+    for (const want of ["4,900원", "얼굴은 그대로, 배경·의상만 단정하게", "셔츠·정장 상의·원래 옷 중에서 골라요", "얼굴 모양과 헤어스타일은 바꾸지 않아요", "여권·신분증용 제외"])
+      if (!text.includes(want)) return `card text has no "${want}": ${text}`;
+    if (/보장/.test(text)) return `card text: ${text}`;
+    // the before/after sample (Sora, from Muse) loads, and says it is an AI sample
     const picOk = await p.waitForFunction(() => { const i = document.querySelector("#packoffer img"); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).then(() => true, () => false);
-    if (!picOk) return "the photo on the card didn't load";
-    if (!text.includes("AI 샘플 이미지")) return "the card's photo isn't marked as an AI sample";
+    if (!picOk) return "the sample on the card didn't load";
+    if (!text.includes("AI 샘플 이미지") || !text.includes("셀카 원본") || !text.includes("완성본")) return "the card's sample isn't labelled (AI sample, before, after)";
+    // pack-offer-view: once, when the card is on screen
+    await p.$eval("#packoffer", (e) => e.scrollIntoView({ block: "center" }));
+    await p.waitForTimeout(600);
     await p.click("#packoffer .pack-go");
     if (!(await p.isVisible("#packdlg"))) return "the waitlist dialog didn't open";
     const dtext = await p.textContent("#packdlg");
@@ -1032,7 +1039,7 @@ function toolTests() {
       const row = rows.find((r) => r.email === "pack-test@example.com");
       if (!row || row.use !== "exam" || row.preset !== preset || !row.t || Object.keys(row).length !== 4) return `server kept: ${JSON.stringify(rows)}`;
     }
-    // once a session: close it, download again, reload and download again: no second card
+    // once a session: close it, download again, reload and make a new result: no second card
     await p.click("#packdlg .pack-close");
     await p.click("#packoffer .pack-x");
     if (await p.$("#packoffer")) return "the card's close button didn't remove it";
@@ -1040,7 +1047,6 @@ function toolTests() {
     await p.reload({ waitUntil: "networkidle" });
     await p.setInputFiles("#images", F("photo.jpg"));
     await photoResult(p);
-    await download(p, "#result a[download]");
     await p.waitForTimeout(1200);
     return (await p.$("#packoffer")) ? "the card came back in the same session" : null;
   } });
@@ -1049,8 +1055,8 @@ function toolTests() {
     await runTool(p, { done: "#dlzip" });
     let posted = 0;
     p.on("request", (r) => { if (r.url().endsWith("/api/waitlist")) posted++; });
+    if (!(await p.waitForSelector("#packoffer", { timeout: 5000 }).then(() => true, () => false))) return "no offer card with two photos";
     await download(p, "#dlzip");
-    if (!(await p.waitForSelector("#packoffer", { timeout: 5000 }).then(() => true, () => false))) return "no offer card after the ZIP download";
     await p.click("#packoffer .pack-go");
     await p.click('#packdlg button[type="submit"]');   // no answer yet: the form asks for one
     if (await p.isVisible("#packdlg .pack-msg")) return "signed up without answering the question";
@@ -1065,6 +1071,7 @@ function toolTests() {
     await p.setInputFiles("#images", F("photo.jpg"));
     await photoResult(p);
     await download(p, "#result a[download]");
+    await p.mouse.wheel(0, 600);
     await p.waitForTimeout(1200);
     const ev = await p.evaluate(() => window.__ev.filter(([n]) => n.startsWith("pack-")).length);
     return (await p.$("#packoffer")) || ev ? "the Korean offer shows on the English page" : null;

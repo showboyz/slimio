@@ -1,10 +1,13 @@
-// 증명사진 '완성 팩' 수요 테스트 (HANDOFF 2-118; 사장님 2026-12-17 승인, 4,900원·파일만).
-// 결제는 없고 관심만 잰다. /ko/compress-id-photo.html에서만, 결과를 처음 내려받은 뒤 결과 바로 아래에
-// 카드 한 장을 세션당 한 번 보여 준다. 다운로드는 막지도 늦추지도 않는다.
+// 증명사진 '완성 팩' 수요 테스트 (HANDOFF 2-118, 2-120; 사장님 2026-12-17 승인, 4,900원·파일만).
+// 결제는 없고 관심만 잰다. /ko/compress-id-photo.html에서만, 결과(다운로드 버튼)가 처음 나올 때 결과 상자 바로 아래에
+// 카드 한 장을 세션당 한 번 보여 준다. 다운로드 버튼이 위에 그대로 있고, 막지도 늦추지도 않는다.
+// 12/17 오후 바꿈(사장님 피드백 '숨겨진 느낌', Muse 전달): 다운로드를 누른 뒤가 아니라 결과와 함께 띄우고,
+// 비포·애프터 샘플(소라, AI)과 범위 문구를 넣었다. 바꾸는 것: 배경·의상(셔츠·정장 상의·원래 옷 중 선택)·밝기/피부톤.
+// 안 바꾸는 것: 얼굴 모양·헤어스타일. 여권·신분증용은 제외(반려 우려), 접수 보장 문구는 쓰지 않는다.
 // 카드의 [완성 팩 보기] → 사전신청 창: '아직 준비 중' 안내, 용도 1문항, 이메일(선택). 가짜 결제 화면 없음.
-// 여권·신분증용은 카드 문구에서 뺐고(반려 우려), 접수 보장 문구는 쓰지 않는다.
-// Umami: pack-offer-view(노출 = 분모) · pack-offer-click · pack-waitlist. 모두 price·preset(도구에서 고른 규격),
-// pack-waitlist엔 use(용도)와 email(yes/no/failed). 이메일 주소는 Umami로 보내지 않고 /api/waitlist(server.cjs)에만.
+// Umami: pack-offer-view(카드가 절반 이상 화면에 보였을 때 한 번 = 분모) · pack-offer-click · pack-waitlist.
+// 모두 price·preset(도구에서 고른 규격), pack-waitlist엔 use(용도)와 email(yes/no/failed).
+// 이메일 주소는 Umami로 보내지 않고 /api/waitlist(server.cjs)에만.
 (() => {
    // SlimIO (lib.js) is a top-level const: shared between scripts, but not a property of window
    if (typeof SlimIO === "undefined" || SlimIO.lang !== "ko" || !/\/ko\/compress-id-photo(\.html)?$/.test(location.pathname)) return;
@@ -21,22 +24,30 @@
       box.id = "packoffer";
       box.setAttribute("role", "region");
       box.setAttribute("aria-label", "증명사진 완성 팩");
-      // 소라(AI 광고 모델) 사진, Muse 전달 2026-12-17: 넓은 화면은 4:3, 휴대폰은 4:5. 실제 고객 사진이 아니라서
-      // 'AI 샘플 이미지'를 작게 표시한다(손에 든 증명사진은 실루엣). 카드가 뜰 때만 불러온다.
+      // 비포·애프터 샘플(소라, AI 모델, Muse 전달 2026-12-17): 실제 고객 사진이 아니라서 'AI 샘플 이미지'를 작게 표시한다.
+      // 원본 그림의 글자 라벨은 잘라 내고 HTML 라벨을 얹었다(휴대폰에서도 또렷하게). 카드가 뜰 때만 불러온다.
       box.innerHTML = `
-         <figure class="pack-pic">
-            <picture>
-               <source media="(max-width: 560px)" srcset="/img/pack/sora-mobile-4x5.jpg" width="600" height="750" />
-               <img src="/img/pack/sora-card-4x3.jpg" width="640" height="480" alt="증명사진 카드를 들고 있는 AI 모델" decoding="async" />
-            </picture>
+         <figure class="pack-ba">
+            <img src="/img/pack/sora-before-after.webp" width="840" height="520" alt="셀카 원본과 완성본 비교: 배경은 흰색, 옷은 셔츠로 바뀌고 얼굴은 그대로" decoding="async" />
+            <span class="pack-tag pack-before">셀카 원본</span>
+            <span class="pack-tag pack-after">완성본</span>
             <figcaption class="pack-ai">AI 샘플 이미지</figcaption>
          </figure>
          <div class="pack-tx">
-            <span class="pack-eyebrow">증명사진 완성 팩</span>
-            <b class="pack-h">사진관 안 가고 증명사진 완성하기</b>
-            <p class="pack-p">셀카 배경을 흰색으로 바꾸고 밝기·피부톤만 가볍게 정리해 규격별 파일과 인쇄용 배치 파일로 드려요. 얼굴 모양은 바꾸지 않아요.</p>
+            <div class="pack-main">
+               <span class="pack-eyebrow">증명사진 완성 팩</span>
+               <b class="pack-h">사진관 안 가고 증명사진 완성하기</b>
+               <p class="pack-lead">얼굴은 그대로, 배경·의상만 단정하게</p>
+               <ul class="pack-list">
+                  <li>배경을 흰색으로 바꿔요</li>
+                  <li>옷은 셔츠·정장 상의·원래 옷 중에서 골라요</li>
+                  <li>밝기·피부톤만 가볍게 정리해요</li>
+                  <li>규격별 파일과 인쇄용 배치 파일로 드려요</li>
+               </ul>
+               <p class="pack-keep">얼굴 모양과 헤어스타일은 바꾸지 않아요.</p>
+            </div>
             <div class="pack-buy">
-               <span class="pack-price"><small>취업·이력서·시험 접수용</small><b>4,900원</b></span>
+               <span class="pack-price"><small>취업·이력서·시험 접수용 (여권·신분증용 제외)</small><b>4,900원</b></span>
                <button type="button" class="pack-go">완성 팩 보기</button>
             </div>
          </div>
@@ -111,19 +122,29 @@
       return dlg;
    }
 
+   // pack-offer-view counts a card someone saw: half of it on screen once (no IntersectionObserver: on insert)
+   function seen(box) {
+      const send = () => SlimIO.event("pack-offer-view", props());
+      if (typeof IntersectionObserver !== "function") return send();
+      const io = new IntersectionObserver((es) => {
+         if (es.some((e) => e.isIntersecting)) { io.disconnect(); send(); }
+      }, { threshold: 0.5 });
+      io.observe(box);
+   }
+
    function show() {
       if (shownHere || shownBefore()) return;
       const result = document.getElementById("result");
       if (!result || typeof HTMLDialogElement !== "function") return;   // a browser without <dialog> doesn't get the offer
+      if (!result.querySelector("a[download]") || result.offsetParent === null) return;   // no finished photo on screen yet
       shownHere = true;
       try { sessionStorage.setItem(KEY, "shown"); } catch (e) {}
-      result.after(card());
-      SlimIO.event("pack-offer-view", props());
+      const box = card();
+      result.after(box);   // right under the result box and its download button, outside it (the box dims while it remakes)
+      seen(box);
    }
 
-   // after a real download: a result's own link or the ZIP button. setTimeout lets the download start first.
-   document.addEventListener("click", (e) => {
-      const a = e.target.closest && e.target.closest("#result a[download], #dlzip");
-      if (a) setTimeout(show, 600);
-   }, true);
+   // when the first finished photo (its download button) appears. compress-image.js fills #list, then shows #result.
+   const list = document.getElementById("list");
+   if (list) new MutationObserver(() => { if (!shownHere) show(); }).observe(list, { childList: true });
 })();
