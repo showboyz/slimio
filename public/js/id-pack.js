@@ -26,9 +26,10 @@
       box.setAttribute("aria-label", "증명사진 완성 팩");
       // 비포·애프터 샘플(소라, AI 모델, Muse 전달 2026-12-17): 실제 고객 사진이 아니라서 'AI 샘플 이미지'를 작게 표시한다.
       // 원본 그림의 글자 라벨은 잘라 내고 HTML 라벨을 얹었다(휴대폰에서도 또렷하게). 카드가 뜰 때만 불러온다.
+      // 샘플을 바꾸면 ?v=도 바꾼다(이미지는 하루 캐시, Cloudflare 포함). 12/18 오후 최종: 앞머리는 빗질만 단정하게(중간 수준).
       box.innerHTML = `
          <figure class="pack-ba">
-            <img src="/img/pack/sora-before-after.webp" width="840" height="520" alt="셀카 원본과 완성본 비교: 배경은 흰색, 옷은 셔츠로 바뀌고 얼굴은 그대로" decoding="async" />
+            <img src="/img/pack/sora-before-after.webp?v=1218c" width="840" height="520" alt="셀카 원본과 완성본 비교: 배경은 흰색, 옷은 셔츠로 바뀌고 얼굴은 그대로" decoding="async" />
             <span class="pack-tag pack-before">셀카 원본</span>
             <span class="pack-tag pack-after">완성본</span>
             <figcaption class="pack-ai">AI 샘플 이미지</figcaption>
