@@ -8,9 +8,17 @@
 // Umami: pack-offer-view(카드가 절반 이상 화면에 보였을 때 한 번 = 분모) · pack-offer-click · pack-waitlist.
 // 모두 price·preset(도구에서 고른 규격), pack-waitlist엔 use(용도)와 email(yes/no/failed).
 // 이메일 주소는 Umami로 보내지 않고 /api/waitlist(server.cjs)에만.
+// 12/22 사장님 '추천한대로 진행해줘': 노출이 너무 적어(3일 32회) 같은 사진 도구가 붙은 취업·시험용 가이드 14쪽에도 띄운다.
+// 여권·비자·신분증·운전면허·병무청 가이드는 카드 문구('여권·신분증용 제외')와 맞지 않아 넣지 않는다.
+// Umami 이벤트엔 페이지 주소가 같이 남아서, 메인 페이지(compress-id-photo)와 가이드는 판정 때 따로 볼 수 있다.
 (() => {
+   const GUIDES = ["resume-photo-size", "exam-application-photo-size", "civil-service-exam-photo", "computer-certificate-photo-size",
+      "korean-history-exam-photo", "kuksiwon-photo", "language-test-photo", "hsk-photo", "jlpt-photo", "qnet-photo",
+      "police-fire-exam-photo", "social-worker-license-photo", "university-application-photo", "half-size-photo"];
+   const page = location.pathname.replace(/\.html$/, "");
+   const here = page === "/ko/compress-id-photo" || GUIDES.some((g) => page === "/ko/guides/" + g);
    // SlimIO (lib.js) is a top-level const: shared between scripts, but not a property of window
-   if (typeof SlimIO === "undefined" || SlimIO.lang !== "ko" || !/\/ko\/compress-id-photo(\.html)?$/.test(location.pathname)) return;
+   if (typeof SlimIO === "undefined" || SlimIO.lang !== "ko" || !here) return;
    const PRICE = 4900, KEY = "slimio.idpack";
    const USES = [["job", "취업·이력서"], ["exam", "시험 접수"], ["id", "여권·신분증"], ["etc", "기타"]];
    let shownHere = false;

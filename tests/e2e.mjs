@@ -1076,6 +1076,32 @@ function toolTests() {
     const ev = await p.evaluate(() => window.__ev.filter(([n]) => n.startsWith("pack-")).length);
     return (await p.$("#packoffer")) || ev ? "the Korean offer shows on the English page" : null;
   } });
+  // 12/22 (owner: '추천한대로 진행해줘'): the same card on the 14 job/exam photo guides (GUIDES in id-pack.js), never on
+  // the passport / ID / visa / driving-licence guides (the card says '여권·신분증용 제외')
+  T.push({ name: "/ko/guides/resume-photo-size.html pack offer: the card on a job/exam guide", url: "/ko/guides/resume-photo-size.html", fn: async (p) => {
+    await p.setInputFiles("#images", F("photo.jpg"));
+    await photoResult(p);
+    if (!(await p.waitForSelector("#packoffer", { timeout: 5000 }).then(() => true, () => false))) return "no offer card on the guide";
+    if (!(await p.$("#result + #packoffer"))) return "the card isn't right under the result box";
+    const preset = await p.$eval("#resize", (e) => e.value);
+    await p.$eval("#packoffer", (e) => e.scrollIntoView({ block: "center" }));
+    await p.waitForTimeout(600);
+    const w = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    if (w[0] > w[1]) return `the page scrolls sideways with the card (${w[0]} > ${w[1]})`;
+    const picOk = await p.waitForFunction(() => { const i = document.querySelector("#packoffer img"); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).then(() => true, () => false);
+    if (!picOk) return "the sample on the card didn't load";
+    const view = await p.evaluate(() => window.__ev.filter(([n]) => n === "pack-offer-view").map(([, v]) => v));
+    if (view.length !== 1 || view[0].preset !== preset || view[0].price !== 4900) return `pack-offer-view: ${JSON.stringify(view)}`;
+    await p.click("#packoffer .pack-go");
+    return (await p.isVisible("#packdlg")) ? null : "the waitlist dialog didn't open";
+  } });
+  for (const g of ["passport-photo-size", "driver-license-photo"]) T.push({ name: `/ko/guides/${g}.html pack offer: not on a passport/ID guide`, url: `/ko/guides/${g}.html`, fn: async (p) => {
+    await p.setInputFiles("#images", F("photo.jpg"));
+    await photoResult(p);
+    await p.waitForTimeout(1200);
+    const ev = await p.evaluate(() => window.__ev.filter(([n]) => n.startsWith("pack-")).length);
+    return (await p.$("#packoffer")) || ev ? "the offer shows on a passport/ID guide" : null;
+  } });
   // Korean photo guides with the ID photo tool in them (tools/gen_guide_tools.py): the box starts
   // at the guide's first size and makes a photo of that size within its KB limit
   for (const f of fs.readdirSync(path.join(ROOT, "content/guides/ko"))) {
