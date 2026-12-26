@@ -116,6 +116,12 @@ tf.press(r'^버튼 공개 발행$'); time.sleep(6)
 t = tf.tree()
 rows = t.splitlines()
 k = [n for n, l in enumerate(rows) if '[예약]' in l and nv(title)[:25] in nv(l)]
+if not k:   # the list goes by date, 15 a page: a post due before the queued ones lands on a later page (12/26 T54 on page 2)
+    import urllib.parse
+    go('https://ddoua.tistory.com/manage/posts/?searchKeyword=' + urllib.parse.quote(re.sub(r'^\W+', '', nv(title))[:15]))
+    tf.done(); time.sleep(5)
+    rows = tf.tree().splitlines()
+    k = [n for n, l in enumerate(rows) if '[예약]' in l and nv(title)[:25] in nv(l)]
 need(k, 'no [예약] row')
 when = next((l for l in rows[k[0]:k[0] + 12] if re.search(r'20\d\d-\d\d-\d\d \d\d:\d\d', l)), '')
 log('RESERVED', title[:30], re.search(r'20\d\d-\S+ \S+', when).group(0) if when else '?')
