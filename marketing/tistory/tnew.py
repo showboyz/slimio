@@ -27,11 +27,13 @@ def need(ok, why):
         f = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'tnew_fail.txt'); open(f, 'w').write(tf.tree())
         print('FAIL', why, '(tree:', f + ')', flush=True); sys.exit(1)
 def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
+def nv(x): return x.replace('\ufe0f', '')   # an emoji's variation selector may not survive the tree (🖼️)
 def paste_into(pat, text):
     subprocess.run('pbcopy', input=text, text=True)
     i = tf.idx(tf.tree(), pat); need(i, 'field ' + pat)
-    tf.k('click', '--element-index', i); time.sleep(0.4)
-    tf.k('hotkey', '--key', 'CmdOrCtrl+V'); time.sleep(0.8)
+    # front window (12/26: background input stopped reaching the Tistory editor; these scripts run only while the owner is away)
+    tf.k('click', '--element-index', i, '--restore-window'); time.sleep(0.4)
+    tf.k('hotkey', '--key', 'CmdOrCtrl+V', '--restore-window'); time.sleep(0.8)
 
 if not FROM_BODY:
   go('https://ddoua.tistory.com/manage/newpost/'); tf.done(); time.sleep(6)
@@ -51,6 +53,9 @@ if not FROM_BODY:
   need(tf.press(HTMLITEM), 'HTML item'); time.sleep(1.2)
   tf.press(r'^버튼 확인$'); time.sleep(1.5)
   paste_into(r'^텍스트 엔트리 영역 \(settable\) Placeholder: 제목을 입력하세요', title)
+  # the title shows as '…, Value: X' in older Orca trees and as '… (settable) X' since 12/2026
+  tl = nv(next((l for l in tf.tree().splitlines() if '제목을 입력하세요' in l or nv(title)[:20] in nv(l)), ''))
+  need(f'Value: {nv(title)}' in tl or f'(settable) {nv(title)}' in tl, f'title not in the field: {tl.strip()[:90]!r}')
   for tg in tags:
       paste_into(r'^텍스트 필드 \(settable\) 태그', tg)
       tf.k('press-key', '--key', 'Return'); time.sleep(0.5)
@@ -70,7 +75,7 @@ def open_panel():
         if tf.idx(tf.tree(), r'^라디오 버튼 \(settable\) 공개,'): return True
         if n < 2: tf.press(r'^버튼 완료$'); time.sleep(2.5); continue
         ww, wh = win_size()
-        tf.sh('bash', f'{tf.T}/k.sh', W, 'click', '--x', str(ww - 103), '--y', str(wh - 34)); tf.done(); time.sleep(2.5)
+        tf.sh('bash', f'{tf.T}/k.sh', W, 'click', '--x', str(ww - 103), '--y', str(wh - 34), '--restore-window'); tf.done(); time.sleep(2.5)
     return bool(tf.idx(tf.tree(), r'^라디오 버튼 \(settable\) 공개,'))
 if not FROM_PANEL:
     paste_into(r'^텍스트 엔트리 영역 \(settable\)$', body); time.sleep(2)
@@ -110,7 +115,7 @@ need(tf.idx(tf.tree(), rf'^버튼 {date}$'), 'date lost')
 tf.press(r'^버튼 공개 발행$'); time.sleep(6)
 t = tf.tree()
 rows = t.splitlines()
-k = [n for n, l in enumerate(rows) if '[예약]' in l and title[:25] in l]
+k = [n for n, l in enumerate(rows) if '[예약]' in l and nv(title)[:25] in nv(l)]
 need(k, 'no [예약] row')
 when = next((l for l in rows[k[0]:k[0] + 12] if re.search(r'20\d\d-\d\d-\d\d \d\d:\d\d', l)), '')
 log('RESERVED', title[:30], re.search(r'20\d\d-\S+ \S+', when).group(0) if when else '?')
