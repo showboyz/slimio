@@ -1,0 +1,179 @@
+<!--
+티스토리 글 #55 — 증명사진 배경색 바꾸기(흰색): 시험·원서 6곳의 배경 문장(흰색은 토익 1곳, 나머지 단색·무배경), 아이폰(사진 앱 컷아웃·미리보기 앱 배경 제거→PNG 알파)·갤럭시(이미지 오려내기·저장 전 편집·다른 이미지에 붙여넣기, 인물 사진 '컬러배경'은 색을 못 고름) 기본 기능, 투명 PNG를 SlimIO에서 JPG로 저장하면 흰색(255,255,255)으로 채워짐, 같은 인물·배경 5종 용량 실험(100KB 설정 19.5 vs 43.4KB = 2.2배, 20KB 설정 품질값 91 vs 63), 여권·신분증은 대상 아님(외교부 합성 금지), 머리카락 경계
+제목: 🤍 증명사진 배경색 바꾸기: 흰색 꼭 필요한 곳은? 아이폰·갤럭시로 배경 지우고 흰 배경 JPG 만들기 (무늬 배경은 용량 2.2배)
+태그: 증명사진 배경색, 증명사진 배경색 바꾸기, 증명사진 배경, 사진 배경 흰색, 아이폰 사진 배경 지우기, 갤럭시 사진 배경 지우기, 핸드폰 사진 배경 지우기, 폰사진으로 증명사진 만들기, 증명사진 파일 만들기, 토익 사진 배경
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-26 확인. curl 기본 요청으로 받아 읽음 — 한능검만 firecrawl_scrape(일반 렌더링) + 첨부 PDF curl. 원문 텍스트: ondine scratchpad r1226/ts/55/src/)
+  ① YBM 어학시험 고객센터 FAQ https://www.toeic.co.kr/customer/csFaq.php?searchText=사진&mClass=0&examType=&currentPage=2 (src/ybm_faq_p2.txt) — 「[어학시험] 인터넷 접수 시 첨부하는 사진파일은 어떻게 올려야 하나요?」·「[TOEIC SW] …」 둘 다 "뒷배경 없이 정면으로 찍어주시기 바랍니다.", "jpg(jpeg) 파일만 가능하며 파일의 크기는 6MB 이하이어야 합니다.", "1. 최근 6개월 이내 촬영한 천연색 상반신 정면 탈모사진", "4. 사진의 바탕색은 흰색이어야 합니다."
+  ② 국가공무원 채용시스템 채용시험 종합안내(FAQ) https://gongmuwon.gosi.kr/rccom/ComBbRcrutTestSnthsGdFaqLst.do (검색 '사진' → POST 상세 bbsId=FAQMSTR_000000000001·pstId=657, 게시일 2019-02-15, src/gosi_faq657.txt) 「원서접수 사진! 어떤 사진을 사용해야 하나요?」 — "단색 배경의 이마와 귀를 가리지 않은 6개월 이내의 사진(JPG, PNG)을 권장하고 있습니다.", "다만 이미 찍어두신 사진으로 본인 식별이 명확하게 가능하다면 권장사항들을 엄격하게 갖추지 않아도 해당 사진을 사용 하셔도 됩니다!" / 응시원서 제출 안내 https://gongmuwon.gosi.kr/oprut/AppApAplfSbmsnAplfRcptGd.do (src/gosi_apply.txt) — "응시원서 등록용 사진파일(JPG, PNG) 규격", "크기 3.5cm x 4.5cm(137 x 177 pixel) 기준"
+  ③ 국민콜110 상담사례 https://110.go.kr/data/counselView.do?num=A01_721002 (src/c110.txt) — "국가공무원 채용시험 관련 서비스가 ‘국가공무원채용시스템’ 으로 통합됨에 따라, '사이버국가고시센터’ 서비스 종료", "2026년 4월 30일 24시"
+  ④ 지방자치단체 인터넷원서접수센터 FAQ https://local.gosi.go.kr/klid/qa/faq.do (src/local_faq.txt) — "응시원서 접수 전 최근 3개월 이내에 촬영된 탈모 상반신 사진", "배경이 있는 사진, 파일이 너무 크거나 작아서 식별이 곤란한 사진은 원서 접수가 무효처리 될 수 있습니다."
+  ⑤ 큐넷 고객지원 > 이용안내 > 사이트 이용방법 「사진등록에서 판독이 불가하다는 메시지가 나오는데 큐넷 사진등록은 어떻게 해야 하나요?」(목록 cst002.do?id=cst00201s01 검색 '사진' → POST cst002.do?id=cst00202 artlSeq=1000033, 등록일 2025.12.17, 조회 268252, src/qnet_faq_photo.txt) — "형식 → jpeg 또는 jpg 파일", "※ 기타 불가 사진 : 사람이 아닌 사진, 흑백, 셀카, 측변, 배경표시, 인식불가, 모자착용, 주민등록증 등 홀로그램이 들어간 사진을 스캔하여 등록한 경우"
+  ⑥ 국사편찬위원회 「[시행공고]제82회 한국사능력검정시험 안내(응시요강 첨부)」(https://www.historyexam.go.kr/web/notice/list/8690, 작성일 2026.12.23 — 새 시스템이라 curl은 빈 껍데기, firecrawl_scrape로 읽음) 첨부 '제82회 한국사능력검정시험 응시요강.pdf'(curl, gs txtwrite → src/hist82_yogang.txt) "6. 수험표 사진 규정" — "6개월 이내 촬영한 칼라사진*, 상반신 정면, 탈모, 무배경이어야 하며, 얼굴 크기가 사진의 1/3 이상이어야 함", "* 약 3×4㎝,가로 120px, 세로 160px, 파일형태는 jpg 또는 gif (3Mbyte 이하 권장)", 응시 불가 "과도한 보정 등으로 실제 모습과 다르게 나온 사진", "사진 등록 및 수험표 출력 : 2027. 2. 9.(화) 10:00 ~ 2. 13.(토) 10:00"
+  ⑦ 「2027학년도 정시 신입생 모집요강」 강남대학교 https://admission.kangnam.ac.kr/bbs/fileview.php?bbsid=paper&file_seq=4237 (PDF, src/kangnam.txt) — "인터넷 원서접수 시 사진 업로드를 위하여 지원자 본인의 증명사진 파일(jpg, gif 파일형식)을 준비하시기 바랍니다.", "[ 최근 6개월 내 사진으로 인물 뒤 배경이 있는 사진 또는 스냅사진은 사용이 불가함 ]"
+  ⑧ 외교부 여권안내 '여권 사진' https://www.passport.go.kr/home/kor/contents.do?menuPos=32 (src/passport32.txt) — "사진 편집 프로그램, 사진 필터 기능 등을 사용하여 임의로 보정된 사진(AI를 활용한 편집·가공·합성·창조 제작물 포함)은 허용 불가함", "배경은 균일하고 잉크 자국이 없는 흰색이며, 테두리가 없어야 함", "사진 편집 프로그램(예: 포토샵 등)을 사용하여 배경을 지우거나 흰색 배경에 인물을 임의로 합성한 사진은 제출 불가함", 예시 "배경을 인위적으로 제거하여 어색함"
+  ⑨ Apple 지원 「iPhone에서 사진 컷아웃 생성 및 공유하기」 https://support.apple.com/ko-kr/102460 (게시일 2026년 06월 02일, src/apple_102460_.txt) — "iOS 16 및 이후 버전에서는 사람 또는 반려동물 등의 사진 속 피사체를 사진의 나머지 부분에서 분리한 다음 복사하거나 공유할 수 있습니다.", "사진 속 피사체를 길게 터치합니다.", "사진 앱에서는 복사하기, 스티커 추가 및 공유와 같은 옵션이 표시되고", "사진 컷아웃은 iOS 16 및 이후 버전이 설치된 iPhone XS, iPhone XR 및 이후 모델에서 사용할 수 있습니다. 피사체를 다른 사진에 붙여넣을 수 없습니다."
+  ⑩ Apple iPhone 사용 설명서 「iPhone의 미리보기 앱에서 이미지 편집하기」 https://support.apple.com/ko-kr/guide/iphone/iphf1900dea2/ios (iOS 27판, 버전 선택에 iOS 26판 있음, src/apple_guide_iphone_iphf1900dea2_ios_.txt) — "이미지에서 배경 제거하기", "[더 보기 버튼]을 탭한 다음, 배경 제거를 탭하십시오.", "참고: 배경 제거 옵션은 미리보기가 이미지에서 사람, 동물 또는 사물과 같은 피사체를 감지할 때만 나타납니다."
+  ⑪ 같은 설명서 「iPhone의 미리보기 앱에서 PDF 및 이미지를 내보내거나 압축하기」 …/iph61c20afe1/ios — "파일 이름 옆의 [동작 메뉴 버튼]을 탭한 다음, 내보내기를 탭하십시오.", "사용 가능한 포맷은 HEIC, JPEG, PDF, PNG 및 TIFF입니다.", "알파(PNG, HEIC, TIFF): 투명도를 병합하려면 끄고, 투명도를 편집 가능한 상태로 유지하려면 켜두십시오.", "[완료 버튼]을 탭하십시오. 파일 위치를 선택하십시오.", "저장을 탭하십시오."
+  ⑫ 같은 설명서 「iPhone의 미리보기 앱에서 PDF 및 이미지 열기 및 보기」 …/iph7a0cdad0c/ios (src/apple_preview_open.txt) — "파일 앱을 먼저 열지 않고도 미리보기 앱에서 PDF 및 이미지를 직접 둘러보고 열 수 있습니다.", '최근 항목'·'공유됨'·'둘러보기'
+  ⑬ 삼성전자서비스 「갤럭시, 양손을 활용한 효율적인 기기 사용 방법 안내」 https://www.samsungsvc.co.kr/solution/1494032 (날짜 2026-10-20, src/samsvc_1494032.txt) — "이미지 오려내기 기능을 통해 특정 피사체 이미지만 다른 앱으로 이동을 할 수 있습니다.", "갤러리 앱에서 이미지의 전경에 있는 물체를 길게 터치해 보세요.", "이렇게 하면 피사체에 하이라이트 표시가 되고 피사체와 배경이 분리가 됩니다."
+  ⑭ 삼성 소프트웨어 업데이트 안내 Galaxy S23+ https://doc.samsungmobile.com/SM-S916B/025762230221/kor.html (src/samdoc_s916b.txt) 「One UI 6.1 업그레이드」(릴리즈 2024-03-28) — "한 이미지에서 다른 이미지로 복사하고 붙여넣기 / 내 사진 위에 원하는 대상을 추가할 수 있습니다. 갤러리 이미지에서 대상을 길게 눌러 오려내고 대상을 붙여넣을 새 이미지의 옵션 더보기 메뉴로 이동한 후 클립보드에서 붙여넣기를 선택하세요.", "더 정교해진 이미지 오리기 / … 갤러리 이미지를 오려내고 저장하기 전에 옵션 더보기 메뉴의 편집을 사용하면 원하는 영역만 추가로 편집할 수 있습니다."
+  ⑮ 삼성전자서비스 「갤럭시 Z 폴드4 인물 사진/동영상 촬영시 지원하는 효과가 궁금합니다.」 https://www.samsungsvc.co.kr/solution/1080659 (날짜 2026-10-05, src/samsvc_1080659.txt) — "인물 모드: 블러, 스튜디오, 하이키 모노, 로우키 모노, 컬러배경, 컬러 포인트 효과 선택", "하이키 모노 : 전체적으로 밝고 경쾌한 분위기를 주는 조명 효과", "컬러 배경 : 인물의 옷색감을 추출하여 배경 색상으로 활용한 효과 (단, 무채색인 경우 랜덤으로 색상 제공)"
+  ⑯ 도구 화면·동작: 실제 https://pdfslimio.com/ko/compress-id-photo.html?notrack (12/26 curl, 워크트리 public/ko/compress-id-photo.html과 같음, compress-image.js?v=b50d22f9는 워크트리 public/js/compress-image.js와 바이트까지 같음) — 크기 조절 '증명사진 3×4cm (354×472px)', 목표 용량 기본 '100KB 이하'·'제한 없음 — 알맞게 최적화'·'50KB 이하'·'20KB 이하', 저장 형식 'JPG — 어디서나 호환'·'WebP — 더 작고 투명 배경 유지', 칩 '토익 300×400'(목표 500KB로 바뀜)·'큐넷 300×400', "사진은 내 기기 밖으로 나가지 않아요. 위치정보(EXIF)도 지워져요.", "틀을 끌어서 얼굴이 점선 안에 들어오게 하세요." / JPG로 저장할 때 캔버스를 먼저 흰색으로 채움(361행 `if (format === "jpeg") { ctx.fillStyle = "#fff"; … }   // JPG has no transparency`) → 아래 실험으로 확인
+  계산: 43.4÷19.5 = 2.23배(흰 벽 대비 무늬), 26.6÷19.5 = 1.36배(방), 19.5−19.1 = 0.4KB(흰 벽 vs 하늘색)
+  확인 못 한 것(글에 그렇게 씀 또는 뺌): 아이폰 사진 앱·갤럭시 오려내기로 '흰색 배경으로 바꾸는' 공식 메뉴(Apple·삼성 안내에서 찾지 못함), 갤럭시 오려낸 이미지의 저장 파일 형식(투명 PNG인지 — 삼성 공식 안내에 없음, 멤버스 커뮤니티 글만 있어 안 씀), 사진 앱 보관함의 사진을 미리보기 앱으로 바로 여는 방법(Apple 안내에 없음 — 글에 그렇게 씀), Apple 'iOS 26의 새로운 기능'(iphfed2c4091)·'대상체 분리하기'(iphfe4809658)·사진 내보내기(iph480caa1f3)는 12/26 429 Too Many Requests로 읽지 못함(미리보기 앱 iOS 26판 존재는 설명서 버전 선택으로 확인), '하이키 모노·로우키 모노'가 흑백인지(삼성 안내는 '조명 효과'라고만 함 → 글은 '이름에 모노가 붙은 조명 효과'로만 씀), 갤럭시 '컬러배경'의 다른 기종 동작(Z 폴드4 안내만 읽음), 머리카락 경계가 얼마나 지저분해지는지(기기로 시험 못 함 — 수치 없이 '확대해서 확인'만 씀), 이력서(잡코리아·사람인)·기업 채용 공고의 배경색 규정(이번에 안 읽음 → FAQ에 '공고 확인'으로만), 정부24·운전면허 사진(겹침 피함, 안 다룸), 사진관 가격(안 씀)
+  참고(글에 안 씀): 한능검 새 홈페이지 '사전등록 안내'에 "사진은 최근 6개월 이내 정면 사진 (354×472 px)"라고 적혀 있음(src/hist_home_firecrawl.md) — 82회 응시요강은 120×160px. 도구 칩 '한능검 120×160'과 다름 → ondine 확인 필요
+수요: 다음(Daum) 자동완성 2026-12-26 (suggest.search.daum.net, src/daum_suggest_1226.txt) — '증명사진' → … 증명사진 배경색 … (15개 중) / '증명사진 배경색' → 증명사진 배경색·증명사진 배경색 바꾸기 / '증명사진 배경' → 증명사진 배경색·증명사진 배경색 바꾸기 / '사진 배경 흰색' → 사진 배경 흰색·여권사진 배경 흰색으로 수정 / '사진 배경 지우기' → 사진 배경 지우기·어플·갤럭시 사진 배경 지우기·포토샵 인물사진 배경 지우기·핸드폰 사진 배경 지우기·아이폰 사진 배경 지우기 등 / '갤럭시 배경 지우기' → 갤럭시 배경 지우기·갤럭시 사진 배경 지우기 / '아이폰 사진 배경' → 아이폰 사진 배경 지우기 / '증명사진 만들기' → 폰사진으로 증명사진 만들기·증명사진 파일 만들기 / '아이폰 증명사진' → 아이폰 증명사진 어플. '증명사진 배경 바꾸기'·'증명사진 배경 흰색'·'증명사진 흰배경'·'증명사진 배경 지우기'·'증명사진 배경 제거'·'증명사진 배경 합성'·'이력서 사진 배경'·'증명사진 셀프'는 자동완성 없음 → 제목 앞을 '증명사진 배경색 바꾸기'로
+겹침 점검: 티스토리 #08 이력서 사진(잡코리아·사람인 픽셀 — 이 글은 픽셀 표 없음), #01 증명사진 용량 줄이기(따라 하기 — 이 글은 투명 PNG→흰색 채움·배경별 용량), #04 시험 원서 규격(픽셀 표 — 이 글은 배경 문장만), #50 반명함(크기 비교), #12 운전면허 '배경색(320)' 오류(다루지 않음, 링크 안 함), #31 공무원·#43 큐넷·#51 토익·#35 정시 원서(같은 공식 문서를 썼지만 이 글은 배경 문장만 짧게 따옴, 문장 새로 씀), 사이트 가이드 resume-photo-size·exam-application-photo-size(가이드의 '흰 벽 앞'·'무늬 벽지면 파일 커짐' 한 줄 → 이 글은 실험 숫자로), 네이버 #108 도장 누끼(같은 Apple·삼성 기능, 도장용 — 이 글은 사람·흰 배경·One UI 6.1 붙여넣기·인물 사진 효과), 네이버 #01·#02·#10·#139 등 증명사진 글. 이 글만의 것: 6곳 배경 문장 비교(흰색은 토익 1곳), 투명 PNG→JPG 흰색 채움 실측, 배경 5종 용량·품질값 실험, 갤럭시 '컬러배경'은 색을 못 고름
+실험: (2026-12-26 11:24 KST, 실제 https://pdfslimio.com/ko/compress-id-photo.html?notrack, playwright-core(저장소 node_modules) + Chrome headless, 화면 400×860·배율 2, scratchpad r1226/ts/55/exp/gen.mjs·run.mjs·measure.mjs, 결과 results.json·measure.json·out/*.jpg, 페이지 오류 0, /api/ 호출은 GET /api/check 2회·POST /api/consume 4회뿐 — /api/compress 없음, '오늘 남은 횟수' 20/20 → 16/20) gen.mjs가 canvas로 얼굴 없는 인물(눈·코·입 없음, 짧은 갈색 머리 + 잔머리 420가닥, 남색 재킷·흰 셔츠)을 그리고 배경만 5가지로 바꿔 1500×2000 저장 — W 흰 벽(#f5f5f3→#e1e1de 그러데이션) JPG 642,853B(도구 표시 627.8 KB) / B 하늘색 벽 JPG 642,048B / P 무늬 벽지(베이지 바탕 꽃무늬·세로줄) JPG 805,404B / R 방 사진(책장·창문·화분, 7px 흐림) JPG 668,283B / T 같은 인물만 남긴 투명 PNG 2,199,988B(2.10 MB). 인물과 픽셀 잡음(±4)은 5장 모두 같음. 5장을 한 번에 넣고(여러 장이라 버튼으로 만듦, 누를 때마다 1회 차감) 크기 '증명사진 3×4cm (354×472px)' 그대로, 목표 용량만 바꿈. 결과(모두 354×472·300dpi): ① 100KB 이하 — W 19.5KB(20,006B)·B 19.1KB(19,550)·P 43.4KB(44,429)·R 26.6KB(27,242)·T 17.0KB(17,400), 품질값 모두 92 / ② 제한 없음 — W 11.7·B 11.3·P 28.5·R 17.4·T 11.6KB, 모두 82 / ③ 50KB 이하 — ①과 같은 파일 / ④ 20KB 이하 — W 18.4KB 품질 91·B 19.1KB 92·P 19.4KB 63·R 19.0KB 85·T 17.0KB 92. 인물 부분 PSNR(354×472 기준 그림 대비 밝기) ④에서 W 46.8·B 47.4·P 40.5·R 44.8·T 47.2dB. T 결과 JPG 네 모서리 RGB 모두 255,255,255, 배경 자리 픽셀 99.07%가 250 이상(최솟값 236, 머리 가장자리). 품질값 = 결과 JPG의 밝기 양자화 표를 IJG 표준 표와 맞춘 값(오차 0)
+이미지: (모두 새로 그림, 그림 HTML: ondine scratchpad r1226/ts/55/cards/*.html, 실험 결과 JPG를 그대로 씀) idbg-ts-hero.jpg(1200×630 88.3KB — 짙은 보라 #2a1f3d, 노란 칩 '취업 · 이력서 · 시험 접수용', '증명사진 배경색 바꾸기'(74px), '흰색, 꼭 필요할까?'(노랑 52px), 오른쪽 무늬 벽지 결과 '43.4KB' → 흰색으로 바꾼 결과 '17.0KB'), idbg-ts-size-ko.jpg(1200×665 120.2KB — 크림 바탕 '같은 사람, 배경만 다르게', 354×472 결과 5장과 KB 50px: 19.5·19.1·43.4(빨강)·26.6·17.0(초록)), idbg-ts-q20-ko.jpg(1200×698 75.3KB — '목표 '20KB 이하'로 줄이면' 품질값 막대 91·92·63(빨강)·85·92와 KB). 얼굴 없음, 공식 화면 캡처 없음, 다른 글 그림 재사용 없음
+버튼: cta.py(2026-12-26, 'box after line 92/157') — 증명사진 페이지 상자 1개(버튼 주소 ?resize=id-3x4), '🤍 투명 PNG를 흰 배경 JPG로' 구간 끝('📊 흰 배경이 용량에 유리할까? 직접 재 봤어요' 소제목 바로 위). 글자 링크 3개: 도구 ?resize=id-3x4 2개, 가이드 exam-application-photo-size 1개
+겹침 수치: overlap.py(2026-12-26, 저장소 naver·tistory·content/guides 전체 — 병렬 초안 #54·#56 포함) 12단어 최대 0.8%(#01·#04·#07·#08·#31·#35·#43·#50·#51·#54·#56 등 25개 — 모두 cta.py 버튼 상자 문구뿐) / 8단어 최대 1.2%(같은 글들, 버튼 상자 문구). 버튼 상자를 뺀 본문(public/ko/guides 포함 별도 계산): 12단어 0%, 8단어 0.09% 네이버 #17·#108(출처 줄의 Apple 문서 제목 「iPhone에서 사진 컷아웃 생성 및 공유하기」)뿐. 고쳐 쓴 곳: 출처 줄 '국민콜110 … 지방자치단체 인터넷원서접수센터'(#31과 8단어 겹침), 끝 문장 '실험 사진은 얼굴 없이 그린 가상 인물이에요. SlimIO는…'(#35·#50), '제가 만들어 무료로 연 SlimIO 증명사진'(#50)
+예약: 제안 2027-01-02(토) 08:00 — 아직 예약 안 함
+대표이미지: idbg-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/idbg-ts-hero.jpg" alt="증명사진 배경색 바꾸기, 무늬 벽지 앞 사진 43.4KB와 배경을 흰색으로 바꾼 같은 사진 17.0KB를 나란히 놓은 그림" width="760"></p>
+
+<p>집에서 찍은 증명사진, 뒤에 벽지 무늬가 그대로 보이죠? 🤔 원서에 올리기 전에 배경을 흰색으로 바꿔야 하나 망설여져요.</p>
+
+<p>그래서 시험·원서 기관 안내문에서 배경 문장만 골라 읽었어요. 휴대폰으로 배경을 지우는 순서와 배경별 파일 용량도 직접 확인했어요. 📏</p>
+
+<div style="background:#f4efff;border-left:4px solid #2a1f3d;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 바탕색을 '흰색'이라고 적은 곳은 읽어 본 6곳 중 <b>1곳</b>(토익)뿐이에요. 나머지는 단색·무배경이면 돼요<br>
+2️⃣ 휴대폰으로 배경을 지운 투명 PNG를 SlimIO에서 JPG로 저장하면, 빈 곳이 흰색으로 채워져요<br>
+3️⃣ 같은 인물을 354×472로 저장하니 흰 벽 19.5KB, 무늬 벽지 <b>43.4KB</b>였어요. 무늬가 용량을 키워요
+</div>
+
+<h2>📋 흰 배경이 꼭 필요한 곳, 아닌 곳</h2>
+
+<p>2026년 12월 26일에 연 안내문 6곳의 배경 문장이에요. 따옴표 안은 원문 그대로 옮겼어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">어디</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">안내문 속 배경 문장</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">정리</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">토익·토익스피킹 (YBM 고객센터)</td><td style="padding:10px;border:1px solid #e5e7eb;">"사진의 바탕색은 흰색이어야 합니다."</td><td style="padding:10px;border:1px solid #e5e7eb;">흰색</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">국가공무원 시험 원서</td><td style="padding:10px;border:1px solid #e5e7eb;">"단색 배경" 사진을 "권장"</td><td style="padding:10px;border:1px solid #e5e7eb;">단색 권장</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">지방공무원 시험 원서</td><td style="padding:10px;border:1px solid #e5e7eb;">"배경이 있는 사진" … "무효처리 될 수 있습니다"</td><td style="padding:10px;border:1px solid #e5e7eb;">배경 없이</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">큐넷 국가자격</td><td style="padding:10px;border:1px solid #e5e7eb;">불가 사진: "흑백", "배경표시" 등</td><td style="padding:10px;border:1px solid #e5e7eb;">배경 없이, 컬러</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">한국사능력검정 (제82회 응시요강)</td><td style="padding:10px;border:1px solid #e5e7eb;">"칼라사진", "무배경"</td><td style="padding:10px;border:1px solid #e5e7eb;">배경 없이, 컬러</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">대학 원서 (예: 강남대 2027 정시)</td><td style="padding:10px;border:1px solid #e5e7eb;">"인물 뒤 배경이 있는 사진" … "사용이 불가함"</td><td style="padding:10px;border:1px solid #e5e7eb;">배경 없이</td></tr>
+</table>
+
+<p>흰색을 글자로 못 박은 곳은 토익 하나였어요. 다른 곳은 벽이 한 가지 색이고 방 안이 안 보이면 조건에 맞아요.</p>
+
+<p>국가공무원 원서 FAQ는 더 너그러워요. 얼굴을 알아볼 수 있으면 권장 사항을 "엄격하게 갖추지 않아도" 된다고 적었어요.</p>
+
+<p>💡 사이버국가고시센터는 <b>2026년 4월 30일</b>에 서비스를 끝냈어요. 국가공무원 시험은 이제 국가공무원 채용시스템에서 접수해요.</p>
+
+<p>시험마다 몇 픽셀, 몇 KB인지는 <a href="https://pdfslimio.com/ko/guides/exam-application-photo-size.html">원서 사진 규격 총정리</a>에 따로 모아 두었어요.</p>
+
+<h2>📱 휴대폰 기본 기능으로 배경 지우기</h2>
+
+<p>아이폰과 갤럭시 둘 다 사진 속 사람만 떼어 내는 기능이 있어요. 하지만 '배경을 흰색으로' 바꾸는 메뉴는 공식 안내에 없었어요. 그래서 지우기와 흰색 채우기, 두 단계로 나눴어요.</p>
+
+<h3>🍎 아이폰</h3>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">앱</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">누르는 순서</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">알아 둘 점</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">사진 앱<br>(iOS 16 이상, iPhone XS·XR 이후)</td><td style="padding:10px;border:1px solid #e5e7eb;">사람을 길게 터치 → 복사하기 · 스티커 추가 · 공유</td><td style="padding:10px;border:1px solid #e5e7eb;">떼어 낸 사람을 다른 사진에 붙여 넣을 수는 없어요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">미리보기 앱<br>(iOS 26 이상)</td><td style="padding:10px;border:1px solid #e5e7eb;">이미지 열기 → 더 보기 버튼 → 배경 제거</td><td style="padding:10px;border:1px solid #e5e7eb;">사람·동물·사물을 찾았을 때만 메뉴가 보여요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">미리보기 앱 저장</td><td style="padding:10px;border:1px solid #e5e7eb;">동작 메뉴 버튼 → 내보내기 → PNG → '알파' 켬 → 완료 → 저장</td><td style="padding:10px;border:1px solid #e5e7eb;">알파를 켜야 투명한 부분이 남아요</td></tr>
+</table>
+
+<p>투명 PNG 저장까지 공식 안내에 다 나온 쪽은 미리보기 앱이에요. 다만 사진 앱 보관함을 미리보기에서 바로 여는 메뉴는 Apple 안내에 없었어요.</p>
+
+<h3>🤖 갤럭시</h3>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">기능</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">누르는 순서</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">알아 둘 점</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">이미지 오려내기</td><td style="padding:10px;border:1px solid #e5e7eb;">갤러리에서 사진 열기 → 사람을 길게 터치</td><td style="padding:10px;border:1px solid #e5e7eb;">하이라이트가 생기며 배경과 분리돼요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">저장 전에 다듬기<br>(One UI 6.1)</td><td style="padding:10px;border:1px solid #e5e7eb;">오려낸 뒤 옵션 더보기 → 편집</td><td style="padding:10px;border:1px solid #e5e7eb;">남길 영역을 손으로 더 고칠 수 있어요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">다른 이미지에 붙여넣기<br>(One UI 6.1)</td><td style="padding:10px;border:1px solid #e5e7eb;">붙일 이미지 열기 → 옵션 더보기 → 클립보드에서 붙여넣기</td><td style="padding:10px;border:1px solid #e5e7eb;">흰 바탕 이미지 위에 얹을 수 있어요</td></tr>
+</table>
+
+<p>오려낸 그림이 어떤 파일 형식으로 저장되는지는 삼성 공식 안내에서 확인하지 못했어요. 투명 배경 파일이라면 다음 단계에서 흰색을 채우면 돼요.</p>
+
+<p>⚠️ 인물 사진 효과의 '컬러배경'으론 흰색을 고를 수 없어요. 삼성 안내(Z 폴드4)를 보면 옷 색을 뽑아 배경색으로 써요. 무채색 옷이면 색이 무작위예요.</p>
+
+<p>이름에 '모노'가 붙은 '하이키 모노'·'로우키 모노'도 원서용으론 피하는 게 안전해요. 큐넷은 흑백 사진을 받지 않고, 토익·한능검은 컬러 사진을 요구해요.</p>
+
+<h2>🤍 투명 PNG를 흰 배경 JPG로, 규격·용량까지</h2>
+
+<p>배경을 지운 PNG는 그대로 못 내는 곳이 많아요. 토익은 jpg(jpeg)만, 큐넷은 jpeg·jpg, 한능검은 jpg·gif를 받아요.</p>
+
+<p>그 PNG를 <a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4">SlimIO 증명사진 용량 줄이기</a>에 넣어 보세요. 제가 직접 만들어 무료로 열어 둔 도구예요. JPG로 바꾸면서 규격과 용량도 함께 맞춰요.</p>
+
+<ol>
+  <li>투명 PNG를 넣어요. 처음엔 '증명사진 3×4cm (354×472px)'와 '100KB 이하'가 골라져 있어요.</li>
+  <li>토익이면 '토익'(300×400), 큐넷이면 '큐넷' 버튼을 눌러요. 원서에 적힌 픽셀이 먼저예요.</li>
+  <li>저장 형식은 'JPG — 어디서나 호환' 그대로 둬요. 투명한 곳이 흰색으로 바뀌어요.</li>
+  <li>초록 틀을 끌어 얼굴을 점선 안에 넣고, 결과 줄을 확인한 뒤 내려받아요.</li>
+</ol>
+
+<p>실험용 투명 PNG(2.10MB)를 넣어 보니 '354×472 · 300dpi' JPG가 <b>17.0KB</b>로 나왔어요. 네 모서리 색은 모두 RGB 255, 255, 255였어요.</p>
+
+<p>💡 저장 형식을 'WebP'로 바꾸면 화면 설명대로 투명 배경이 그대로 남아요. 시험 원서용이면 JPG를 고르세요.</p>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">📷 사진 규격 맞추고 용량까지 한 번에</p>
+<a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">사진 용량 줄이러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>📊 흰 배경이 용량에 유리할까? 직접 재 봤어요</h2>
+
+<p>얼굴 없는 가상 인물 하나를 그려 뒤 배경만 다섯 가지로 바꿨어요. 흰 벽, 하늘색 벽, 무늬 벽지, 방 사진, 인물만 남긴 투명 PNG예요.</p>
+
+<p>인물과 잡티(노이즈)는 똑같이 뒀어요. 1500×2000 다섯 장을 한꺼번에 넣고, 354×472 그대로 목표 용량만 바꿔 저장했어요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/idbg-ts-size-ko.jpg" alt="같은 가상 인물을 흰 벽, 하늘색 벽, 무늬 벽지, 방 사진, 흰색으로 바꾼 배경에 두고 354×472, 100KB 이하로 저장한 결과 19.5KB, 19.1KB, 43.4KB, 26.6KB, 17.0KB" width="700"></p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">배경</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">100KB 이하</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">제한 없음</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">20KB 이하 (품질값)</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">흰 벽</td><td style="padding:10px;border:1px solid #e5e7eb;">19.5KB</td><td style="padding:10px;border:1px solid #e5e7eb;">11.7KB</td><td style="padding:10px;border:1px solid #e5e7eb;">18.4KB (91)</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">하늘색 벽</td><td style="padding:10px;border:1px solid #e5e7eb;">19.1KB</td><td style="padding:10px;border:1px solid #e5e7eb;">11.3KB</td><td style="padding:10px;border:1px solid #e5e7eb;">19.1KB (92)</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">무늬 벽지</td><td style="padding:10px;border:1px solid #e5e7eb;">43.4KB</td><td style="padding:10px;border:1px solid #e5e7eb;">28.5KB</td><td style="padding:10px;border:1px solid #e5e7eb;">19.4KB (63)</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">방 사진</td><td style="padding:10px;border:1px solid #e5e7eb;">26.6KB</td><td style="padding:10px;border:1px solid #e5e7eb;">17.4KB</td><td style="padding:10px;border:1px solid #e5e7eb;">19.0KB (85)</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">흰색으로 바꿈</td><td style="padding:10px;border:1px solid #e5e7eb;">17.0KB</td><td style="padding:10px;border:1px solid #e5e7eb;">11.6KB</td><td style="padding:10px;border:1px solid #e5e7eb;">17.0KB (92)</td></tr>
+</table>
+
+<p>100KB 이하 설정에선 다섯 장 모두 같은 화질(품질값 92)로 저장됐어요. 그런데도 무늬 벽지는 흰 벽보다 <b>2.2배</b> 컸어요.</p>
+
+<p>흰 벽과 하늘색 벽은 0.4KB 차이였어요. 흰색이라서 가벼운 게 아니라, 배경에 무늬가 없어서 가벼운 거예요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/idbg-ts-q20-ko.jpg" alt="목표 20KB 이하로 저장했을 때 도구가 고른 JPG 품질값, 흰 벽 91, 하늘색 벽 92, 무늬 벽지 63, 방 사진 85, 흰색으로 바꾼 사진 92" width="700"></p>
+
+<p>목표를 20KB로 낮추자 차이가 화질로 옮겨 갔어요. 무늬 벽지는 20KB에 들어가려고 품질값이 <b>63</b>까지 내려갔어요.</p>
+
+<p>단색 배경 세 장은 91~92를 지켰어요. 용량 제한이 빠듯한 원서일수록 무늬 없는 배경이 얼굴을 선명하게 남겨요.</p>
+
+<p style="color:#666;font-size:14px;">※ 품질값은 0~100 사이 JPG 저장 화질이에요. 결과 파일의 압축 표를 읽어 계산했어요.</p>
+
+<h2>⚠️ 배경 바꾸기 전에 알아 둘 것</h2>
+
+<p>🛂 여권·신분증 사진은 이 글의 대상이 아니에요. 외교부 기준은 흰색 배경이고, 편집 프로그램으로 배경을 지운 사진은 안 돼요.</p>
+
+<p>안내문에는 "흰색 배경에 인물을 임의로 합성한 사진은 제출 불가함"이라고 적혀 있어요. AI로 편집·합성한 사진도 허용하지 않아요. 여권용은 흰 벽 앞에서 새로 찍으세요.</p>
+
+<p>💇 머리카락 경계는 꼭 크게 키워 보세요. 잔머리처럼 가는 부분은 자동 분리가 매끄럽지 않을 수 있어요.</p>
+
+<p>머리 둘레에 원래 배경색이 남았거나 머리카락이 뭉텅 잘렸다면 다듬거나 다시 찍어요. 갤럭시는 저장 전 편집으로 영역을 고칠 수 있어요.</p>
+
+<p>✋ 손대는 건 배경까지만 해요. 한능검 응시요강은 "과도한 보정 등으로 실제 모습과 다르게 나온 사진"을 응시 불가로 적었어요.</p>
+
+<p>🎨 다시 찍을 수 있다면 한 가지 색 벽 앞이 제일 간단해요. 실험처럼 단색이면 흰색이 아니어도 용량은 거의 같았어요.</p>
+
+<h2>❓ 자주 묻는 질문</h2>
+
+<p><b>Q. 이력서 사진도 배경이 흰색이어야 하나요?</b><br>👉 이 글에서 읽은 건 시험·원서 기관의 안내예요. 이력서는 채용 공고에 사진 조건이 있으면 그 문장을 따르세요.</p>
+
+<p><b>Q. 하늘색 배경으로 바꿔도 되나요?</b><br>👉 '단색'이나 '무배경'만 적은 곳이라면 하늘색도 단색이에요. 토익처럼 흰색을 적은 곳은 흰색으로 맞추세요.</p>
+
+<p><b>Q. 배경 지운 PNG를 그대로 올려도 되나요?</b><br>👉 국가공무원 원서는 PNG도 받지만, 토익·큐넷은 JPG만 받아요. <a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4">증명사진 도구</a>에서 JPG로 저장하면 투명한 곳이 흰색이 돼요.</p>
+
+<hr>
+
+<p>정리하면 <b>흰색 필수는 토익 · 나머지는 단색·무배경 · 지웠다면 JPG로 흰색 채우기 · 여권은 다시 찍기</b>예요. 원서 사진, 한 번에 끝내세요! 📎</p>
+
+<p style="color:#888;font-size:13px;">출처: YBM 어학시험 고객센터 자주 묻는 질문, 국가공무원 채용시스템 채용시험 종합안내(FAQ)·응시원서 제출 안내, 지방자치단체 인터넷원서접수센터 FAQ, 국민콜110의 사이버국가고시센터 종료 답변, 큐넷 사이트 이용방법 '사진등록', 국사편찬위원회 제82회 한국사능력검정시험 응시요강, 강남대학교 2027학년도 정시 신입생 모집요강, 외교부 여권안내 '여권 사진', Apple 지원 'iPhone에서 사진 컷아웃 생성 및 공유하기'와 iPhone 사용 설명서 미리보기 앱 항목, 삼성전자서비스 이미지 오려내기·갤럭시 Z 폴드4 인물 사진 효과 안내, 삼성 Galaxy S23+ One UI 6.1 업데이트 안내. 2026년 12월 26일 기준이에요. 실험에 쓴 인물은 눈·코·입 없이 직접 그린 그림이에요. SlimIO는 혼자 만들어 꾸려 가는 무료 도구 모음이에요. 막히는 곳이 있으면 댓글 주세요! 🛠</p>

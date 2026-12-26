@@ -1,0 +1,177 @@
+<!--
+티스토리 글 #54 — 한글(HWP) 이력서 양식 사진 칸에 증명사진 넣기와 크기 조절: 찌그러짐·칸 넘침·파일 커짐 세 증상의 원인 표, 3×4cm 칸=3:4=354×472, 휴대폰 사진 3:4·9:16을 같은 칸에 맞추면(머리 1.4cm·가로 1.33배 vs 2.6cm), 실제 도구로 4.00MB→19.4KB 실험, 한글 2024 도움말 메뉴 이름 그대로 넣는 순서(글자처럼 취급→셀 크기에 맞추어 삽입), 넣은 뒤 크기 조절(모서리·가운데 점·Shift+화살표·가로 세로 같은 비율 유지·원래 그림으로), 한글 안 '용량 줄이기 설정'
+제목: 🖼️ 한글 이력서 사진넣기: 3×4cm 칸에 안 찌그러지게 넣고 크기 조절하는 법 (4MB → 19KB)
+태그: 한글 이력서 사진넣기, 한글 문서에 이력서 사진넣기, 이력서 사진 넣는법, 이력서 사진 크기 조절, 한글 표안에 사진넣기, 한글 사진 넣기꽉차게, 한글 사진 표에 맞추기, 한글 사진 용량 줄이기, 셀 크기에 맞추어 삽입, 이력서 사진 3x4
+카테고리: 문서·사진 꿀팁
+근거: (모두 2026-12-26 확인, curl로 받아 읽음, 원문 텍스트: ondine scratchpad r1226/ts/54/src/)
+  ① 한컴오피스 2024 한/글 도움말 「그림」(https://help.hancom.com/hoffice130/ko-KR/Hwp/insert/figure/figure.htm, src/hc_insert_figure_figure.htm.txt) — "[입력-그림-그림]을 실행합니다", 제목 "그림 <Ctrl+N,I>", '문서에 포함' "아예 그림 파일 자체를 문서 파일 속에 포함(embedding)합니다", '마우스로 크기 지정' "이 항목을 선택하지 않고 [넣기] 단추를 누르면 현재 커서 위치에 100% 크기로 그림을 삽입합니다", '셀 크기에 맞추어 삽입' "그림을 셀 크기에 맞추어 삽입합니다. [글자처럼 취급]을 선택했을 경우에만 활성화되는 기능입니다." "셀을 선택하지 않고 본문을 선택했을 경우 그림이 편집 창 폭에 맞춰 삽입됩니다.", '촬영 정보 반영하여 자동 회전' "사진 촬영 정보(EXIF)의 회전 값을 기준으로 그림 파일을 자동으로 회전하여 삽입합니다", 그림 고치기 "[서식-개체 속성]을 실행하거나 그림 위에서 마우스의 왼쪽 단추를 두 번 누르면", "<Shift>를 누른 채로 마우스를 끌면 가로 세로 같은 비율로 그림이 들어가지 않고, 마우스를 드래그한 크기대로 그림이 삽입됩니다" (2022 도움말 hoffice120 같은 쪽과 대조: 형식 목록 PCX만 다름)
+  ② 같은 도움말 「그림 삽입」(insert/figure/figure(embedding).htm) — "그림을 삽입하면 그림 파일이 문서 파일 안에 함께 저장되므로 그림 파일을 따로 보관하지 않아도 됩니다. 한/글에서 그림을 넣을 때에는 처음 값으로 문서에 포함시켜 줍니다.", "그림을 넣을 때 [문서에 포함]을 선택하지 않았더라도 … [서식-개체 속성]을 실행하여 문서에 포함할 수 있습니다"
+  ③ 같은 도움말 「그림 크기 조절」(insert/figure/figure(size).htm) — "테두리 가운데의 점을 잡고 끌면 각 방향으로만 크기가 바뀝니다. 각 모서리의 점을 잡고 끌면 가로, 세로 비례적으로 크기가 조절됩니다.", "[기본] 탭의 [크기] 입력 상자에 원하는 그림 크기를 직접 입력", "<Shift+←>: 그림의 너비를 1mm 줄입니다." 등, "[가로 세로 같은 비율 유지]를 켜고 … 가로 비율을 50%로 설정하는 순간 세로 비율도 50%로 자동 설정"
+  ④ 같은 도움말 「개체 속성: 그림」(insert/objectattribute/objectattribute(figure).htm) — "<P>를 누르거나 [서식-개체 속성]", '가로 세로 같은 비율 유지' "어느 한쪽만 조절하더라도 가로/세로의 크기가 함께 조절됩니다", "[원래 그림으로] 단추 … 100% 크기의 원래 모양으로 되돌립니다"
+  ⑤ 같은 도움말 「줄이기」(insert/figure/figure(sizedown).htm) — "[그림] 탭에서 [줄이기-용량 줄이기 설정] 메뉴를 선택합니다", "[용량 줄이기-저장할 때 모든 그림에 적용]을 선택합니다", "[삽입한 그림 크기에 맞춰 줄이기]를 선택하고 [확인] 단추를 누릅니다", "설정한 해상도(dpi)로 변경하기", "실제로 용량이 줄어드는 그림 파일 형식은 JPG, BMP, PNG, GIF(ani GIF 제외) 형식" — 2022 도움말(hoffice120) 「그림 용량 줄이기」도 같은 메뉴, 창 이름만 [그림 용량 줄이기]
+  ⑥ 같은 도움말 「표/셀 속성: 셀」(table/tableattribute/table(cellattribute).htm) — "[표 디자인-표/셀 속성]을 실행합니다", "[셀] 탭을 선택합니다", "현재 셀의 [너비]와 [높이]를 설정합니다", 안 여백 "셀 테두리와 셀 안의 내용 사이의 간격이 설정한 값만큼 떨어집니다", "표의 한 칸에 글을 입력하면 … 그 칸이 자동으로 아래쪽으로 늘어납니다"(글 예시 — 글에는 사진이 100%로 들어간다는 것만 씀)
+  ⑦ 한컴 개발자센터 「HwpAutomation」(https://developer.hancom.com/hwpautomation → 공식 저장소 github.com/hancom-io/devcenter-archive/hwp-automation/HwpAutomation_2504.pdf, 최종 수정일 2025년 4월 15일, src/hwpautomation_2504.txt 1124~1150행) InsertPicture sizeoption — cellSize = 2 "셀의 크기에 맞게 자동 조절하여 삽입한다. width는 셀의 width만큼, height는 셀의 height만큼 확대/축소된다.", cellSizeWithSameRatio = 3 "셀의 크기에 맞추어 원본 이미지의 가로 세로의 비율이 동일하게 확대/축소하여 삽입한다." (자동화 함수 설명 — 화면 체크 상자가 어느 쪽인지는 글에 '도움말에 없다'고 씀)
+  ⑧ 도구 화면 문구: 실제 https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4&notrack (12/26 curl, 저장소 public/ko/compress-id-photo.html과 같음, exp/live_tool.html) — 버튼 '3×4cm 반명함 · 이력서', 크기 조절 '증명사진 3×4cm (354×472px)', 목표 용량 '100KB 이하', "사진은 내 기기 밖으로 나가지 않아요.", 결과 줄 '4.00 MB → 19.4 KB · 354×472 · 300dpi'
+  계산: 3cm÷2.54×300 = 354.3, 4cm÷2.54×300 = 472.4 / 9:16(2268×4032)을 3×4cm에 채우면 가로 배율 30mm/2268 ÷ 세로 배율 40mm/4032 = 1.333 / 머리(머리카락 끝~턱 1400px)를 4cm 높이로: 원본 3:4 1400/4032×40 = 13.9mm, 확대 190% 1400/2122×40 = 26.4mm, 9:16 확대 100% 1400/3024×40 = 18.5mm / 4,190,165 ÷ 19,823 = 211배
+  확인 못 한 것: 화면의 '셀 크기에 맞추어 삽입' 체크 상자가 비율을 지키는지(한/글 도움말에 없음, ⑦은 자동화 함수 설명 → 글에 그렇게 씀), 한글 프로그램으로 저장한 hwp 파일 크기(이 실험은 한글을 쓰지 않음 → 사진 파일 KB만 씀), 사진 칸에 큰 사진이 100%로 들어갈 때 실제 몇 cm가 되는지·표가 얼마나 늘어나는지(도움말은 '100% 크기'까지만 → '칸보다 크게 들어갈 수 있어요'로만 씀), 안 여백이 '셀 크기에 맞추어 삽입' 크기에 빠지는지, 2020 이전 판·한컴독스(웹·맥)의 메뉴 이름, Word 메뉴(이번엔 안 다룸), 메일·채용 사이트 첨부 한도(공식 숫자 안 씀)
+수요: 다음(Daum) 자동완성 2026-12-26 (suggest.search.daum.net, src/daum_suggest_1226.txt) — '한글 이력서 사진' → 한글 이력서 사진넣기·한글 문서에 이력서 사진넣기 / '이력서 사진' → 이력서 사진 넣는법·이력서 사진 복장·이력서 사진 크기 조절·이력서 사진 크기·한글 문서에 이력서 사진넣기·한글 이력서 사진넣기·이력서 사진 사이즈·이력서 사진 규격 / '한글 사진 넣기' → 한글 사진넣기·한글 사진 넣기꽉차게·아래한글 사진넣기·한글 표안에 사진넣기·한글파일에 사진넣기·한글 표에 사진넣기·한글 문서 표에 사진 넣기 등 / '한글 사진' → 한글 사진파일 용량 줄이기·한글 사진 용량 줄이기·한글 사진 표에 맞추기·한글 사진 회전 등 / '한글 그림' → 한글 그림 글자처럼 취급·한글 그림 용량 줄이기·한글 문서 그림 용량 줄이기 / '한글 표' → 한글 표에 그림넣기·한글 표안에 그림넣기·한글 표 그림 삽입. '한글 사진 크기 조절'·'한글 그림 넣기'·'한글 셀 크기에 맞추어'·'한글 사진 찌그러짐'·'이력서 사진 용량'·'한글 사진 비율'·'hwp 용량 줄이기'는 자동완성 없음 → 제목 앞을 '한글 이력서 사진넣기'로
+겹침 점검: 티스토리 #08(잡코리아·사람인 픽셀, 1분 따라 하기), #01·#04·#50(반명함 크기·여권 비교·인쇄), 사이트 가이드 resume-photo-size(사이트별 규격 표), 네이버 #18(잡코리아·사람인·한글/워드 양식 — 한글 넣는 법 한 구간과 100×140을 늘린 실험), 네이버 #96(한글 도장 — 그림 넣기 창·글 앞으로/뒤로), #02 반명함을 읽고 제목·순서·예시·문장·그림을 새로 씀. 이 글만의 것: 세 증상(찌그러짐·칸 넘침·용량) 원인 표, 휴대폰 3:4·9:16 원본을 같은 3×4 칸에 맞춘 비교(머리 1.4cm·가로 1.33배·2.6cm), 4.00MB→19.4KB·3.00MB→18.3KB 실측, 한컴 '그림 삽입'(처음 값이 문서에 포함)·'줄이기(용량 줄이기 설정)'·개발자 문서 cellSize 설명, 넣은 뒤 크기 조절 방법별 결과 표, FAQ(자동 회전·문서에 포함). 잡코리아·사람인 픽셀은 가이드 링크로 넘김
+실험: (2026-12-26 11:16~11:17 KST, 실제 https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4&notrack, playwright-core(저장소 node_modules) + Chrome headless, 화면 400×860·배율 2, 스크립트 scratchpad r1226/ts/54/exp/gen.mjs·run.mjs·measure.py, 결과 exp/out/run.json·*_zoom*.jpg·*_tool.png, 페이지 오류 0, /api/ 호출은 실행마다 GET /api/check 2회·POST /api/consume 1회뿐 — /api/compress 0회(가로채 막도록 해 둠, 걸린 적 없음), '오늘 남은 횟수' 20/20 → 19/20(두 실행 각각 새 창)) 가상 '휴대폰 사진'을 canvas로 직접 그림: 얼굴 없는 인물(눈·코·입 없음, 짧은 검은 머리, 남색 재킷·흰 셔츠), 방 벽·문틀·액자 배경, 센서 같은 잡음(고정 시드), JPG 품질 0.92 — ① 3024×4032(3:4) 4,190,165바이트(도구 표시 4.00 MB) ② 2268×4032(9:16) 3,147,246바이트(3.00 MB), 둘 다 머리카락 끝 y=900·턱 y=2300(머리 1400px). 결과: ① 확대 100(처음 값) → '4.00 MB → 15.7 KB · 354×472 · 300dpi'(16,049바이트) / 확대 190 + 틀을 위로 288px(원본 기준) 끌어 머리를 점선 안에 → '4.00 MB → 19.4 KB · 354×472 · 300dpi'(19,823바이트, JFIF 300×300dpi), 머리카락 끝 y=52(계산 51.8과 일치 → 머리 66.0% = 4cm에서 26.4mm) ② 확대 100 → '3.00 MB → 18.3 KB · 354×472 · 300dpi'(18,772바이트) — 위아래만 잘려 3:4, 머리카락 끝 y=62(계산 61.8). ② 확대 190 결과(25.4KB)는 틀 위치가 계산과 달라(머리 위가 잘림) 글에 안 씀. hwp 파일은 만들지 않음
+이미지: (모두 새로 그림, 그림 HTML: scratchpad r1226/ts/54/cards/*.html) hwpresume-ts-hero.jpg(1200×630 83.3KB — 짙은 보라 바탕, '한글 이력서 사진넣기'(흰·살구), '3×4 칸에 안 찌그러지게, 용량은 가볍게', 칩 '354×472px'·'4.00MB → 19.4KB', 오른쪽 기울어진 이력서 양식 종이의 사진 칸에 실험 결과 사진(얼굴 없음)), hwpresume-ts-ratio-ko.jpg(1200×759 108.7KB — 연보라 바탕, '같은 3×4cm 사진 칸에 넣으면' 세 칸: 휴대폰 원본 3:4 '4.00MB'·머리 약 1.4cm / 9:16을 칸에 늘인 계산 그림 '가로 1.33배' / 354×472 '19.4KB'·머리 약 2.6cm), hwpresume-ts-steps-ko.jpg(1200×798 100.3KB — 짙은 보라, '사진 칸에 넣을 땐 이 순서로' 5줄: 칸 클릭·입력→그림→그림 Ctrl+N, I·✓글자처럼 취급·✓셀 크기에 맞추어 삽입·354×472 파일 골라 넣기, 한글 화면 캡처 아님). 얼굴 없음, 한글 프로그램 화면·공식 화면 캡처 없음, #08·네이버 #18 그림과 다른 색·구성
+버튼: cta.py(2026-12-26) — 증명사진 페이지 상자 1개(버튼 주소 ?resize=id-3x4), 실험 구간 끝('📝 한글 문서에 이력서 사진넣기, 순서대로' 소제목 바로 위, 146줄 중 77줄 뒤). 글자 링크 3개: 도구 ?resize=id-3x4 2개, 가이드 resume-photo-size 1개. 유료 상품·안내 카드 언급·링크 없음
+겹침 수치: overlap.py(2026-12-26, 저장소 naver·tistory·content/guides) 12단어 최대 0.8%(#01·#04·#07·#08·#09·#10·#11·#15·#16·#26·#30·#31·#34·#35·#42·#43·#45·#47·#49·#50~#53·같은 날 다른 에이전트 초안 #56 — 모두 cta.py 버튼 상자 문구뿐, grams 1105) / 8단어 최대 1.2%(같은 글들, 버튼 상자 문구). 버튼 상자를 뺀 본문(scratchpad r1226/ts/54/ovl_nobox.py — 저장소 naver·tistory·content/guides·public/ko/guides + slimio-wt 모든 워크트리 naver·tistory 초안 3,860개): 12단어 0%·8단어 0%, 6단어 최대 0.27%(네이버 #96 '입력 그림 그림 Ctrl N, I'·'표 셀 속성 셀' 메뉴 이름, #176·#18 메뉴 이름 '촬영 정보 반영하여 자동 회전'·'글자처럼 취급 셀 크기에 맞추어 삽입', #140 도구 문구 '사진은 내 기기 밖으로 나가지 않아요'). 고쳐 쓴 곳: 출처 끝 문장(#50·#18과 8단어 겹침), 결과 줄 문장(#50), FAQ 자동 회전 문장(#176), 틀 맞추기·첫머리 문장(#56과 6단어)
+예약: 제안 2026-12-31(목) 08:00 — 아직 예약 안 함
+대표이미지: hwpresume-ts-hero.jpg
+-->
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/hwpresume-ts-hero.jpg" alt="한글 이력서 사진넣기, 이력서 양식 hwp의 3×4cm 사진 칸에 354×472픽셀 사진을 넣은 그림" width="760"></p>
+
+<p>회사에서 받은 이력서 양식이 hwp 파일이면 사진 칸에서 손이 멈추기 쉬워요. 📄</p>
+
+<p>사진을 넣었더니 얼굴이 옆으로 퍼지거나, 표가 밀려 늘어나거나, 파일이 무거워져 첨부가 안 되죠. 한컴 공식 도움말로 메뉴 이름을 확인하고, 휴대폰 크기 가상 사진으로 용량도 실험했어요. 🔍</p>
+
+<div style="background:#f3efff;border-left:4px solid #2a1f5c;padding:14px 16px;border-radius:8px;margin:18px 0;">
+<b>⏱ 3줄 요약</b><br>
+1️⃣ 3×4cm 사진 칸에는 같은 3:4 비율, 300dpi 기준 <b>354×472픽셀</b> 파일을 먼저 만들어요<br>
+2️⃣ 한글에서는 [입력] → [그림] → [그림]을 열고 '글자처럼 취급', '셀 크기에 맞추어 삽입' 순서로 켜요<br>
+3️⃣ 한글은 넣은 사진을 문서 안에 그대로 저장해요. 휴대폰 원본 4.00MB를 맞췄더니 <b>19.4KB</b>가 됐어요
+</div>
+
+<h2>😵 찌그러짐·칸 넘침·용량, 원인이 다 달라요</h2>
+
+<p>증상마다 고칠 곳이 달라서 먼저 표로 나눠 봤어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">증상</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">왜 그럴까</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">이렇게</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">얼굴이 옆으로 퍼지거나 길쭉해요</td><td style="padding:10px;border:1px solid #e5e7eb;">사진 비율이 칸(3:4)과 달라요. 또는 테두리 가운데 점을 끌어 한쪽만 늘렸어요</td><td style="padding:10px;border:1px solid #e5e7eb;">3:4 파일로 바꿔 넣기</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">사진이 칸보다 크게 들어가요</td><td style="padding:10px;border:1px solid #e5e7eb;">옵션 없이 넣으면 100% 크기로 들어가요</td><td style="padding:10px;border:1px solid #e5e7eb;">'셀 크기에 맞추어 삽입' 켜고 다시 넣기</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">hwp 파일이 몇 MB가 됐어요</td><td style="padding:10px;border:1px solid #e5e7eb;">사진 파일이 문서 속에 통째로 들어가요</td><td style="padding:10px;border:1px solid #e5e7eb;">작게 맞춘 파일 넣기, 또는 용량 줄이기</td></tr>
+</table>
+
+<p>세 번째는 화면에 드러나지 않아서 알아채기 어려워요. 한컴 도움말은 그림을 넣으면 그림 파일이 문서 파일 안에 함께 저장된다고 적어요. 이 '문서에 포함'은 처음부터 켜져 있어요.</p>
+
+<p>그러니 4MB짜리 휴대폰 사진을 넣으면, 이력서 파일 안에도 그 4MB 사진이 들어가요.</p>
+
+<h2>📐 3×4cm 칸과 3:4 비율, 숫자로 보면</h2>
+
+<p>사진 칸이 가로 3cm, 세로 4cm면 비율은 3:4예요. 인쇄 기준 300dpi로 바꾸면 3÷2.54×300, 4÷2.54×300이라 <b>354×472픽셀</b>이 돼요.</p>
+
+<p>휴대폰 사진은 카메라 비율 설정에 따라 모양이 달라요. 그래서 얼굴 없는 가상 인물로 두 장을 그려, 같은 3×4cm 칸에 맞춰 봤어요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/hwpresume-ts-ratio-ko.jpg" alt="같은 3×4cm 사진 칸에 휴대폰 원본 3:4는 머리 약 1.4cm, 9:16 사진은 가로 1.33배로 퍼지고, 354×472로 맞춘 파일은 머리 약 2.6cm에 19.4KB" width="700"></p>
+
+<ul>
+  <li><b>3024×4032(3:4) 원본</b>: 칸과 비율이 같아 찌그러지지는 않아요. 대신 방 배경까지 다 들어가서 머리가 약 1.4cm로 작아요.</li>
+  <li><b>2268×4032(9:16) 원본</b>: 칸에 꽉 채우면 가로가 세로보다 1.33배 더 늘어나요. 얼굴이 옆으로 퍼져 보여요.</li>
+  <li><b>354×472 파일</b>: 얼굴 쪽으로 잘라 비율을 맞췄어요. 머리가 약 2.6cm로 커지고 모양도 그대로예요.</li>
+</ul>
+
+<p>1.33배는 계산값이에요. 9:16 사진을 3:4 칸에 채우면 가로는 3/9, 세로는 4/16배가 되니까 (3/9)÷(4/16)이에요.</p>
+
+<p>💡 한컴 개발자 문서(한글 오토메이션)도 찾아봤어요. '셀 크기에 맞게' 넣으면 너비는 셀 너비만큼, 높이는 셀 높이만큼 바뀐다고 적혀 있어요. 비율을 지키며 맞추는 방식은 따로 있었고요.</p>
+
+<p>화면의 '셀 크기에 맞추어 삽입' 체크 상자가 어느 쪽인지는 한글 도움말에 없었어요. 그래서 칸과 같은 3:4 파일을 넣는 게 가장 확실해요.</p>
+
+<h2>🧪 휴대폰 원본 vs 354×472, 용량 실험</h2>
+
+<p>두 가상 사진을 <a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4">SlimIO 증명사진 용량 줄이기(3×4 규격)</a>에 넣어 봤어요. 제가 직접 만들어 무료로 연 도구예요.</p>
+
+<p>이 주소로 열면 '3×4cm 반명함 · 이력서'와 목표 용량 '100KB 이하'가 이미 골라져 있어요. 화면에는 "사진은 내 기기 밖으로 나가지 않아요"라고 적혀 있어요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">넣은 사진</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">파일</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">4cm 높이에서 머리</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">휴대폰 원본 3:4 (3024×4032)</td><td style="padding:10px;border:1px solid #e5e7eb;">4.00MB</td><td style="padding:10px;border:1px solid #e5e7eb;">약 1.4cm</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">→ 도구, 확대 처음 값(100)</td><td style="padding:10px;border:1px solid #e5e7eb;">15.7KB · 354×472</td><td style="padding:10px;border:1px solid #e5e7eb;">약 1.4cm</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">→ 도구, 확대 190 + 틀을 얼굴로</td><td style="padding:10px;border:1px solid #e5e7eb;"><b>19.4KB</b> · 354×472</td><td style="padding:10px;border:1px solid #e5e7eb;">약 2.6cm</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">휴대폰 원본 9:16 (2268×4032)</td><td style="padding:10px;border:1px solid #e5e7eb;">3.00MB</td><td style="padding:10px;border:1px solid #e5e7eb;">칸에 채우면 가로 1.33배</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">→ 도구, 확대 처음 값(100)</td><td style="padding:10px;border:1px solid #e5e7eb;">18.3KB · 354×472</td><td style="padding:10px;border:1px solid #e5e7eb;">약 1.9cm, 위아래만 잘림</td></tr>
+</table>
+
+<p>4.00MB였던 사진이 <b>19.4KB</b>가 됐어요. 바이트로 따지면 약 211분의 1이에요. 결과는 모두 JPG, 300dpi였어요.</p>
+
+<p>9:16 사진은 늘이지 않고 위아래를 잘라 3:4로 만들었어요. 그래서 칸에 맞춰 넣어도 얼굴이 퍼지지 않아요.</p>
+
+<p>⚠️ hwp 파일 크기는 재지 못했어요. 이 실험에는 한글 프로그램을 쓰지 않아서 사진 파일 KB만 비교했어요.</p>
+
+<p>직접 만들 때는 이렇게 해요.</p>
+
+<ol>
+  <li><a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4">3×4 규격으로 도구를 열고</a> 사진을 골라요.</li>
+  <li>확대 막대를 오른쪽으로 밀고, 초록 틀을 끌어 얼굴이 점선 타원에 들어오게 해요.</li>
+  <li>아래 결과에 '354×472 · 300dpi'가 뜨면 [다운로드]를 눌러요.</li>
+</ol>
+
+<div style="margin:36px auto;max-width:620px;padding:26px 20px 22px;border-radius:18px;background:#0b0d12;text-align:center;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#46e0a0;">무료 · 설치 없이 · 회원가입 없이</p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:bold;line-height:1.45;color:#ffffff;">📷 사진 규격 맞추고 용량까지 한 번에</p>
+<a href="https://pdfslimio.com/ko/compress-id-photo.html?resize=id-3x4" target="_blank" rel="noopener" style="display:inline-block;padding:15px 34px;border-radius:12px;background:#46e0a0;color:#062a1c;font-size:17px;font-weight:bold;text-decoration:none;">사진 용량 줄이러 가기 →</a>
+<p style="margin:14px 0 0;font-size:13px;color:#8a97a8;">SlimIO · pdfslimio.com</p>
+</div>
+<h2>📝 한글 문서에 이력서 사진넣기, 순서대로</h2>
+
+<p>사진 파일이 준비됐으면 이력서 양식을 열어요. 메뉴 이름은 한컴오피스 2024 한/글 도움말에 적힌 그대로예요.</p>
+
+<p style="text-align:center;"><img src="https://pdfslimio.com/img/blog/hwpresume-ts-steps-ko.jpg" alt="한글 사진 칸에 넣는 순서: 사진 칸 클릭, 입력 그림 그림 Ctrl+N I, 글자처럼 취급 체크, 셀 크기에 맞추어 삽입 체크, 354×472 파일 넣기" width="700"></p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">순서</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">누를 곳</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">볼 것</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">1</td><td style="padding:10px;border:1px solid #e5e7eb;">사진 칸 안을 클릭</td><td style="padding:10px;border:1px solid #e5e7eb;">커서가 그 칸 안에 있는지</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">2</td><td style="padding:10px;border:1px solid #e5e7eb;">[입력] → [그림] → [그림]<br>(Ctrl+N, I)</td><td style="padding:10px;border:1px solid #e5e7eb;">[그림 넣기] 창이 떠요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">3</td><td style="padding:10px;border:1px solid #e5e7eb;">'글자처럼 취급' 체크</td><td style="padding:10px;border:1px solid #e5e7eb;">사진이 글자처럼 칸에 들어가요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">4</td><td style="padding:10px;border:1px solid #e5e7eb;">'셀 크기에 맞추어 삽입' 체크</td><td style="padding:10px;border:1px solid #e5e7eb;">3을 켜야 고를 수 있어요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">5</td><td style="padding:10px;border:1px solid #e5e7eb;">'문서에 포함' 확인 → [넣기]</td><td style="padding:10px;border:1px solid #e5e7eb;">354×472 파일을 골라요</td></tr>
+</table>
+
+<p>1번을 건너뛰면 곤란해요. 도움말에 따르면 칸이 아닌 본문에서 넣으면 사진이 편집 창 폭에 맞춰 들어가요.</p>
+
+<p>📏 양식 칸이 정말 3×4cm인지 궁금하면 칸을 클릭하고 [표 디자인] → [표/셀 속성]을 열어요. [셀] 탭의 너비·높이가 칸 크기예요. 3.5×4.5cm 칸이면 도구에서 '3.5×4.5cm' 버튼을 고르면 돼요.</p>
+
+<p>사진 둘레에 흰 틈이 남으면 같은 [셀] 탭의 '안 여백 지정'을 봐요. 도움말은 이 값만큼 셀 테두리와 내용 사이가 떨어진다고 적어요.</p>
+
+<h2>🔧 이미 넣은 사진, 크기 조절은 이렇게</h2>
+
+<p>넣은 뒤에 손볼 때는 어떻게 잡아당기느냐에 따라 결과가 달라요.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;">
+  <tr style="background:#f3f4f6;"><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">이렇게 하면</th><th style="padding:10px;border:1px solid #e5e7eb;text-align:left;">결과</th></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">모서리 점을 끌기</td><td style="padding:10px;border:1px solid #e5e7eb;">가로·세로가 같은 비율로 바뀌어요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">테두리 가운데 점을 끌기</td><td style="padding:10px;border:1px solid #e5e7eb;">그 방향으로만 바뀌어요 (찌그러짐 주의)</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">Shift + 화살표</td><td style="padding:10px;border:1px solid #e5e7eb;">너비나 높이를 1mm씩 바꿔요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">[개체 속성] → [그림] 탭<br>'가로 세로 같은 비율 유지'</td><td style="padding:10px;border:1px solid #e5e7eb;">한쪽 비율만 바꿔도 다른 쪽이 따라와요</td></tr>
+  <tr><td style="padding:10px;border:1px solid #e5e7eb;">[개체 속성] → [그림] 탭<br>[원래 그림으로]</td><td style="padding:10px;border:1px solid #e5e7eb;">늘이고 자른 것을 처음 모양으로 되돌려요</td></tr>
+</table>
+
+<p>[개체 속성]은 사진을 두 번 클릭하면 열려요. 사진을 고르고 P 키를 누르거나 [서식] → [개체 속성]으로 열어도 돼요.</p>
+
+<p>숫자로 맞추고 싶으면 [기본] 탭의 [크기]에 너비 30mm, 높이 40mm를 적어요. 이건 파일이 3:4일 때만 깔끔해요. 비율이 다른 사진에 두 숫자를 다 넣으면 한쪽이 늘어나요.</p>
+
+<p>그림을 넣는 순간 Shift를 누른 채 끄는 것도 조심해요. 도움말대로 비율을 무시하고 끈 모양대로 들어가요.</p>
+
+<h2>🪶 이미 무거워진 hwp, 한글 안에서 줄이기</h2>
+
+<p>원본을 넣고 저장해 버렸다면 한글의 용량 줄이기 기능을 써도 돼요. 2024와 2022 도움말에 같은 메뉴가 있어요.</p>
+
+<ol>
+  <li>사진을 클릭해 위쪽에 [그림] 탭을 띄워요.</li>
+  <li>[줄이기] → [용량 줄이기 설정]을 골라요.</li>
+  <li>'저장할 때 모든 그림에 적용'을 고르고, 선택 사항은 '삽입한 그림 크기에 맞춰 줄이기'로 해요.</li>
+  <li>[확인]을 누른 뒤 문서를 저장해요.</li>
+</ol>
+
+<p>선택 사항에는 '설정한 해상도(dpi)로 변경하기'도 있어요. 도움말 기준으로 실제로 줄어드는 형식은 JPG·BMP·PNG·GIF(움직이는 GIF 빼고)예요.</p>
+
+<p>다만 이 기능은 용량을 줄이는 쪽이에요. 비율이 다른 사진이 퍼져 보이는 건 그대로라서, 사진 칸에는 3:4 파일로 바꿔 넣는 편이 깔끔해요.</p>
+
+<h2>❓ 자주 묻는 질문</h2>
+
+<p><b>Q. 사진이 옆으로 누운 채 들어가요.</b><br>👉 '촬영 정보 반영하여 자동 회전'을 [그림 넣기] 창에서 켜고 다시 넣어 보세요. 사진 속 촬영 정보(EXIF)의 회전 값대로 돌려서 넣어 줘요.</p>
+
+<p><b>Q. '문서에 포함'은 꼭 켜야 하나요?</b><br>👉 켜 두는 게 좋아요. 그래야 원본 사진을 옮기거나 고쳐도 문서 속 사진이 그대로예요. 끈 채 넣었다면 [개체 속성]에서 나중에 켤 수 있어요.</p>
+
+<p><b>Q. 잡코리아·사람인에 올릴 사진도 354×472면 되나요?</b><br>👉 아니에요. 채용 사이트는 사이트가 정한 픽셀이 따로 있어요. <a href="https://pdfslimio.com/ko/guides/resume-photo-size.html">이력서 사진 크기 총정리</a>에 사이트별로 모아 뒀어요.</p>
+
+<hr>
+
+<p>정리하면 <b>칸 크기 확인 · 3:4 파일(354×472) · 글자처럼 취급 → 셀 크기에 맞추어 삽입 · 모서리로만 조절</b>이에요. 서류 합격 기원해요! 🍀</p>
+
+<p style="color:#888;font-size:13px;">출처: 한컴오피스 2024 한/글 도움말 「그림」·「그림 삽입」·「줄이기」·「그림 크기 조절」·「표/셀 속성: 셀」·「개체 속성: 그림」(2022 도움말과 대조), 한컴 개발자센터 HwpAutomation 문서(2025년 4월 15일 수정). 2026년 12월 26일에 확인했어요. 판마다 창 이름이 조금 다르기도 해요(2022는 [그림 용량 줄이기]). 실험에 쓴 사진은 눈·코·입 없이 그린 가상 인물이고, 9:16 사진을 칸에 늘인 그림은 계산해서 만들었어요. SlimIO는 제가 혼자 만들어 꾸리는 무료 도구 모음이에요. 막히는 메뉴가 있으면 댓글로 물어봐 주세요! 🛠</p>
