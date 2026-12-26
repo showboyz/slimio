@@ -4,7 +4,7 @@
 # alone and the public page must show the buttons afterwards. Opens /manage/newpost/<id>, checks the title is the
 # draft's, HTML mode, select-all + paste the body, 완료, panel checks, 공개 발행. 'panel' stops with the panel open and
 # prints it (to look at a case the script doesn't know yet). Stops on the first thing that doesn't look right.
-import os, sys, re, time, subprocess, urllib.request
+import os, sys, re, time, subprocess, urllib.request, html, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../naver/editor'))
 import tblfix as tf
 from tblfix_sched import go, wait_for
@@ -56,23 +56,51 @@ if tf.idx(t, MODE.format('기본모드')):
     need(tf.press(HTMLITEM), 'HTML item'); time.sleep(1.2)
     tf.press(r'^버튼 확인$'); time.sleep(1.5)
 need(tf.idx(tf.tree(), MODE.format('HTML')), 'not in HTML mode')
-subprocess.run('pbcopy', input=body, text=True)
 i = tf.idx(tf.tree(), r'^텍스트 엔트리 영역 \(settable\)$'); need(i, 'body field')
 tf.k('click', '--element-index', i); time.sleep(0.4)
-# Cmd+A never reaches the code editor (2026-10-31: the paste went in front of the old body and both were saved).
-# Chrome's context menu 모두 선택 does: right-click inside the code, the menu opens down-right of the pointer.
+# Paste only once the whole old body is selected, checked by copying the selection: it must hold the body's first and
+# last paragraphs (unchanged between versions) and most of its length. 2026-10-31: a paste without a working
+# select-all went in front of the old body and both were saved. Since 12/2026 background input doesn't reach the
+# editor (12/26: right-click 'background_unavailable'), so these keys and clicks go to the front window
+# (--restore-window); tedit.py runs only while the owner is away (guard.sh).
+marks = [tf.plain(p)[:20] for p in re.findall(r'<p[^>]*>(.*?)</p>', body, re.S) if len(tf.plain(p)) > 25]
+marks = [marks[0], marks[-1]]
+def selected_all():
+    subprocess.run('pbcopy', input='', text=True); time.sleep(0.2)
+    tf.k('hotkey', '--key', 'CmdOrCtrl+C', '--restore-window'); time.sleep(0.8)
+    got = subprocess.run('pbpaste', capture_output=True, text=True).stdout
+    open(os.path.join(os.environ.get('TMPDIR', '/tmp'), f'tedit_sel_{pid}.txt'), 'w').write(got)   # to look at after a stop
+    plain = html.unescape(got)   # Tistory keeps '·' as &middot; and '"' as &quot; (12/26: both marks missed)
+    ok = len(got) > 0.6 * len(body) and all(m in plain for m in marks)
+    log('selection', len(got), 'chars', 'ok' if ok else 'not the whole body')
+    return ok
 X, Y = 1000, 420
-tf.k('click', '--x', str(X), '--y', str(Y), '--mouse-button', 'right'); time.sleep(1)
-tf.k('click', '--x', str(X + 38), '--y', str(Y + 206)); time.sleep(0.6)
-tf.k('hotkey', '--key', 'CmdOrCtrl+V'); time.sleep(2)
+tf.k('hotkey', '--key', 'CmdOrCtrl+A', '--restore-window'); time.sleep(0.5)
+if not selected_all():   # Chrome's context menu 모두 선택: right-click inside the code, the menu opens down-right of the pointer
+    tf.k('click', '--element-index', i, '--restore-window'); time.sleep(0.4)
+    tf.k('click', '--x', str(X), '--y', str(Y), '--mouse-button', 'right', '--restore-window'); time.sleep(1)
+    tf.k('click', '--x', str(X + 38), '--y', str(Y + 206), '--restore-window'); time.sleep(0.6)
+    need(selected_all(), 'select-all (nothing pasted)')
+subprocess.run('pbcopy', input=body, text=True); time.sleep(0.2)
+tf.k('hotkey', '--key', 'CmdOrCtrl+V', '--restore-window'); time.sleep(2)
 log('body replaced', len(body), 'chars')
 
+def win_size():   # as in tnew.py
+    r = tf.sh('orca', 'computer', 'list-windows', '--app', 'com.google.Chrome', '--json')
+    try: w = next(x for x in json.loads(r.stdout)['result']['windows'] if str(x['id']) == str(W)); return w['width'], w['height']
+    except Exception: return 1875, 1200
 def open_panel():
-    for _ in range(3):
+    # as in tnew.py (12/10): press the 완료 element first, then click its spot from the window's bottom-right corner
+    # (the old fixed spot 1772,1166 was for a 1875×1200 window; 12/26 T44 stopped here). Front window: owner away only.
+    for n in range(4):
         if tf.idx(tf.tree(), r'^라디오 버튼 \(settable\) 공개,'): return True
-        tf.sh('bash', f'{tf.T}/k.sh', W, 'click', '--x', '1772', '--y', '1166'); tf.done(); time.sleep(2.5)
+        if n < 2: tf.press(r'^버튼 완료$'); time.sleep(2.5); continue
+        ww, wh = win_size()
+        tf.sh('bash', f'{tf.T}/k.sh', W, 'click', '--x', str(ww - 103), '--y', str(wh - 34), '--restore-window'); tf.done(); time.sleep(2.5)
     return bool(tf.idx(tf.tree(), r'^라디오 버튼 \(settable\) 공개,'))
-need(open_panel(), 'publish panel')
+if not open_panel():
+    open(os.path.join(os.environ.get('TMPDIR', '/tmp'), 'tedit_fail.txt'), 'w').write(tf.tree())
+    need(False, 'publish panel')
 if STOP_AT_PANEL:
     t = tf.tree(); a = t.find('발행정보 입력폼')
     print(t[a:a + 3000]); sys.exit(0)
@@ -104,7 +132,7 @@ if not LIVE:
 else:
     need(not tf.idx(tf.tree(), r'^증감자 시간'), 'a published post shows a reservation time')
 b = tf.idx(tf.tree(), r'^버튼 (공개 발행|공개 수정|수정|발행)$'); need(b, 'publish button')
-tf.sh('orca', 'computer', 'click', '--app', 'com.google.Chrome', '--window-id', W, '--element-index', b, '--no-screenshot')
+tf.k('click', '--element-index', b, '--restore-window')   # a background click may not land (12/26); fails loudly if not
 tf.done(); time.sleep(6)
 def snippets():
     text = re.sub(r'<div style="margin:36px auto.*?</div>', '', body, flags=re.S)   # not the boxes' own lines
