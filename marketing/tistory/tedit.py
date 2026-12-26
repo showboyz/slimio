@@ -40,7 +40,8 @@ t = wait_for(r'제목을 입력하세요|작성 중인 글|이어서 작성', 30
 if '작성 중인 글' in t or '이어서 작성' in t:   # resume-draft prompt: keep the saved post, not a stale draft
     tf.press(r'^버튼 취소$'); time.sleep(1.5); t = tf.tree()
 got = next((l for l in t.splitlines() if '제목을 입력하세요' in l), '')
-need(f'Value: {title}' in got, f'title field {got.strip()[:90]!r} is not the draft title')
+# the title shows as '…, Value: X' in older Orca trees and as '… (settable) X' since 12/2026 (12/26: T44 stopped here)
+need(f'Value: {title}' in got or f'(settable) {title}' in got, f'title field {got.strip()[:90]!r} is not the draft title')
 MODE = r'^(팝업 )?버튼 {}( 더보기)?$'   # new post: '팝업 버튼 기본모드'; edit page: '버튼 HTML 더보기'
 if tf.idx(t, MODE.format('기본모드')):
     need(tf.press(MODE.format('기본모드')), 'mode menu'); time.sleep(1)
@@ -77,7 +78,7 @@ if not LIVE:
     if not (tf.idx(tf.tree(), rf'^버튼 {date}$') and val('시간')[0] == hh and val('분')[0] == 0):
         log('reservation not shown as', date, hh, '- setting it again')
         need(tf.press(r'^버튼 예약$'), 'reserve button'); time.sleep(1)
-        need(tf.press(r'^버튼 2026-\d\d-\d\d$'), 'date button'); time.sleep(1)
+        need(tf.press(r'^버튼 20\d\d-\d\d-\d\d$'), 'date button'); time.sleep(1)
         for _ in range(3):
             if f'{y}년 {mo}월' in tf.tree(): break
             tf.press(r'^버튼 다음날짜$'); time.sleep(0.8)
@@ -126,5 +127,5 @@ else:
     rows = tf.tree().splitlines()
     k = [n for n, l in enumerate(rows) if '[예약]' in l and title[:25] in l]
     need(k, 'no [예약] row')
-    when = next((l for l in rows[k[0]:k[0] + 12] if re.search(r'Value: 2026-\d\d-\d\d \d\d:\d\d', l)), '')
-    log('SAVED', title[:30], re.search(r'2026-\S+ \S+', when).group(0) if when else '?', check_saved())
+    when = next((l for l in rows[k[0]:k[0] + 12] if re.search(r'20\d\d-\d\d-\d\d \d\d:\d\d', l)), '')
+    log('SAVED', title[:30], re.search(r'20\d\d-\S+ \S+', when).group(0) if when else '?', check_saved())

@@ -128,7 +128,8 @@ if test or dry:   # screens from the top down to $TMPDIR/repaste_<NN>_p<i>.png, 
 if not tf.guard(): log(n, 'STOP owner busy for 3 h (post left open, not saved)'); leave_unsaved(); sys.exit(2)
 tf.press(r'^버튼 발행$'); time.sleep(2)
 t = tf.tree(); y, mo, dd = date.split('.')
-tags = re.findall(r'\d+ container (\S+)\n', t.split('태그 편집')[1].split('발행 시간')[0]) if '태그 편집' in t else []
+# tags show as 'container X' in older Orca trees and as '전환 버튼 X, Value: 0' since 12/26 (12/26: #174 'tags 0' with 10 tags there)
+tags = re.findall(r'\d+ (?:container|전환 버튼) (\S+?)(?:, Value: \d+)?\n', t.split('태그 편집')[1].split('발행 시간')[0]) if '태그 편집' in t else []
 ok = (re.search(r'라디오 버튼 \(settable\) 예약, Value: 1', t) and f'Value: {y}. {mo}. {dd}' in t
       and re.search(rf'시간 선택, Value: {hh:02d}', t) and re.search(r'분 선택, Value: 00', t)
       and re.search(r'전체공개, Value: 1', t) and len(tags) == 10)
