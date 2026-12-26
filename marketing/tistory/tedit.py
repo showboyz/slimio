@@ -44,8 +44,16 @@ got = next((l for l in t.splitlines() if '제목을 입력하세요' in l), '')
 need(f'Value: {title}' in got or f'(settable) {title}' in got, f'title field {got.strip()[:90]!r} is not the draft title')
 MODE = r'^(팝업 )?버튼 {}( 더보기)?$'   # new post: '팝업 버튼 기본모드'; edit page: '버튼 HTML 더보기'
 if tf.idx(t, MODE.format('기본모드')):
-    need(tf.press(MODE.format('기본모드')), 'mode menu'); time.sleep(1)
-    need(tf.press(r'^메뉴 항목 HTML$'), 'HTML item'); time.sleep(1.2)
+    # as in tnew.py: since the 11/25 Orca update a background press of 기본모드 may not open its menu (12/26: T44 stopped
+    # at 'HTML item'), so a foreground click follows; these scripts run only while the owner is away (guard.sh)
+    HTMLITEM = r'^(메뉴 항목|텍스트|버튼|항목)( \(selected\))? HTML$'
+    for n in range(3):
+        i = tf.idx(tf.tree(), MODE.format('기본모드')); need(i, 'mode menu')
+        if n == 0: tf.press(MODE.format('기본모드'))
+        else: tf.k('click', '--element-index', i, '--restore-window')
+        time.sleep(1.5)
+        if tf.idx(tf.tree(), HTMLITEM): break
+    need(tf.press(HTMLITEM), 'HTML item'); time.sleep(1.2)
     tf.press(r'^버튼 확인$'); time.sleep(1.5)
 need(tf.idx(tf.tree(), MODE.format('HTML')), 'not in HTML mode')
 subprocess.run('pbcopy', input=body, text=True)
