@@ -11,14 +11,20 @@ U = 'https://cloud.umami.is/analytics/us/websites/ab53f00a-b92a-4d4d-aaf0-6b5329
 K = dt.timezone(dt.timedelta(hours=9)); now = dt.datetime.now(K)
 ms = lambda d: int(d.timestamp() * 1000)
 whole = f'date=range:{ms(dt.datetime(2026, 10, 1, tzinfo=K))}:{ms(now)}'
+SPANS = [('', whole)]
+if os.environ.get('WK_MON'):   # 2026-12-28: WK_MON=2026-12-21 → that week (_tw) and the week before (_lw), Mon–Sun KST
+    m0 = dt.datetime.fromisoformat(os.environ['WK_MON']).replace(tzinfo=K); wk = dt.timedelta(days=7)
+    SPANS = [('_tw', f'date=range:{ms(m0)}:{ms(m0 + wk) - 1000}'), ('_lw', f'date=range:{ms(m0 - wk)}:{ms(m0) - 1000}')]
 def load():
     go(f'{U}?{whole}'); tf.done()
     for _ in range(20):
         time.sleep(1.5); t = tf.tree()
         if re.search(r'Text: Visitors \S+', t): break
     time.sleep(3); return tf.tree()
-for name, k, toggle in (('um_more_pages', 0, None), ('um_more_ref', 1, None),
-                        ('um_more_entry', 0, r'^전환 버튼 Entry page'), ('um_more_channels', 1, r'^전환 버튼 Channels')):
+for (suf, whole), (name, k, toggle) in [(s, n) for s in SPANS for n in (
+        ('um_more_pages', 0, None), ('um_more_ref', 1, None),
+        ('um_more_entry', 0, r'^전환 버튼 Entry page'), ('um_more_channels', 1, r'^전환 버튼 Channels'))]:
+    name += suf
     if not tf.guard(): print('STOP owner busy', flush=True); sys.exit(2)
     t = load()
     if toggle: tf.press(toggle); tf.done(); time.sleep(4); t = tf.tree()

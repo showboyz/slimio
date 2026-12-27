@@ -15,6 +15,8 @@ U = 'https://cloud.umami.is/analytics/us/websites/ab53f00a-b92a-4d4d-aaf0-6b5329
 ms = lambda d: int(d.timestamp() * 1000)
 K = dt.timezone(dt.timedelta(hours=9)); now = dt.datetime.now(K)
 mon = now.replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=now.weekday())
+if os.environ.get('WK_MON'):   # a whole past week instead (2026-12-28): WK_MON=2026-12-21 → Mon 00:00 … Sun 23:59:59 KST
+    mon = dt.datetime.fromisoformat(os.environ['WK_MON']).replace(tzinfo=K); now = mon + dt.timedelta(days=7, seconds=-1)
 rg = lambda a, b: f'date=range:{ms(a)}:{ms(b)}'
 tw, lw = rg(mon, now), rg(mon - dt.timedelta(days=7), now - dt.timedelta(days=7))
 G = 'path=c.%2Fguides%2F'      # guide pages, KO and EN
@@ -35,8 +37,8 @@ def save(name, url, pat, after=None, n=20):
     print(name, 'saved', len(t), (m.group(1)[:120] if m else '') if re.search(pat, t) else 'PATTERN MISSING', flush=True)
 
 V = r'Text: Visitors \S+'
-ENTRY = [r'^tab[^\n]* Entry page']
-CH = [r'^tab( \([^)]*\))? Chart']
+ENTRY = [r'^(tab|전환 버튼)[^\n]* Entry page']   # 12/28: Umami's tabs now read '전환 버튼 Entry page, Value: 0'
+CH = [r'^(tab|전환 버튼)( \([^)]*\))? Chart']   # 12/28: no Chart tab any more; the Event/Count table shows without it
 for w, r in (('tw', tw), ('lw', lw)):
     save('um_' + w, f'{U}?{r}', V)
     save('entry_' + w, f'{U}?{r}', V, ENTRY)
