@@ -25,7 +25,7 @@ for a in [a for a in args if a != '--look']:
     if not tf.guard(): log(n, 'STOP owner busy for 3 h (post left open)'); break
     tf.press(r'^버튼 발행$'); time.sleep(2)
     t = tf.tree()
-    tags = re.findall(r'\d+ container (\S+)\n', t.split('태그 편집')[1].split('발행 시간')[0]) if '태그 편집' in t else []
+    tags = re.findall(r'\d+ (?:container|전환 버튼) (\S+?)(?:, Value: \d+)?\n', t.split('태그 편집')[1].split('발행 시간')[0]) if '태그 편집' in t else []
     if LOOK: open(f'{NAVER}/../../.dev/panel-{n}.txt', 'w').write(t); log(n, 'LOOK panel saved, tags', len(tags)); tf.done(); break
     if not (re.search(r'전체공개, Value: 1', t) and tags): log(n, 'FAIL panel check, tags', len(tags)); leave_unsaved(); continue
     b = [l.split()[0] for l in t.splitlines() if re.match(r'\s*\d+ 버튼 발행$', l)]

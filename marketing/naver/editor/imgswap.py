@@ -53,7 +53,7 @@ log(date, 'swapped, images', after)
 if not tf.guard(): log(date, 'STOP owner busy for 3 h (post left open)'); sys.exit(2)
 tf.press(r'^버튼 발행$'); time.sleep(2)
 t = tf.tree(); y, mo, d = date.split('.')
-tags = re.findall(r'\d+ container (\S+)\n', t.split('태그 편집')[1].split('발행 시간')[0]) if '태그 편집' in t else []
+tags = re.findall(r'\d+ (?:container|전환 버튼) (\S+?)(?:, Value: \d+)?\n', t.split('태그 편집')[1].split('발행 시간')[0]) if '태그 편집' in t else []
 ok = (re.search(r'라디오 버튼 \(settable\) 예약, Value: 1', t) and f'Value: {y}. {mo}. {d}' in t
       and re.search(rf'시간 선택, Value: {hh:02d}', t) and re.search(r'분 선택, Value: 00', t)
       and re.search(r'전체공개, Value: 1', t) and len(tags) == 10)

@@ -6,7 +6,7 @@ bash $T/sched11.sh $W $DAY 08 | tail -1
 orca computer get-app-state --app com.google.Chrome --window-id $W --json --no-screenshot | python3 -c "
 import json,sys,re
 t=json.load(sys.stdin)['result']['snapshot']['treeText']
-tags=re.findall(r'\d+ container (\S+)\n',t.split('태그 편집')[1].split('발행 시간')[0])
+tags=re.findall(r'\d+ (?:container|전환 버튼) (\S+?)(?:, Value: \d+)?\n',t.split('태그 편집')[1].split('발행 시간')[0])
 ok=('IT·컴퓨터' in t and re.search(r'전체공개, Value: 1',t) and re.search(r'예약, Value: 1',t) and 'Value: 2026. 11. $DD' in t and re.search(r'시간 선택, Value: 08',t) and re.search(r'분 선택, Value: 00',t) and len(tags)==$#)
 print('tags',len(tags),'CHECK', 'OK' if ok else 'FAIL'); sys.exit(0 if ok else 1)" || exit 1
 B=$(python3 $T/c.py $W '버튼 발행$' get-app-state | grep -o -E '^[0-9]+ 버튼 발행' | tail -1 | cut -d' ' -f1)

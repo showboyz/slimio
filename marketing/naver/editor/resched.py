@@ -17,7 +17,7 @@ def fail(why):   # the tree at the moment of failure goes to $TMPDIR/resched_<NN
     leave_unsaved(); tf.done(); sys.exit(1)
 def panel(d, h):   # (the 발행 panel says 예약 · date d · h:00 · 전체공개 with 10 tags, number of tags)
     t = tf.tree(); y, mo, dd = d.replace('-', '.').split('.')
-    tags = re.findall(r'\d+ container (\S+)\n', t.split('태그 편집')[1].split('발행 시간')[0]) if '태그 편집' in t else []
+    tags = re.findall(r'\d+ (?:container|전환 버튼) (\S+?)(?:, Value: \d+)?\n', t.split('태그 편집')[1].split('발행 시간')[0]) if '태그 편집' in t else []
     ok = (re.search(r'라디오 버튼 \(settable\) 예약, Value: 1', t) and f'Value: {y}. {mo}. {dd}' in t
           and re.search(rf'시간 선택, Value: {h:02d}', t) and re.search(r'분 선택, Value: 00', t)
           and re.search(r'전체공개, Value: 1', t) and len(tags) == 10)
