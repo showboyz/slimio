@@ -1102,6 +1102,18 @@ function toolTests() {
     const ev = await p.evaluate(() => window.__ev.filter(([n]) => n.startsWith("pack-")).length);
     return (await p.$("#packoffer")) || ev ? "the offer shows on a passport/ID guide" : null;
   } });
+  // 12/29 (HANDOFF 2-123): the result list's rules were only in the tool pages' own <style>, so on the guides the
+  // result was a bulleted list with the preview, the name and the button stacked. They are in style.css now.
+  T.push({ name: "/ko/guides/driver-license-photo.html result list: styled like the tool page", url: "/ko/guides/driver-license-photo.html", fn: async (p) => {
+    await p.setInputFiles("#images", F("photo.jpg"));
+    await photoResult(p);
+    const s = await p.evaluate(() => {
+      const ul = document.querySelector("#list"), li = ul.querySelector("li"), th = li.querySelector(".thumb"), info = li.querySelector(".info");
+      const a = th.getBoundingClientRect(), b = info.getBoundingClientRect();
+      return { list: getComputedStyle(ul).listStyleType, display: getComputedStyle(li).display, side: a.right <= b.left + 1 && b.top < a.bottom, w: Math.round(a.width) };
+    });
+    return s.list === "none" && s.display === "flex" && s.side && s.w <= 80 ? null : `result list ${JSON.stringify(s)}`;
+  } });
   // Korean photo guides with the ID photo tool in them (tools/gen_guide_tools.py): the box starts
   // at the guide's first size and makes a photo of that size within its KB limit
   for (const f of fs.readdirSync(path.join(ROOT, "content/guides/ko"))) {

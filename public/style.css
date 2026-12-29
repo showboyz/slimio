@@ -218,6 +218,21 @@ details.specs[open] summary::after { content: "−"; }
 .result { transition: opacity 0.2s; }
 .result.busy { opacity: 0.5; transition-delay: 0.15s; }
 .result.busy a { pointer-events: none; }
+/* photo tools' result list. 2026-12-29: these rules lived only in the <style> of the 16 tool pages, so the 25 Korean
+   photo guides that carry the same tool showed a bulleted, stacked list (HANDOFF 2-123). Same rules as those pages. */
+.imglist { list-style: none; margin: 4px 0 0; }
+.imglist li {
+     display: flex; align-items: center; gap: 12px; padding: 10px 0;
+     border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.imglist li:last-child { border-bottom: 0; }
+.imglist .thumb { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #0e1117; flex-shrink: 0; }
+.imglist .info { flex: 1; min-width: 0; }
+.imglist .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.imglist .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.imglist .meta .warn { color: #ffcf6e; }
+.imglist a { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+.summary { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 14px; }
 /* photo tools: the ZIP button gets its own row; one photo gets a bigger preview and a full button */
 .summary a.dl { flex-basis: 100%; margin-top: 4px; }
 .imglist li.one { flex-wrap: wrap; }
