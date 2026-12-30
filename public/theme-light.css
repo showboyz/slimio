@@ -20,6 +20,8 @@ html.theme-light { --accent: #0a875a; --accent-2: #0b9a67; --bg: #f5f7fa; --card
 :where(html.theme-light) .result .row .v { color: #111827; }
 :where(html.theme-light) .result .note.warn { color: #9a6a00; }
 :where(html.theme-light) .result a.dl { color: #ffffff; }
+:where(html.theme-light) .imglist .thumb { background: #f3f5f8; }
+:where(html.theme-light) .imglist .meta .warn { color: #9a6a00; }
 :where(html.theme-light) .error { color: #cc3333; }
 :where(html.theme-light) .log { background: #f3f5f8; }
 :where(html.theme-light) .ad { border: 1px dashed #c9d0d9; background: #f7f9fb; }

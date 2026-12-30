@@ -1020,7 +1020,11 @@ function toolTests() {
     await p.click("#packoffer .pack-go");
     if (!(await p.isVisible("#packdlg"))) return "the waitlist dialog didn't open";
     const dtext = await p.textContent("#packdlg");
-    if (!dtext.includes("아직 준비 중이에요") || /결제|카드 번호|계좌/.test(dtext)) return `dialog text: ${dtext.replace(/\s+/g, " ").slice(0, 120)}`;
+    // 12/30 copy (HANDOFF 2-123 ③): product and price first, what changes / what doesn't, free to sign up, how/when/refunds
+    // come with the launch notice, '여권·신분증' marked as not in this pack. Still no payment words.
+    const dwant = ["출시 준비 중", "증명사진 완성 팩 4,900원", "셔츠·정장 상의·원래 옷 중에서 골라요", "얼굴 모양과 헤어스타일은 그대로", "알림 신청만 받아요(무료)", "환불 기준", "이번 팩 제외"];
+    const dflat = dtext.replace(/\s+/g, " ");
+    if (dwant.some((w) => !dflat.includes(w)) || /결제|카드 번호|계좌|보장/.test(dtext)) return `dialog text: ${dflat.slice(0, 160)}`;
     // 12/30 (HANDOFF 2-124): the pack-contents picture, whole, with its two labels and the AI-sample mark, all inside the screen
     const pic = await p.waitForFunction(() => { const i = document.querySelector("#packdlg .pack-pic img"); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).then(() => true, () => false);
     if (!pic) return "the pack-contents picture in the dialog didn't load";
@@ -1028,9 +1032,11 @@ function toolTests() {
       const d = document.querySelector("#packdlg").getBoundingClientRect(), i = document.querySelector("#packdlg .pack-pic img").getBoundingClientRect();
       const tags = [...document.querySelectorAll("#packdlg .pack-pic .pack-tag, #packdlg .pack-pic .pack-ai")].map((t) => t.getBoundingClientRect());
       return { texts: [...document.querySelectorAll("#packdlg .pack-pic .pack-tag")].map((t) => t.textContent), ratio: i.width / i.height,
-        fits: d.top >= 0 && d.bottom <= innerHeight + 1, inside: tags.every((t) => t.left >= i.left - 1 && t.right <= i.right + 1 && t.bottom <= i.bottom + 1) };
+        fits: d.top >= 0 && d.bottom <= innerHeight + 1, inside: tags.every((t) => t.left >= i.left - 1 && t.right <= i.right + 1 && t.bottom <= i.bottom + 1),
+        // a short phone screen: the dialog must scroll by touch to its sign-up button (overflow hidden clipped it, 12/30)
+        scrolls: ["auto", "scroll"].includes(getComputedStyle(document.querySelector("#packdlg")).overflowY) };
     });
-    if (dl.texts.join("|") !== "규격별 파일|인쇄용 배치 파일" || Math.abs(dl.ratio - 840 / 405) > 0.05 || !dl.fits || !dl.inside) return `dialog picture ${JSON.stringify(dl)}`;
+    if (dl.texts.join("|") !== "규격별 파일|인쇄용 배치 파일" || Math.abs(dl.ratio - 840 / 405) > 0.05 || !dl.fits || !dl.inside || !dl.scrolls) return `dialog picture ${JSON.stringify(dl)}`;
     await p.check('#packdlg input[value="exam"]');
     await p.fill('#packdlg input[name="email"]', "pack-test@example.com");
     await Promise.all([p.waitForResponse((r) => r.url().endsWith("/api/waitlist")), p.click('#packdlg button[type="submit"]')]);

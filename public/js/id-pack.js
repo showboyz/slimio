@@ -20,7 +20,9 @@
    // SlimIO (lib.js) is a top-level const: shared between scripts, but not a property of window
    if (typeof SlimIO === "undefined" || SlimIO.lang !== "ko" || !here) return;
    const PRICE = 4900, KEY = "slimio.idpack";
-   const USES = [["job", "취업·이력서"], ["exam", "시험 접수"], ["id", "여권·신분증"], ["etc", "기타"]];
+   // 12/30 (HANDOFF 2-123 ③(바)): '여권·신분증' stays as an answer (it measures that demand) but says it isn't in this pack,
+   // like the card does; the value sent to Umami is still "id"
+   const USES = [["job", "취업·이력서"], ["exam", "시험 접수"], ["id", "여권·신분증", "이번 팩 제외"], ["etc", "기타"]];
    let shownHere = false;
    const shownBefore = () => { try { return sessionStorage.getItem(KEY) === "shown"; } catch (e) { return false; } };
    const preset = () => { const r = document.getElementById("resize"); return r ? r.value : ""; };
@@ -77,7 +79,11 @@
       dlg.id = "packdlg";
       dlg.setAttribute("aria-labelledby", "packdlg-h");
       // 12/30 (owner: '필요한 이미지는 뮤즈한테 받아서 사용해', HANDOFF 2-124): the picture on top shows what the pack holds
-      // (single sizes + a print sheet, AI sample by Muse) instead of the model photo, which said nothing about the files
+      // (single sizes + a print sheet, AI sample by Muse) instead of the model photo, which said nothing about the files.
+      // 12/30 copy (owner: '3번 신청 창 문구도 고쳐줘', HANDOFF 2-123 ③): it opened on '아직 준비 중이에요' alone, without the
+      // price or what you get, and said nothing about how it'd work. Now: product + price first, what changes and what
+      // doesn't, that signing up costs nothing, and that how/when/refunds come in the launch notice (none of that is decided
+      // yet, so no promise of a time or a method here). No launch discount: the price is the owner's call.
       dlg.innerHTML = `
          <figure class="pack-pic">
             <img src="/img/pack/sora-pack-contents.webp?v=1230" width="840" height="405" alt="완성 팩 예시: 규격별 증명사진 파일 3장과 여러 장을 한 장에 배치한 인쇄용 파일" decoding="async" />
@@ -86,11 +92,17 @@
             <figcaption class="pack-ai">AI 샘플 이미지</figcaption>
          </figure>
          <form id="packform">
-            <h3 id="packdlg-h">아직 준비 중이에요</h3>
-            <p>출시되면 가장 먼저 알려드릴게요.</p>
+            <span class="pack-eyebrow">출시 준비 중</span>
+            <h3 id="packdlg-h">증명사진 완성 팩 <b>4,900원</b></h3>
+            <ul class="pack-list">
+               <li>배경은 흰색, 옷은 셔츠·정장 상의·원래 옷 중에서 골라요</li>
+               <li>얼굴 모양과 헤어스타일은 그대로예요</li>
+            </ul>
+            <p class="pack-how">아직 준비 중이라 지금은 알림 신청만 받아요(무료). 출시되면 가장 먼저 알려드리고,
+               받는 방법·완성까지 걸리는 시간·환불 기준도 그 안내에 함께 적어 드릴게요.</p>
             <fieldset>
                <legend>어디에 쓰실 건가요?</legend>
-               ${USES.map(([v, l], i) => `<label><input type="radio" name="use" value="${v}"${i ? "" : " required"} /> ${l}</label>`).join("")}
+               ${USES.map(([v, l, n], i) => `<label><input type="radio" name="use" value="${v}"${i ? "" : " required"} /> <span>${l}${n ? `<small>${n}</small>` : ""}</span></label>`).join("")}
             </fieldset>
             <label class="pack-mail"><span>이메일 <small>(선택)</small></span>
                <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@example.com" />
