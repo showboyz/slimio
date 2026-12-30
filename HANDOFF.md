@@ -823,6 +823,10 @@ node server/server.cjs        # http://127.0.0.1:3001 (정적+GS)
    - **④ 작은 것:** PC 메인 결과 줄에서 다운로드 버튼이 넓어 파일 이름이 'sora-mo…'로 잘리고 크기 정보가 4줄로 꺾임.
    - **괜찮은 것:** 카드 PC·휴대폰 모두 깨짐·가로 넘침 없음, 어두운 가이드 위에서도 잘 보임, 신청 창 휴대폰 한 화면에 다 들어감, 이벤트(view·click) 정상.
    - **① 수정·배포 (12/29 밤~12/30 아침, 사장님 이 창에서 "1번 고쳐줘" → 작업 중 "배포해")** — 상태: **완료**. `.imglist`·`.summary` 규칙을 style.css로 옮김(도구 16쪽 안 규칙과 똑같음 — 16쪽 모양 그대로) + e2e '/ko/guides/driver-license-photo.html result list: styled like the tool page' 추가, bump_versions 127쪽(942d6ba). 화면 다시 찍어 확인(운전면허 가이드 PC·휴대폰, 이력서 가이드+카드, 메인 PC 수치 그대로; r1229/vis fix-*). `fly auth whoami` exit 0 → npm test PC·모바일 exit 0(각 324 ✓, all passed) → `fly deploy` 08:49:46~08:51:45 → **v129 complete** → `--live`·`--live --mobile` exit 0 → 실서버 운전면허 가이드가 style.css?v=0c0c06a1을 부르고 그 파일에 새 규칙 있음 → IndexNow HTTP 200(108). 팩 카드·가격은 안 건드림(가이드 14쪽은 카드 바로 위 결과 줄 모양만 바뀜).
+
+2-124. **팩 사전신청 창 그림 교체 — Muse에 그림 요청 (12/30 아침, 사장님 이 창에서 "추가할 필요한 이미지들은 뮤즈한테 요청해서 받아서 사용해")** — 상태: **대기(Muse 그림 기다림)**. 2-123 ③(다)·(라): [완성 팩 보기] 뒤 사전신청 창 맨 위 그림(sora-card-4x3, 민소매·엄지척)이 '무엇을 받는지'와 안 이어짐 → **`sora-pack-contents.webp`(1260×600+, 글자 없음, 가운데 80%에 핵심)** 요청: 12/18 최종 완성본과 같은 소라 얼굴·흰 배경·셔츠로 만든 '받는 파일' 목업(왼쪽 규격별 낱장 2~3장, 오른쪽 4×6 인화지 배치), 여권·신분증·로고·보장 느낌 없음. Muse msg_d39ef659b40e(요청서 ondine scratchpad r1229/muse-img-req.md; Orca가 '지금은 알림 못 함, 대기열'이라고 함).
+   - **받으면:** 프로젝트 루트에 파일이 생기면 → public/img/pack/로 줄여 넣고(webp, ?v=) id-pack.js 창 그림 교체(높이 128 → 약 200px), 규격 라벨·'AI 샘플 이미지'는 HTML, PC·휴대폰 화면 확인, npm test PC·모바일. **배포는 사장님이 이 창에서 '배포해'**.
+   - **측정:** 카드(노출·클릭)는 안 바뀜 → 1/7 판정 숫자 그대로 유효. 신청 단계만 바뀐 시각부터 따로 셈.
 ## SEO/수익화 (결정)
 - 검색 트래픽 = GSC 제출 **+ 롱테일 페이지** (merge/split/pdf-to-jpg 추가, "free ilovepdf alternative" 등)
 - 광고: 트래픽 1천+ → Medvance/Ezoic → 1천뷰+ → AdSense. Pro $5/월(aux).
