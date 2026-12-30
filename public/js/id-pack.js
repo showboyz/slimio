@@ -76,9 +76,13 @@
       dlg.className = "pack-dlg";
       dlg.id = "packdlg";
       dlg.setAttribute("aria-labelledby", "packdlg-h");
+      // 12/30 (owner: '필요한 이미지는 뮤즈한테 받아서 사용해', HANDOFF 2-124): the picture on top shows what the pack holds
+      // (single sizes + a print sheet, AI sample by Muse) instead of the model photo, which said nothing about the files
       dlg.innerHTML = `
          <figure class="pack-pic">
-            <img src="/img/pack/sora-card-4x3.jpg" width="640" height="480" alt="" decoding="async" />
+            <img src="/img/pack/sora-pack-contents.webp?v=1230" width="840" height="405" alt="완성 팩 예시: 규격별 증명사진 파일 3장과 여러 장을 한 장에 배치한 인쇄용 파일" decoding="async" />
+            <span class="pack-tag pack-sizes">규격별 파일</span>
+            <span class="pack-tag pack-sheet">인쇄용 배치 파일</span>
             <figcaption class="pack-ai">AI 샘플 이미지</figcaption>
          </figure>
          <form id="packform">

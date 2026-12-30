@@ -1021,6 +1021,16 @@ function toolTests() {
     if (!(await p.isVisible("#packdlg"))) return "the waitlist dialog didn't open";
     const dtext = await p.textContent("#packdlg");
     if (!dtext.includes("아직 준비 중이에요") || /결제|카드 번호|계좌/.test(dtext)) return `dialog text: ${dtext.replace(/\s+/g, " ").slice(0, 120)}`;
+    // 12/30 (HANDOFF 2-124): the pack-contents picture, whole, with its two labels and the AI-sample mark, all inside the screen
+    const pic = await p.waitForFunction(() => { const i = document.querySelector("#packdlg .pack-pic img"); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).then(() => true, () => false);
+    if (!pic) return "the pack-contents picture in the dialog didn't load";
+    const dl = await p.evaluate(() => {
+      const d = document.querySelector("#packdlg").getBoundingClientRect(), i = document.querySelector("#packdlg .pack-pic img").getBoundingClientRect();
+      const tags = [...document.querySelectorAll("#packdlg .pack-pic .pack-tag, #packdlg .pack-pic .pack-ai")].map((t) => t.getBoundingClientRect());
+      return { texts: [...document.querySelectorAll("#packdlg .pack-pic .pack-tag")].map((t) => t.textContent), ratio: i.width / i.height,
+        fits: d.top >= 0 && d.bottom <= innerHeight + 1, inside: tags.every((t) => t.left >= i.left - 1 && t.right <= i.right + 1 && t.bottom <= i.bottom + 1) };
+    });
+    if (dl.texts.join("|") !== "규격별 파일|인쇄용 배치 파일" || Math.abs(dl.ratio - 840 / 405) > 0.05 || !dl.fits || !dl.inside) return `dialog picture ${JSON.stringify(dl)}`;
     await p.check('#packdlg input[value="exam"]');
     await p.fill('#packdlg input[name="email"]', "pack-test@example.com");
     await Promise.all([p.waitForResponse((r) => r.url().endsWith("/api/waitlist")), p.click('#packdlg button[type="submit"]')]);
